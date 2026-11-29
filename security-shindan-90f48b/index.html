@@ -56,7 +56,7 @@ p,li,dd,label{text-wrap:pretty}
 .hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 .hd__in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
-.brand img{width:36px;height:36px}
+.brand img,.brand__logo{width:40px;height:40px;flex:none;display:block}
 .brand b{display:block;font-size:15px;font-weight:700;letter-spacing:.08em;line-height:1.3}
 .brand small{display:block;font-size:11px;color:var(--sub);letter-spacing:.08em}
 .hd__r{display:flex;align-items:center;gap:20px}
@@ -64,8 +64,8 @@ p,li,dd,label{text-wrap:pretty}
 
 /* ファーストビュー */
 .fv{position:relative;isolation:isolate;padding:56px 0 64px;overflow:hidden}
-.fv::before{content:"";position:absolute;top:0;right:0;width:46%;height:100%;background:var(--tint);z-index:-1}
-.fv__grid{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.fv::before{display:none}
+.fv__grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
 .lbl{display:inline-block;padding:5px 12px;border:1px solid var(--navy);font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.06em;line-height:1.5;background:#fff}
 .fv h1{margin-top:22px;font-size:clamp(34px,4.6vw,52px);line-height:1.38;font-weight:900;color:var(--navy);letter-spacing:.03em}
 .mk{background:linear-gradient(transparent 64%,rgba(238,123,26,.28) 64%)}
@@ -77,10 +77,11 @@ p,li,dd,label{text-wrap:pretty}
 .facts3 dt{font-size:12px;color:var(--muted);letter-spacing:.1em}
 .facts3 dd{font-size:17px;font-weight:700;color:var(--navy);line-height:1.5}
 .fv__cta{margin-top:34px}
-.fv__media{position:relative}
+.fv__media{position:relative;width:100%;max-width:880px}
+.fv__media::before{content:"";position:absolute;left:-100vw;right:-100vw;top:50%;bottom:-200px;background:var(--tint);z-index:-1}
 .fv__photo{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/3.1;background:var(--tint-2)}
 .fv__photo img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
-.fv__media::after{content:"";position:absolute;left:-18px;bottom:6px;width:42%;height:38%;border-left:3px solid var(--navy);border-bottom:3px solid var(--navy);z-index:-1}
+.fv__media::after{display:none}
 .cap{margin-top:10px;font-size:12px;color:var(--muted);text-align:right}
 .video video{display:block;width:100%;aspect-ratio:16/9;background:#0f1d2e;border-radius:4px}
 .video p{margin-top:10px;font-size:14px;color:var(--sub)}
@@ -134,6 +135,7 @@ p,li,dd,label{text-wrap:pretty}
 .ab li:last-child{border-bottom:0}
 .ab li::before{content:"";position:absolute;left:3px;top:19px;width:12px;height:7px;border-left:2.5px solid var(--orange);border-bottom:2.5px solid var(--orange);transform:rotate(-45deg)}
 .online{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:56px}
+.online__photo img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;box-shadow:0 8px 24px -16px rgba(25,49,76,.35)}
 .scr{border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 8px 24px -16px rgba(25,49,76,.35);overflow:hidden}
 .scr__bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--tint);font-size:13px;font-weight:700;color:var(--navy)}
 .scr__bar span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--sub)}
@@ -158,14 +160,18 @@ p,li,dd,label{text-wrap:pretty}
 .note{margin-top:40px;padding:16px 20px;border-left:3px solid var(--line);background:var(--tint);font-size:13.5px;color:var(--sub)}
 
 /* レポート */
-.rep{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.rep{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+.rep__txt{width:100%;margin-inline:auto}
 .rep__txt .ttl{margin-bottom:24px}
 .rep__list{margin-top:8px;border-top:1px solid var(--line)}
 .rep__list li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
 .rep__list span{font-size:20px;font-weight:900;color:var(--orange);line-height:1.5}
 .rep__list b{display:block;font-size:17px;color:var(--navy)}
 .rep__list small{display:block;font-size:14px;color:var(--sub)}
+.rep figure{width:100%;max-width:960px;margin-inline:auto}
 .paper{position:relative;padding:34px 34px 30px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(25,49,76,.45)}
+.rep__img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(25,49,76,.45)}
+.rep__zoom{display:block;cursor:zoom-in}
 .paper__stamp{position:absolute;top:22px;right:22px;padding:2px 10px;border:1.5px solid var(--red);color:var(--red);font-size:12px;font-weight:700;letter-spacing:.16em}
 .paper__hd{padding-bottom:14px;border-bottom:2px solid var(--navy)}
 .paper__hd b{display:block;padding-right:64px;font-size:19px;font-weight:900;color:var(--navy)}
@@ -249,7 +255,7 @@ textarea.inp{min-height:120px;resize:vertical}
 .ft{padding:44px 0 calc(44px + env(safe-area-inset-bottom));background:var(--navy);color:#fff}
 .ft__in{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
 .ft .brand{color:#fff}
-.ft .brand img{filter:brightness(0) invert(1)}
+
 .ft .brand small{color:rgba(255,255,255,.75)}
 .ft p{margin-top:14px;font-size:13.5px;color:rgba(255,255,255,.85)}
 .ft__links{display:flex;gap:20px;font-size:13px}
@@ -269,7 +275,7 @@ textarea.inp{min-height:120px;resize:vertical}
 @media (max-width:1023px){
   .hd__r span{display:none}
   .fv__grid{grid-template-columns:1fr;gap:36px}
-  .fv::before{width:100%;height:40%;top:auto;bottom:0}
+  .fv::before{display:none}
   .fv__media{max-width:640px}
   .rep{grid-template-columns:1fr;gap:36px}
   .paper{max-width:560px}
@@ -280,7 +286,7 @@ textarea.inp{min-height:120px;resize:vertical}
 @media (max-width:767px){
   body{font-size:15.5px}
   .hd__in{height:60px}
-  .brand img{width:30px;height:30px}
+  .brand img,.brand__logo{width:34px;height:34px}
   .brand b{font-size:13.5px}
   .hd .btn--sm{display:none}
   .fv{padding:30px 0 44px}
@@ -323,6 +329,8 @@ textarea.inp{min-height:120px;resize:vertical}
   .scr th,.scr td{padding:10px 12px;font-size:13px}
   .tag{min-width:64px;padding:1px 6px}
   .note{margin-top:26px}
+  .rep{gap:26px}
+  .rep__txt .ttl{margin-bottom:0}
   .rep__list{display:none}
   .paper{padding:22px 18px}
   .paper__stamp{top:14px;right:14px}
@@ -350,6 +358,33 @@ textarea.inp{min-height:120px;resize:vertical}
   .opts--w .opt-i{white-space:nowrap}
 }
 @media (min-width:1024px){
+  .fv__grid>div:first-child{text-align:center}
+  .fv__grid>div:first-child>.lbl{display:inline-block}
+  .fv__lead{max-width:34em;margin-inline:auto}
+  .facts3{max-width:760px;margin-inline:auto;justify-content:center}
+  .facts3 div{padding-inline:22px;margin-right:0}
+  .fv__cta{display:flex;justify-content:center}
+  .fv__media{max-width:880px;margin-inline:auto}
+  .rep__txt{max-width:none}
+  .rep__txt .ttl{text-align:center}
+  .rep__txt .ttl h2{padding-left:0}
+  .rep__txt .ttl h2::before{display:none}
+  .rep__txt .ttl h2::after{content:"";display:block;width:40px;height:3px;margin:18px auto 0;background:var(--orange)}
+  .rep__txt .ttl p{margin-inline:auto}
+  .rep__list{display:grid;grid-template-columns:repeat(3,1fr);max-width:960px;margin:8px auto 0;border-bottom:1px solid var(--line)}
+  .rep__list li{display:flex;flex-direction:column;gap:6px;padding:16px 22px;border-bottom:0;border-right:1px solid var(--line)}
+  .rep__list li:last-child{border-right:0}
+  .rep__list li>div{display:block}
+  .rep figure{max-width:960px}
+  .paper-cap{text-align:center}
+  .apply__grid{grid-template-columns:1fr;gap:24px}
+  .apply__aside{position:static;text-align:center}
+  .apply__aside .ttl{margin-bottom:0}
+  .apply__aside .ttl h2{padding-left:0}
+  .apply__aside .ttl h2::before{display:none}
+  .apply__aside .ttl h2::after{content:"";display:block;width:40px;height:3px;margin:18px auto 0;background:var(--orange)}
+  .apply__aside p.msg{max-width:42em;margin:16px auto 0}
+  .form{width:100%;max-width:760px;margin-inline:auto}
   .opts--m{grid-template-columns:1fr}
   .opts--w{grid-template-columns:repeat(3,auto);justify-content:start}
   .opts--w .opt-i{white-space:nowrap;padding-right:22px}
@@ -365,7 +400,23 @@ textarea.inp{min-height:120px;resize:vertical}
 <body>
 <header class="hd" id="hd">
   <div class="wrap hd__in">
-    <a class="brand" href="#top" aria-label="株式会社アイ・ステーション"><img src="assets/ista-logo.svg" alt="" width="36" height="36"><span><b>株式会社アイ・ステーション</b><small>カスタマー支援事業部</small></span></a>
+    <a class="brand" href="#top" aria-label="株式会社アイ・ステーション"><svg class="brand__logo" viewBox="0 0 86.8 86.8" width="36" height="36" aria-hidden="true" focusable="false"><defs><linearGradient id="istaGrad" gradientUnits="userSpaceOnUse" x1="0" y1="2.1" x2="0" y2="58.3"><stop offset="0" stop-color="#0378A8"/><stop offset="1" stop-color="#19314C"/></linearGradient></defs><polygon fill="url(#istaGrad)" points="37.3,14.2 37.3,2.1 38.3,2.1 48.7,2.1 49.8,2.1 49.8,14.2 45.7,19.8 44.3,17.9 47.6,13.4 
+			47.6,4.4 39.4,4.4 39.4,13.4 49.8,27.6 49.8,58.3 48.7,58.3 38.3,58.3 37.3,58.3 37.3,27.6 41.4,22 42.7,23.9 39.4,28.4 39.4,56 
+			47.6,56 47.6,28.4 		"/><path fill="#19314C" d="M3.7,70.3h1.9v1.9H3.7V70.3z M3.7,74.2h1.9v9.6H3.7V74.2z"/><path fill="#19314C" d="M23,74.2h-1.9v-0.4c0-0.4-0.1-0.8-0.3-1.1c-0.2-0.3-0.5-0.5-1-0.5c-0.3,0-0.5,0.1-0.6,0.2
+					c-0.2,0.1-0.3,0.2-0.4,0.4s-0.2,0.3-0.2,0.6c0,0.2-0.1,0.4-0.1,0.7c0,0.3,0,0.5,0,0.7c0,0.2,0.1,0.3,0.1,0.5
+					c0.1,0.1,0.2,0.2,0.3,0.4c0.1,0.1,0.3,0.2,0.6,0.3l1.4,0.6c0.4,0.2,0.7,0.4,1,0.6c0.3,0.2,0.5,0.5,0.6,0.8
+					c0.1,0.3,0.2,0.6,0.3,1c0,0.4,0.1,0.8,0.1,1.3c0,0.6-0.1,1.1-0.2,1.6c-0.1,0.5-0.3,0.9-0.5,1.3c-0.2,0.3-0.6,0.6-1,0.8
+					c-0.4,0.2-0.9,0.3-1.5,0.3c-0.4,0-0.9-0.1-1.3-0.2c-0.4-0.2-0.7-0.4-1-0.7c-0.3-0.3-0.5-0.6-0.7-1c-0.2-0.4-0.2-0.8-0.2-1.3V80
+					h1.9v0.6c0,0.4,0.1,0.7,0.3,1c0.2,0.3,0.5,0.4,1,0.4c0.3,0,0.6,0,0.7-0.1c0.2-0.1,0.3-0.2,0.4-0.4c0.1-0.2,0.1-0.4,0.2-0.6
+					c0-0.3,0-0.5,0-0.8c0-0.4,0-0.6,0-0.9c0-0.2-0.1-0.4-0.2-0.6c-0.1-0.1-0.2-0.3-0.3-0.3c-0.1-0.1-0.3-0.2-0.6-0.3l-1.3-0.6
+					c-0.8-0.3-1.3-0.8-1.6-1.4c-0.3-0.6-0.4-1.3-0.4-2.1c0-0.5,0.1-1,0.2-1.4c0.1-0.5,0.3-0.8,0.6-1.2c0.3-0.3,0.6-0.6,1-0.8
+					c0.4-0.2,0.9-0.3,1.4-0.3c0.5,0,0.9,0.1,1.3,0.3c0.4,0.2,0.7,0.4,1,0.7c0.3,0.3,0.5,0.6,0.6,1c0.1,0.4,0.2,0.7,0.2,1.1V74.2z"/><path fill="#19314C" d="M29.6,72.1h-2.1v-1.8h6.2v1.8h-2.1v11.7h-1.9V72.1z"/><path fill="#19314C" d="M39.8,70.3h1.5l2.9,13.5h-1.9l-0.5-2.9h-2.5l-0.5,2.9h-1.9L39.8,70.3z M40.6,74.2L40.6,74.2l-0.9,4.9
+					h1.9L40.6,74.2z"/><path fill="#19314C" d="M49.6,72.1h-2.1v-1.8h6.2v1.8h-2.1v11.7h-1.9V72.1z"/><path fill="#19314C" d="M58.4,70.3h1.9v13.5h-1.9V70.3z"/><path fill="#19314C" d="M65.5,73.5c0-0.5,0.1-1,0.3-1.4c0.2-0.4,0.4-0.8,0.7-1c0.3-0.3,0.6-0.5,1-0.6c0.4-0.1,0.7-0.2,1.1-0.2
+					c0.4,0,0.8,0.1,1.1,0.2c0.4,0.1,0.7,0.3,1,0.6c0.3,0.3,0.5,0.6,0.7,1c0.2,0.4,0.3,0.9,0.3,1.4v7.1c0,0.6-0.1,1-0.3,1.5
+					c-0.2,0.4-0.4,0.8-0.7,1c-0.3,0.3-0.6,0.5-1,0.6C69.4,83.9,69,84,68.6,84c-0.4,0-0.8-0.1-1.1-0.2c-0.4-0.1-0.7-0.3-1-0.6
+					c-0.3-0.3-0.5-0.6-0.7-1c-0.2-0.4-0.3-0.9-0.3-1.5V73.5z M67.4,80.6c0,0.5,0.1,0.8,0.4,1c0.2,0.2,0.5,0.3,0.9,0.3
+					s0.6-0.1,0.9-0.3c0.2-0.2,0.4-0.6,0.4-1v-7.1c0-0.5-0.1-0.8-0.4-1c-0.2-0.2-0.5-0.3-0.9-0.3s-0.6,0.1-0.9,0.3
+					c-0.2,0.2-0.4,0.6-0.4,1V80.6z"/><path fill="#19314C" d="M76.9,70.3h1.8l2.8,8.1h0v-8.1h1.9v13.5h-1.7l-2.8-8.1h0v8.1h-1.9V70.3z"/><rect x="10.4" y="76.1" fill="#19314C" width="1.9" height="1.9"/></svg><span><b>株式会社アイ・ステーション</b><small>カスタマー支援事業部</small></span></a>
     <div class="hd__r"><span>既存のお客さま向けのご案内</span><a class="btn btn--sm" href="#apply">無料診断を申し込む</a></div>
   </div>
 </header>
@@ -387,12 +438,12 @@ textarea.inp{min-height:120px;resize:vertical}
           <div class="cta">
             <span class="bubble">相談だけでも大丈夫です</span>
             <a class="btn" id="heroCta" href="#apply">無料診断・相談を申し込む</a>
-            <span class="cta-note">売り込みが目的ではありません</span>
+            
           </div>
         </div>
       </div>
-      <!-- 動画ファイルが届いたら data-video に置き場所を書く（例: data-video="assets/movie.mp4"）。空のあいだは写真 -->
-      <figure class="fv__media" id="heroMedia" data-video="" data-poster="">
+      <!-- 動画は assets/movie.mp4。空にすると写真に戻る -->
+      <figure class="fv__media" id="heroMedia" data-video="assets/movie.mp4" data-poster="assets/movie-poster.jpg">
         <div class="fv__photo"><img src="assets/photo/hero.jpg" srcset="assets/photo/hero-sm.jpg 700w, assets/photo/hero.jpg 1400w" sizes="(max-width:1023px) 92vw, 520px" width="1400" height="914" alt="担当者が資料を見せながら、お客さまに説明している様子"></div>
         <figcaption class="cap">※写真はイメージです</figcaption>
       </figure>
@@ -402,7 +453,7 @@ textarea.inp{min-height:120px;resize:vertical}
   <!-- 02 事故 -->
   <section class="sec" id="risk" aria-labelledby="h-risk">
     <div class="wrap">
-      <header class="ttl rv">
+      <header class="ttl ttl--c rv">
         <h2 id="h-risk"><span class="nb">情報漏洩のニュース、</span><span class="nb">「大きな会社の話」では</span><span class="nb">なくなっています</span></h2>
         <p>ニュースになるのは大きな会社ですが、実際に起きている事故の多くは、中小企業でも同じ形で起きています。</p>
       </header>
@@ -413,7 +464,7 @@ textarea.inp{min-height:120px;resize:vertical}
         <li><span class="n">04</span><p>スマホをつなぐ先の機器（Wi‑Fi・ルーター）が古いまま使われている</p></li>
       </ol>
       <div class="qa rv">
-        <div class="qa__img"><img src="assets/photo/router.jpg" srcset="assets/photo/router-sm.jpg 600w, assets/photo/router.jpg 1200w" sizes="(max-width:767px) 92vw, 500px" width="1200" height="697" alt="ランプが点灯しているWi‑Fiルーター" loading="lazy"></div>
+        <div class="qa__img"><img src="assets/photo/router-k.jpg" srcset="assets/photo/router-k-sm.jpg 600w, assets/photo/router-k.jpg 1200w" sizes="(max-width:767px) 92vw, 500px" width="1200" height="900" alt="オフィスの棚に置かれた、ランプが点灯しているWi‑Fiルーター" loading="lazy"></div>
         <div class="qa__body">
           <p class="q"><span class="nb">最後に、</span><span class="nb">自社のネットワーク機器の</span><span class="nb">状態を確認したのは</span><span class="nb">いつですか？</span></p>
           <p>導入当初は数台のパソコンとルーターだった環境も、いまはスマホやクラウドなど接続先が広がり、AIによる速く大量の攻撃に備えて何重もの守りが必要です。</p>
@@ -438,7 +489,7 @@ textarea.inp{min-height:120px;resize:vertical}
   <!-- 04 診断の内容 -->
   <section class="sec" id="check" aria-labelledby="h-check">
     <div class="wrap">
-      <header class="ttl rv">
+      <header class="ttl ttl--c rv">
         <h2 id="h-check"><span class="nb">まずは、</span><span class="nb">今の状態を知ることが</span><span class="nb">ステップ1です</span></h2>
         <p>オンライン（画面を一緒に見ながら）または訪問で、担当者が確認します。費用はかかりません。</p>
       </header>
@@ -464,20 +515,12 @@ textarea.inp{min-height:120px;resize:vertical}
         </div>
       </div>
       <div class="online rv">
-        <figure class="scr" aria-label="オンライン診断の画面イメージ">
-          <div class="scr__bar">オンライン診断<span>担当者と接続中</span></div>
-          <table>
-            <thead><tr><th>確認する所</th><th>結果</th></tr></thead>
-            <tbody>
-              <tr><td>メールアドレス・パスワード</td><td><span class="tag tag--ok">流出なし</span></td></tr>
-              <tr><td>ルーター・Wi‑Fi機器</td><td><span class="tag tag--chk">要確認</span></td></tr>
-              <tr><td>パソコンの状態</td><td><span class="tag tag--ok">異常なし</span></td></tr>
-            </tbody>
-          </table>
-          <p class="scr__note">表示はイメージです</p>
+        <figure class="online__photo">
+          <img src="assets/photo/online.jpg" srcset="assets/photo/online-sm.jpg 600w, assets/photo/online.jpg 1200w" sizes="(max-width:767px) 92vw, 500px" width="1200" height="676" alt="オンラインで担当者とつなぎ、画面を一緒に見ながら話している様子" loading="lazy">
+          <figcaption class="cap">※写真はイメージです</figcaption>
         </figure>
         <div class="online__txt">
-          <p>オンラインで担当者と接続し、メール・パスワード、ルーター・Wi‑Fi、パソコンの状態を一緒に確かめます。気になる所があれば、その場でお伝えします（表示はイメージです）。</p>
+          <p>オンラインで担当者と接続し、メール・パスワード、ルーター・Wi‑Fi、パソコンの状態を一緒に確かめます。気になる所があれば、その場でお伝えします。</p>
           <div class="time">
             <p class="time__hd">全体で1時間ほど</p>
             <div class="time__bar" role="img" aria-label="診断15〜30分、説明15分、対策の話10分">
@@ -494,7 +537,7 @@ textarea.inp{min-height:120px;resize:vertical}
   <section class="sec sec--tint" id="report" aria-labelledby="h-report">
     <div class="wrap rep">
       <div class="rep__txt rv">
-        <header class="ttl">
+        <header class="ttl ttl--c">
           <h2 id="h-report"><span class="nb">診断したら、</span><span class="nb">こんなレポートを</span><span class="nb">お渡しします</span></h2>
           <p>診断結果のランクと、先に手を付ける所を1枚にまとめます。</p>
         </header>
@@ -505,28 +548,10 @@ textarea.inp{min-height:120px;resize:vertical}
         </ol>
       </div>
       <figure class="rv">
-        <div class="paper" aria-label="診断結果レポートの見本">
-          <span class="paper__stamp">見本</span>
-          <div class="paper__hd"><b>セキュリティ診断 結果レポート</b><small><span>株式会社〇〇〇〇 様</span><span>診断日 20XX年X月X日</span></small></div>
-          <div class="rank">
-            <div class="rank__l">B</div>
-            <div><small>診断結果のランク</small><p>いくつか、先に手を付けたい所があります</p><div class="scale" aria-hidden="true"><i>A</i><i class="on">B</i><i>C</i><i>D</i><i>E</i></div></div>
-          </div>
-          <h4>項目ごとの状態</h4>
-          <table>
-            <tr><td>メールアドレス・パスワード</td><td><span class="tag tag--chk">要対応</span></td></tr>
-            <tr><td>ルーター・Wi‑Fi機器</td><td><span class="tag tag--chk">要対応</span></td></tr>
-            <tr><td>データのバックアップ</td><td><span class="tag tag--warn">注意</span></td></tr>
-            <tr><td>パソコンの状態</td><td><span class="tag tag--ok">良好</span></td></tr>
-          </table>
-          <h4>先に手を付ける所</h4>
-          <ol>
-            <li><span>1</span>流出したパスワードを変更する</li>
-            <li><span>2</span>ルーターを最新の状態に更新する</li>
-            <li><span>3</span>バックアップの対象を広げる</li>
-          </ol>
-        </div>
-        <figcaption class="paper-cap">見本です。内容はすべてサンプルです。</figcaption>
+        <a class="rep__zoom" href="assets/report-sample.jpg" target="_blank" rel="noopener" aria-label="診断結果レポートの見本を大きく表示">
+          <img class="rep__img" src="assets/report-sample.jpg" srcset="assets/report-sample-sm.jpg 800w, assets/report-sample.jpg 1600w" sizes="(max-width:1023px) 92vw, 1080px" width="1600" height="900" alt="診断結果レポートの見本（8項目のレーダー図・総合ランク・対策の表）" loading="lazy">
+        </a>
+        <figcaption class="paper-cap">見本です。内容はすべてサンプルです。画像を押すと大きく表示します。</figcaption>
       </figure>
     </div>
   </section>
@@ -547,9 +572,7 @@ textarea.inp{min-height:120px;resize:vertical}
   <section class="sec sec--tint" id="apply" aria-labelledby="h-apply">
     <div class="wrap apply__grid">
       <aside class="apply__aside rv">
-        <header class="ttl"><h2 id="h-apply"><span class="nb">無料診断・相談の</span><span class="nb">お申し込み</span></h2></header>
-        <div class="apply__photo"><img src="assets/photo/consult-sm.jpg" srcset="assets/photo/consult-sm.jpg 500w, assets/photo/consult.jpg 1000w" sizes="380px" width="1000" height="666" alt="担当者がお客さまと資料を見ながら打ち合わせをしている様子"></div>
-        <p class="cap">※写真はイメージです</p>
+        <header class="ttl ttl--c"><h2 id="h-apply"><span class="nb">無料診断・相談の</span><span class="nb">お申し込み</span></h2></header>
         <p class="msg">ご不明な点は、いつもの担当者にそのままご連絡いただいても大丈夫です。</p>
       </aside>
 
@@ -632,7 +655,23 @@ textarea.inp{min-height:120px;resize:vertical}
   <div class="wrap">
     <div class="ft__in">
       <div>
-        <a class="brand" href="#top"><img src="assets/ista-logo.svg" alt="" width="36" height="36"><span><b>株式会社アイ・ステーション</b><small>カスタマー支援事業部</small></span></a>
+        <a class="brand" href="#top"><svg class="brand__logo" viewBox="0 0 86.8 86.8" width="36" height="36" aria-hidden="true" focusable="false"><polygon fill="#fff" points="37.3,14.2 37.3,2.1 38.3,2.1 48.7,2.1 49.8,2.1 49.8,14.2 45.7,19.8 44.3,17.9 47.6,13.4 
+			47.6,4.4 39.4,4.4 39.4,13.4 49.8,27.6 49.8,58.3 48.7,58.3 38.3,58.3 37.3,58.3 37.3,27.6 41.4,22 42.7,23.9 39.4,28.4 39.4,56 
+			47.6,56 47.6,28.4 		"/><path fill="#fff" d="M3.7,70.3h1.9v1.9H3.7V70.3z M3.7,74.2h1.9v9.6H3.7V74.2z"/><path fill="#fff" d="M23,74.2h-1.9v-0.4c0-0.4-0.1-0.8-0.3-1.1c-0.2-0.3-0.5-0.5-1-0.5c-0.3,0-0.5,0.1-0.6,0.2
+					c-0.2,0.1-0.3,0.2-0.4,0.4s-0.2,0.3-0.2,0.6c0,0.2-0.1,0.4-0.1,0.7c0,0.3,0,0.5,0,0.7c0,0.2,0.1,0.3,0.1,0.5
+					c0.1,0.1,0.2,0.2,0.3,0.4c0.1,0.1,0.3,0.2,0.6,0.3l1.4,0.6c0.4,0.2,0.7,0.4,1,0.6c0.3,0.2,0.5,0.5,0.6,0.8
+					c0.1,0.3,0.2,0.6,0.3,1c0,0.4,0.1,0.8,0.1,1.3c0,0.6-0.1,1.1-0.2,1.6c-0.1,0.5-0.3,0.9-0.5,1.3c-0.2,0.3-0.6,0.6-1,0.8
+					c-0.4,0.2-0.9,0.3-1.5,0.3c-0.4,0-0.9-0.1-1.3-0.2c-0.4-0.2-0.7-0.4-1-0.7c-0.3-0.3-0.5-0.6-0.7-1c-0.2-0.4-0.2-0.8-0.2-1.3V80
+					h1.9v0.6c0,0.4,0.1,0.7,0.3,1c0.2,0.3,0.5,0.4,1,0.4c0.3,0,0.6,0,0.7-0.1c0.2-0.1,0.3-0.2,0.4-0.4c0.1-0.2,0.1-0.4,0.2-0.6
+					c0-0.3,0-0.5,0-0.8c0-0.4,0-0.6,0-0.9c0-0.2-0.1-0.4-0.2-0.6c-0.1-0.1-0.2-0.3-0.3-0.3c-0.1-0.1-0.3-0.2-0.6-0.3l-1.3-0.6
+					c-0.8-0.3-1.3-0.8-1.6-1.4c-0.3-0.6-0.4-1.3-0.4-2.1c0-0.5,0.1-1,0.2-1.4c0.1-0.5,0.3-0.8,0.6-1.2c0.3-0.3,0.6-0.6,1-0.8
+					c0.4-0.2,0.9-0.3,1.4-0.3c0.5,0,0.9,0.1,1.3,0.3c0.4,0.2,0.7,0.4,1,0.7c0.3,0.3,0.5,0.6,0.6,1c0.1,0.4,0.2,0.7,0.2,1.1V74.2z"/><path fill="#fff" d="M29.6,72.1h-2.1v-1.8h6.2v1.8h-2.1v11.7h-1.9V72.1z"/><path fill="#fff" d="M39.8,70.3h1.5l2.9,13.5h-1.9l-0.5-2.9h-2.5l-0.5,2.9h-1.9L39.8,70.3z M40.6,74.2L40.6,74.2l-0.9,4.9
+					h1.9L40.6,74.2z"/><path fill="#fff" d="M49.6,72.1h-2.1v-1.8h6.2v1.8h-2.1v11.7h-1.9V72.1z"/><path fill="#fff" d="M58.4,70.3h1.9v13.5h-1.9V70.3z"/><path fill="#fff" d="M65.5,73.5c0-0.5,0.1-1,0.3-1.4c0.2-0.4,0.4-0.8,0.7-1c0.3-0.3,0.6-0.5,1-0.6c0.4-0.1,0.7-0.2,1.1-0.2
+					c0.4,0,0.8,0.1,1.1,0.2c0.4,0.1,0.7,0.3,1,0.6c0.3,0.3,0.5,0.6,0.7,1c0.2,0.4,0.3,0.9,0.3,1.4v7.1c0,0.6-0.1,1-0.3,1.5
+					c-0.2,0.4-0.4,0.8-0.7,1c-0.3,0.3-0.6,0.5-1,0.6C69.4,83.9,69,84,68.6,84c-0.4,0-0.8-0.1-1.1-0.2c-0.4-0.1-0.7-0.3-1-0.6
+					c-0.3-0.3-0.5-0.6-0.7-1c-0.2-0.4-0.3-0.9-0.3-1.5V73.5z M67.4,80.6c0,0.5,0.1,0.8,0.4,1c0.2,0.2,0.5,0.3,0.9,0.3
+					s0.6-0.1,0.9-0.3c0.2-0.2,0.4-0.6,0.4-1v-7.1c0-0.5-0.1-0.8-0.4-1c-0.2-0.2-0.5-0.3-0.9-0.3s-0.6,0.1-0.9,0.3
+					c-0.2,0.2-0.4,0.6-0.4,1V80.6z"/><path fill="#fff" d="M76.9,70.3h1.8l2.8,8.1h0v-8.1h1.9v13.5h-1.7l-2.8-8.1h0v8.1h-1.9V70.3z"/><rect x="10.4" y="76.1" fill="#fff" width="1.9" height="1.9"/></svg><span><b>株式会社アイ・ステーション</b><small>カスタマー支援事業部</small></span></a>
         <p>ご不明な点は、いつもの担当者にそのままご連絡いただいても大丈夫です。</p>
       </div>
       <div>
@@ -783,3 +822,5 @@ textarea.inp{min-height:120px;resize:vertical}
 </script>
 </body>
 </html>
+
+
