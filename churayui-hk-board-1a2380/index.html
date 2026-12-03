@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ちゅら結 香港PRのたたき台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f3f4f6;--dot:#d7dae0;--panel:#fff;--line:#e4e7ec;--line2:#eef0f3;
+  --ink:#101828;--sub:#475467;--muted:#98a2b3;
+  --navy:#17314c;--blue:#2563eb;--ok:#0f9d58;--okbg:#e8f6ee;--wait:#b54708;--waitbg:#fef3e2;--off:#b42318;--offbg:#fdecea;
+  --egg:#f5b800;--eggbg:#fff8e1;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.num,.kpi b,.badge,.big{font-family:Inter,"Noto Sans JP",sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);min-width:0;flex-wrap:wrap}
+.crumb .logo{width:22px;height:22px;border-radius:6px;background:var(--navy);display:grid;place-items:center;flex:none}
+.crumb .logo svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
+.crumb b{color:var(--ink);font-weight:700}
+.chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.chip.ok i{background:var(--ok)}.chip.wait i{background:#f79009}
+
+.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 56px}
+.frame{margin-top:30px}
+.frame:first-child{margin-top:4px}
+.flabel{font-size:12px;color:var(--muted);font-weight:500;margin:0 0 8px 2px;letter-spacing:.02em}
+.flabel b{color:var(--sub);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:24px}
+h1{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.35;font-weight:700;letter-spacing:.01em}
+h2{margin:0;font-size:18px;font-weight:700}
+.lead{margin:6px 0 0;color:var(--sub)}
+.hint{font-size:12px;color:var(--muted)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 6px;border-radius:6px;background:var(--navy);color:#fff;font-size:11px;font-weight:700}
+.sp{display:none}
+@media(max-width:1000px){.sp{display:inline}}
+
+/* 概要 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.kpi span{display:block;font-size:12px;color:var(--sub)}
+.kpi b{display:block;font-size:24px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+.kpi small{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.kpi.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpi.dark span,.kpi.dark small{color:#c7d2df}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.st{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.st .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
+.st .ic svg{width:12px;height:12px;fill:none;stroke-width:2.6}
+.st.ok .ic{background:var(--okbg)}.st.ok .ic svg{stroke:var(--ok)}
+.st.wait .ic{background:var(--waitbg)}.st.wait .ic svg{stroke:var(--wait)}
+.st b{display:block;font-size:13px}
+.st small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+@media(max-width:900px){.kpis,.status{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.kpis,.status{grid-template-columns:1fr}}
+
+/* 根拠 */
+.reasons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.rs{border:1px solid var(--line);border-radius:12px;padding:14px 14px 16px;background:#fff;display:flex;flex-direction:column}
+.rs .badge{align-self:flex-start}
+.rs .big{display:block;font-size:26px;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin-top:8px;color:var(--navy)}
+.rs .big small{font-size:13px;font-weight:700;margin-left:2px}
+.rs h3{margin:6px 0 4px;font-size:13.5px;font-weight:700;line-height:1.5}
+.rs p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.6}
+.rs .so{margin-top:auto;padding-top:10px;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.55}
+.rs .so::before{content:"→ ";color:var(--egg)}
+.rs.bad .big{color:var(--off)}
+@media(max-width:1100px){.reasons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.reasons{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.reasons{grid-template-columns:1fr}}
+
+.subhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px dashed var(--line)}
+.subhead h3{margin:0;font-size:15px;font-weight:700}
+.igs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:14px}
+.ig{min-width:0}
+.ig .shot{display:block;position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 8px 20px -14px rgba(16,24,40,.45)}
+.ig .shot img{width:100%;aspect-ratio:600/1028;object-fit:cover;object-position:top}
+.tag{white-space:nowrap;position:absolute;top:44px;left:8px;z-index:2;font-size:11px;font-weight:700;color:#fff;background:rgba(16,24,40,.78);border-radius:6px;padding:1px 7px}
+.tag.hk{background:var(--navy)}
+.tag.bad{background:var(--off)}
+.ig h4{margin:8px 0 0;font-size:13px;font-weight:700;line-height:1.45}
+.ig .m{font-size:12px;color:var(--muted);margin-top:2px;font-family:Inter,"Noto Sans JP",sans-serif}
+.ig .m b{color:var(--ink);font-weight:700}
+.ig p{margin:4px 0 0;font-size:12px;color:var(--sub);line-height:1.55}
+@media(max-width:1000px){
+  .igs{display:flex;overflow-x:auto;gap:14px;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .igs .ig{flex:0 0 190px;scroll-snap-align:start}
+}
+
+/* 提案 */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.plan{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fcfcfd}
+.plan .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 13px Inter,sans-serif}
+.plan h3{margin:10px 0 4px;font-size:15px;font-weight:700;line-height:1.45}
+.plan p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.65}
+@media(max-width:1000px){.plans{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.plans{grid-template-columns:1fr}}
+.callout{margin-top:18px;display:flex;gap:14px;align-items:flex-start;border:1px solid #f6dc8a;background:var(--eggbg);border-radius:12px;padding:14px 16px}
+.callout .ic{width:30px;height:30px;border-radius:8px;background:var(--egg);display:grid;place-items:center;flex:none}
+.callout .ic svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.4}
+.callout b{display:block;font-size:14px}
+.callout span{display:block;font-size:13px;color:var(--sub)}
+
+/* 動画 */
+.videos{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vrow{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.4fr) minmax(0,1.2fr);border-top:1px solid var(--line2)}
+.vrow:first-child{border-top:0}
+.vrow>div{padding:12px 14px;font-size:13px;line-height:1.6}
+.vrow.head>div{background:#f9fafb;color:var(--sub);font-size:12px;font-weight:500;padding:8px 14px}
+.vrow .no{display:flex;justify-content:center}
+.vrow .no span{width:24px;height:24px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 12px Inter,sans-serif}
+.vrow .t{font-weight:700}
+.vrow .r{color:var(--sub);font-size:12.5px}
+.vrow .lab{display:none}
+@media(max-width:860px){
+  .vrow.head{display:none}
+  .vrow{grid-template-columns:36px minmax(0,1fr);padding:10px 0}
+  .vrow>div{padding:3px 12px}
+  .vrow .no{grid-row:span 4;padding-top:6px}
+  .vrow .lab{display:inline;color:var(--muted);font-size:11.5px;margin-right:6px}
+}
+
+/* スケジュール */
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:18px;position:relative}
+.tl::before{content:"";position:absolute;left:14px;right:14px;top:13px;height:2px;background:var(--line)}
+.ts{position:relative}
+.ts .dot{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--navy);display:grid;place-items:center;font:700 12px Inter,sans-serif;color:var(--navy)}
+.ts.key .dot{background:var(--navy);color:#fff}
+.ts .d{display:block;margin-top:8px;font:700 15px Inter,"Noto Sans JP",sans-serif}
+.ts b{display:block;font-size:13.5px;line-height:1.45;margin-top:2px}
+.ts small{display:block;font-size:12px;color:var(--sub);line-height:1.55;margin-top:2px}
+@media(max-width:900px){
+  .tl{grid-template-columns:1fr;gap:0}
+  .tl::before{left:13px;right:auto;top:14px;bottom:14px;width:2px;height:auto}
+  .ts{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding-bottom:16px}
+  .ts .dot{grid-row:span 3}
+  .ts .d{margin-top:2px}
+}
+
+/* 確認事項 */
+.asks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+.ask{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ask .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 13px Inter,sans-serif}
+.ask h3{margin:2px 0 4px;font-size:15px;font-weight:700}
+.ask p{margin:0;color:var(--sub);font-size:13.5px}
+.ask .q{margin-top:8px;font-size:13.5px;color:var(--ink);background:#f9fafb;border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 8px 8px 0}
+@media(max-width:560px){.ask{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px}.panel{padding:18px 14px}}
+.src{margin-top:14px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.src a{color:var(--sub)}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <div class="crumb"><span class="logo"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="6.5" ry="8"/></svg></span>
+    <span>みやぎ農園様</span><span>/</span><b>ちゅら結 香港SOGO催事のPR</b></div>
+  <div class="chips">
+    <span class="chip wait"><i></i>たたき台（お電話でご相談）</span>
+    <span class="chip"><i></i>2026/12/3 時点</span>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+<!-- 00 概要 -->
+<section class="frame">
+  <p class="flabel"><b>00</b>　概要</p>
+  <div class="panel">
+    <h1>ちゅら結 香港SOGO催事　<span style="display:inline-block">PRのたたき台</span></h1>
+    <p class="lead">お電話の前に、考えている方向性をまとめました。<b>広告は使わず、香港の方向けの動画とInstagramで広める案</b>です。金額はお電話でご相談させてください。</p>
+    <div class="kpis">
+      <div class="kpi"><span>催事</span><b class="num">1/6〜</b><small>香港SOGO・約1週間</small></div>
+      <div class="kpi"><span>届けたい相手</span><b>香港在住の方</b><small>繁体字・広東語の地域</small></div>
+      <div class="kpi"><span>作る動画</span><b class="num">5本</b><small>繁体字の字幕つきショート動画</small></div>
+      <div class="kpi dark"><span>方針</span><b>広告なし</b><small>動画とInstagramに集中し、形に残るものに力を入れる</small></div>
+    </div>
+    <div class="status">
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>催事の日程</b><small>1/6から約1週間（決定）</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>届けたい相手</b><small>香港在住の方（資料より）</small></div></div>
+      <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><div><b>撮影日</b><small>12/7〜9の沖縄滞在中に農園で撮れるか（ご相談）</small></div></div>
+      <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><div><b>ご予算・体制</b><small>お電話でご相談</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 根拠 -->
+<section class="frame">
+  <p class="flabel"><b>01</b>　広告なしで広められると考える理由</p>
+  <div class="panel">
+    <h2>日本の卵はもう人気。伸びる動画の型もはっきりしている</h2>
+    <div class="reasons">
+      <div class="rs"><span class="badge">01</span>
+        <span class="big">約94<small>%</small></span><h3>日本の卵の輸出額のうち、香港向けの割合</h3><p>2025年・農林水産省</p>
+        <span class="so">「知ってもらう」より「ちゅら結を選ぶ理由」を伝える段階</span></div>
+      <div class="rs"><span class="badge">02</span>
+        <span class="big">11.9<small>万いいね</small></span><h3>台湾の平飼い卵の農家の動画</h3><p>フォロワー2.1万人。黄身をつまんで強さを見せただけ</p>
+        <span class="so">広告なしでも、動画の中身しだいで広がる</span></div>
+      <div class="rs"><span class="badge">03</span>
+        <span class="big">3万〜15万<small>いいね</small></span><h3>卵かけご飯の動画</h3><p>中国語圏の発信者が日本の卵かけご飯を紹介</p>
+        <span class="so">「生で食べられる」を見せる動画が一番伸びる</span></div>
+      <div class="rs bad"><span class="badge">04</span>
+        <span class="big">34<small>いいね</small></span><h3>日本側が書いた繁体字の長文コラム</h3><p>沖縄から香港向けに発信しているアカウント</p>
+        <span class="so">文章で説明しても伸びない。映像で見せる</span></div>
+      <div class="rs bad"><span class="badge">05</span>
+        <span class="big">TikTok<small> 使えない</small></span><h3>香港ではTikTokのサービスが止まっている</h3><p>2020年に撤退したまま</p>
+        <span class="so">Instagramのリールが主戦場（YouTubeショートにも使い回し）</span></div>
+    </div>
+
+    <div class="subhead"><h3>実際の投稿（2026/12/3 時点の数字）</h3><span class="hint">画像をタップすると投稿が開きます<span class="sp">（スマホでは横にスクロール）</span></span></div>
+    <div class="igs">
+      <div class="ig"><a class="shot" href="https://www.instagram.com/p/DX9BY86B31E/" target="_blank" rel="noopener"><span class="tag">台湾</span><img src="img/b1_tree_egg.jpg" width="600" height="1028" alt="台湾の平飼い卵の農家の投稿（黄身をつまむ動画）"></a>
+        <h4>平飼い卵の農家（台湾）</h4><div class="m"><b>118,852</b> いいね／2.1万人</div><p>黄身をつまむだけの動画。動画1の参考</p></div>
+      <div class="ig"><a class="shot" href="https://www.instagram.com/p/DfUSFptEbjf/" target="_blank" rel="noopener"><span class="tag hk">香港</span><img src="img/b2_lofei.jpg" width="600" height="1028" alt="香港の発信者が日本の卵の生食用と加熱用を解説する投稿"></a>
+        <h4>香港の人気発信者（広東語）</h4><div class="m"><b>811</b> いいね／7.5万人</div><p>日本の卵の「生食用と加熱用の違い」を解説。香港の方の関心がわかる</p></div>
+      <div class="ig"><a class="shot" href="https://www.instagram.com/p/DZXMepMo4nv/" target="_blank" rel="noopener"><span class="tag">台湾</span><img src="img/b3_tkg.jpg" width="600" height="1028" alt="卵かけご飯の食べ放題を紹介する投稿"></a>
+        <h4>卵かけご飯の食べ放題</h4><div class="m"><b>150,690</b> いいね／3.9万人</div><p>東京のお店を紹介した動画。動画2の参考</p></div>
+      <div class="ig"><a class="shot" href="https://www.instagram.com/p/DbZyEOdvsO4/" target="_blank" rel="noopener"><span class="tag">台湾</span><img src="img/b5_tkg2.jpg" width="600" height="1028" alt="卵かけご飯を紹介する別の発信者の投稿"></a>
+        <h4>卵かけご飯（別の発信者）</h4><div class="m"><b>30,005</b> いいね／32.9万人</div><p>「平飼い」「双子の黄身」の卵にも触れている</p></div>
+      <div class="ig"><a class="shot" href="https://www.instagram.com/p/DfWbEcXFC_c/" target="_blank" rel="noopener"><span class="tag hk">香港</span><img src="img/b4_kol.jpg" width="600" height="1028" alt="香港のママ向け発信者が日本の卵ブランドを紹介する投稿"></a>
+        <h4>日本の卵ブランド×香港のママ発信者</h4><div class="m"><b>682</b> いいね／2.2万人</div><p>「日本の卵の日」に合わせた香港向けの企画。コラボ投稿の参考</p></div>
+      <div class="ig"><a class="shot" href="https://www.instagram.com/p/C1Df0ahLI-o/" target="_blank" rel="noopener"><span class="tag bad">伸びない例</span><img src="img/b6_column.jpg" width="600" height="1028" alt="繁体字の長文コラムの投稿"></a>
+        <h4>繁体字の長文コラム</h4><div class="m"><b>34</b> いいね／4千人</div><p>沖縄の情報を香港向けに文章で紹介。映像がないと伸びにくい</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ご提案 -->
+<section class="frame">
+  <p class="flabel"><b>02</b>　ご提案（やること）</p>
+  <div class="panel">
+    <h2>広告の代わりに、形に残る「動画」と「アカウント」に力を入れる</h2>
+    <div class="plans">
+      <div class="plan"><span class="n">1</span><h3>香港向けショート動画を5本</h3><p>繁体字の字幕つき。「割る・食べる」を映像で見せます。催事の店頭モニター、ECの商品ページ、商談でも使い回せます。</p></div>
+      <div class="plan"><span class="n">2</span><h3>ちゅら結のInstagramを立ち上げ</h3><p>プロフィール・最初の投稿・催事の案内を整えて、催事の前から投稿します。Facebookにも同時に載せます。</p></div>
+      <div class="plan"><span class="n">3</span><h3>香港の発信者とコラボ投稿</h3><p>日本の卵を紹介している香港のママ向け・グルメ系の発信者に、一緒に投稿してもらいます。広告の代わりに、催事の前に知ってもらう役割です。</p></div>
+      <div class="plan"><span class="n">4</span><h3>催事会場でフォローを集める</h3><p>「フォローでおみくじ卵（双子の黄身）を1つ」などの特典で登録してもらい、催事のあともECの開始や次の出店をお知らせできるようにします。</p></div>
+    </div>
+    <div class="callout"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
+      <div><b>1週間の催事を「その場の売上」で終わらせず、香港で売り続ける土台にする</b><span>広告は止めると効果が残りませんが、動画とフォロワーは催事のあとも使い続けられます。</span></div></div>
+  </div>
+</section>
+
+<!-- 03 動画 -->
+<section class="frame">
+  <p class="flabel"><b>03</b>　作りたい動画（5本）</p>
+  <div class="panel">
+    <h2>香港の方が気になる「生で食べられるか」に、映像で答える</h2>
+    <div class="videos">
+      <div class="vrow head"><div></div><div>動画</div><div>見せる場面</div><div>ねらい</div><div>参考</div></div>
+      <div class="vrow"><div class="no"><span>1</span></div><div class="t">黄身をつまむ実験</div><div><span class="lab">場面</span>割った卵の黄身を指でつまんで持ち上げる</div><div><span class="lab">ねらい</span>平飼い卵の強さが一目で伝わる</div><div class="r"><span class="lab">参考</span>台湾の農家 11.9万いいね</div></div>
+      <div class="vrow"><div class="no"><span>2</span></div><div class="t">卵かけご飯</div><div><span class="lab">場面</span>炊きたてのご飯に卵を落として混ぜる</div><div><span class="lab">ねらい</span>「生でも臭みがない」を見せる</div><div class="r"><span class="lab">参考</span>卵かけご飯 3万〜15万いいね</div></div>
+      <div class="vrow"><div class="no"><span>3</span></div><div class="t">生で食べられる理由</div><div><span class="lab">場面</span>毎朝手で集める様子、青草と発酵飼料</div><div><span class="lab">ねらい</span>「生で食べて大丈夫？」に答える</div><div class="r"><span class="lab">参考</span>香港の発信者の解説（7.5万人）</div></div>
+      <div class="vrow"><div class="no"><span>4</span></div><div class="t">おみくじ卵</div><div><span class="lab">場面</span>割ったら双子の黄身が出る瞬間</div><div><span class="lab">ねらい</span>縁起物として話題にしやすい。会場の特典にもつなげる</div><div class="r"><span class="lab">参考</span>資料の「おみくじ卵」</div></div>
+      <div class="vrow"><div class="no"><span>5</span></div><div class="t">香港式の卵サンド</div><div><span class="lab">場面</span>マヨネーズで香港の定番「蛋治」を作る</div><div><span class="lab">ねらい</span>香港の料理でマヨネーズを紹介する</div><div class="r"><span class="lab">参考</span>資料のブースのイメージにも「蛋治」</div></div>
+    </div>
+    <p class="hint" style="margin-top:10px">字幕・投稿文は繁体字で作ります。誤訳があると信頼を落とすため、香港の方に一度確認していただく前提です。</p>
+  </div>
+</section>
+
+<!-- 04 スケジュール -->
+<section class="frame">
+  <p class="flabel"><b>04</b>　スケジュール案</p>
+  <div class="panel">
+    <h2>沖縄滞在中に撮影し、催事の前から投稿を始める</h2>
+    <div class="tl">
+      <div class="ts key"><span class="dot">1</span><span class="d">12/7〜9</span><b>農園で撮影</b><small>沖縄滞在中に5本分をまとめて撮影</small></div>
+      <div class="ts"><span class="dot">2</span><span class="d">12/20頃</span><b>アカウント開設</b><small>プロフィールを整えて投稿スタート</small></div>
+      <div class="ts"><span class="dot">3</span><span class="d">12/24頃</span><b>動画5本そろう</b><small>繁体字の字幕入れ・確認</small></div>
+      <div class="ts"><span class="dot">4</span><span class="d">12/24〜1/5</span><b>投稿とコラボ</b><small>動画を順に投稿。香港の発信者とのコラボ投稿</small></div>
+      <div class="ts key"><span class="dot">5</span><span class="d">1/6〜</span><b>催事</b><small>会場でフォローを集める</small></div>
+      <div class="ts"><span class="dot">6</span><span class="d">催事のあと</span><b>お知らせを続ける</b><small>ECの開始や次の出店をフォロワーへ</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 確認事項 -->
+<section class="frame">
+  <p class="flabel"><b>05</b>　お電話でご相談したいこと</p>
+  <div class="panel">
+    <h2>この6点を伺えれば、具体的なプランにできます</h2>
+    <div class="asks">
+      <div class="ask"><span class="n">1</span><div><h3>この方向性（広告なし・動画とInstagram中心）でよいか</h3><p>広告も使いたい場合は、催事の直前だけ小さく配信する形も組めます。</p></div></div>
+      <div class="ask"><span class="n">2</span><div><h3>12/7〜9の沖縄滞在中に、農園さんで撮影できるか</h3><p class="q">12/9の視察先を農園さんにしていただければ、撮影も一緒にできます。</p></div></div>
+      <div class="ask"><span class="n">3</span><div><h3>ちゅら結のInstagram・Facebookはすでにあるか</h3><p>ない場合は、こちらで立ち上げから行います。</p></div></div>
+      <div class="ask"><span class="n">4</span><div><h3>繁体字の字幕を確認していただける方はいるか</h3><p>J food hubさん・農園さん側に香港の方がいらっしゃれば心強いです。</p></div></div>
+      <div class="ask"><span class="n">5</span><div><h3>催事の店舗・売り場と、会場での特典</h3><p>SOGOのどの店舗・何階か、フォローしてくれた方への特典（おみくじ卵など）はつけられそうか。</p></div></div>
+      <div class="ask"><span class="n">6</span><div><h3>ご予算感</h3><p>動画の本数やコラボの人数は、ご予算に合わせて調整します。</p></div></div>
+    </div>
+    <p class="src">出典：<a href="https://www.maff.go.jp/j/shokusan/export/e_info/attach/pdf/zisseki-308.pdf" target="_blank" rel="noopener">農林水産省 輸出実績（鶏卵の国別構成比）</a>／<a href="https://www.scmp.com/abacus/tech/article/3092574/tiktok-has-officially-pulled-out-hong-kong-you-can-still-use-it-if-you" target="_blank" rel="noopener">SCMP：TikTokが香港から撤退</a>／いいね数・フォロワー数は各投稿の2026/12/3時点の表示</p>
+  </div>
+</section>
+
+<footer>作成：伊藤　｜　このページはたたき台です（検索には出ません）</footer>
+</main>
+</body>
+</html>
