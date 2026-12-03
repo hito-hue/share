@@ -66,6 +66,26 @@ h2{margin:0;font-size:18px;font-weight:700}
 @media(max-width:900px){.kpis,.status{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.kpis,.status{grid-template-columns:1fr}}
 
+
+/* いただいた資料 */
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.doc a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 8px 20px -14px rgba(16,24,40,.45)}
+.doc a img{width:100%;aspect-ratio:1400/787;object-fit:cover}
+.doc .cap{font-size:12px;color:var(--sub);margin-top:6px}
+.doc .cap b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.fact{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.fact h3{margin:0;font-size:14.5px;font-weight:700}
+.fact h3 small{font-size:11.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.fact ul{margin:8px 0 0;padding:0;list-style:none}
+.fact li{position:relative;padding-left:14px;font-size:12.5px;color:var(--sub);line-height:1.65;margin-top:5px}
+.fact li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--navy)}
+.fact li b{color:var(--ink)}
+.use{display:inline-block;font-size:11px;font-weight:700;background:var(--eggbg);color:#8a6100;border:1px solid #f6dc8a;border-radius:6px;padding:0 6px;margin-left:4px;line-height:1.6;white-space:nowrap}
+.fact .from{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-right:4px;line-height:1.6}
+@media(max-width:1000px){.facts{grid-template-columns:1fr}}
+@media(max-width:700px){.docs{grid-template-columns:1fr}}
+
 /* 根拠 */
 .reasons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
 .rs{border:1px solid var(--line);border-radius:12px;padding:14px 14px 16px;background:#fff;display:flex;flex-direction:column}
@@ -196,9 +216,44 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
   </div>
 </section>
 
+<!-- 01 いただいた資料・情報 -->
+<section class="frame">
+  <p class="flabel"><b>01</b>　いただいた資料・情報のまとめ（前提）</p>
+  <div class="panel">
+    <h2>資料（12/1）と、11/20のお電話で伺ったこと</h2>
+    <p class="lead">この前提をもとに、02以降の案を考えています。黄色の札は、提案のどこで使うかです。</p>
+    <div class="docs">
+      <div class="doc"><a href="img/doc1.jpg" target="_blank" rel="noopener"><img src="img/doc1.jpg" width="1400" height="787" alt="資料1ページ目：平飼い卵とマヨネーズの広告のゴールと動線"></a><p class="cap"><b>p.1</b>　ゴールと動線（香港催事・ECサイト）</p></div>
+      <div class="doc"><a href="img/doc2.jpg" target="_blank" rel="noopener"><img src="img/doc2.jpg" width="1400" height="787" alt="資料2ページ目：平飼い卵とマヨネーズの商品の特長"></a><p class="cap"><b>p.2</b>　商品の特長（平飼い卵・おみくじ卵・マヨネーズ）</p></div>
+      <div class="doc"><a href="img/doc3.jpg" target="_blank" rel="noopener"><img src="img/doc3.jpg" width="1400" height="787" alt="資料3ページ目：みやぎ農園の会社紹介とちゅら結"></a><p class="cap"><b>p.3</b>　みやぎ農園について・ちゅら結</p></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><h3>ゴールと動線<small>資料 p.1</small></h3><ul>
+        <li><b>ゴール</b>：平飼い卵とマヨネーズを「買いたい！」と思ってもらう</li>
+        <li><b>ターゲット（仮）</b>：香港在住の方</li>
+        <li><b>動線</b>：広告・発信 → 香港催事・ECサイトで購入</li>
+        <li><b>香港催事</b>：SOGO　1/6〜（1週間）。ブースは制作中</li>
+        <li><b>ECサイト</b>：準備中</li></ul></div>
+      <div class="fact"><h3>商品の強み<small>資料 p.2</small></h3><ul>
+        <li><b>平飼い卵（沖縄県産）</b>：臭みがなく、生でも安心して食べられる<span class="use">動画2</span></li>
+        <li>1988年から続く平飼い養鶏（約1万羽の小規模飼育）。抗生物質・消毒薬を使わない鶏舎</li>
+        <li>毎日刈りたての青草・ハーブと自社の発酵飼料、毎朝手で集卵<span class="use">動画3</span></li>
+        <li><b>おみくじ卵（6個入り）</b>：双子卵が出たらラッキー<span class="use">動画4</span><span class="use">会場の特典</span></li>
+        <li><b>マヨネーズ4種</b>（プレーン／島唐辛子／ゴーヤー／プレミアム）：卵感あふれる風味<span class="use">動画5</span></li>
+        <li>2015年 TBS『マツコの知らない世界』で紹介<span class="use">信頼の材料</span></li></ul></div>
+      <div class="fact"><h3>会社・お電話で伺ったこと<small>資料 p.3／11/20</small></h3><ul>
+        <li><span class="from">資料</span><b>株式会社みやぎ農園</b>（沖縄県南城市）。ちゅら結は海外・観光向けの新ブランド</li>
+        <li><span class="from">資料</span>事業：平飼い養鶏・野菜栽培・食品加工（マヨネーズ 2000年〜）・食品輸出</li>
+        <li><span class="from">お電話</span>催事は開催決定。目的は集客と、会社・商品を知ってもらうこと</li>
+        <li><span class="from">お電話</span>手段（広告・発信・インフルエンサー）はまだ決まっていない</li>
+        <li><span class="from">お電話</span>香港ではInstagram・YouTube・Google・LINEが使える</li></ul></div>
+    </div>
+  </div>
+</section>
+
 <!-- 01 根拠 -->
 <section class="frame">
-  <p class="flabel"><b>01</b>　広告なしで広められると考える理由</p>
+  <p class="flabel"><b>02</b>　広告なしで広められると考える理由</p>
   <div class="panel">
     <h2>日本の卵はもう人気。伸びる動画の型もはっきりしている</h2>
     <div class="reasons">
@@ -239,7 +294,7 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
 
 <!-- 02 ご提案 -->
 <section class="frame">
-  <p class="flabel"><b>02</b>　ご提案（やること）</p>
+  <p class="flabel"><b>03</b>　ご提案（やること）</p>
   <div class="panel">
     <h2>広告の代わりに、形に残る「動画」と「アカウント」に力を入れる</h2>
     <div class="plans">
@@ -255,16 +310,16 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
 
 <!-- 03 動画 -->
 <section class="frame">
-  <p class="flabel"><b>03</b>　作りたい動画（5本）</p>
+  <p class="flabel"><b>04</b>　作りたい動画（5本）</p>
   <div class="panel">
     <h2>香港の方が気になる「生で食べられるか」に、映像で答える</h2>
     <div class="videos">
       <div class="vrow head"><div></div><div>動画</div><div>見せる場面</div><div>ねらい</div><div>参考</div></div>
       <div class="vrow"><div class="no"><span>1</span></div><div class="t">黄身をつまむ実験</div><div><span class="lab">場面</span>割った卵の黄身を指でつまんで持ち上げる</div><div><span class="lab">ねらい</span>平飼い卵の強さが一目で伝わる</div><div class="r"><span class="lab">参考</span>台湾の農家 11.9万いいね</div></div>
-      <div class="vrow"><div class="no"><span>2</span></div><div class="t">卵かけご飯</div><div><span class="lab">場面</span>炊きたてのご飯に卵を落として混ぜる</div><div><span class="lab">ねらい</span>「生でも臭みがない」を見せる</div><div class="r"><span class="lab">参考</span>卵かけご飯 3万〜15万いいね</div></div>
-      <div class="vrow"><div class="no"><span>3</span></div><div class="t">生で食べられる理由</div><div><span class="lab">場面</span>毎朝手で集める様子、青草と発酵飼料</div><div><span class="lab">ねらい</span>「生で食べて大丈夫？」に答える</div><div class="r"><span class="lab">参考</span>香港の発信者の解説（7.5万人）</div></div>
+      <div class="vrow"><div class="no"><span>2</span></div><div class="t">卵かけご飯</div><div><span class="lab">場面</span>炊きたてのご飯に卵を落として混ぜる</div><div><span class="lab">ねらい</span>「生でも臭みがない」を見せる</div><div class="r"><span class="lab">参考</span>資料「生でも安心」／卵かけご飯 3万〜15万いいね</div></div>
+      <div class="vrow"><div class="no"><span>3</span></div><div class="t">生で食べられる理由</div><div><span class="lab">場面</span>毎朝手で集める様子、青草と発酵飼料</div><div><span class="lab">ねらい</span>「生で食べて大丈夫？」に答える</div><div class="r"><span class="lab">参考</span>資料「毎朝、手で集卵」／香港の発信者の解説</div></div>
       <div class="vrow"><div class="no"><span>4</span></div><div class="t">おみくじ卵</div><div><span class="lab">場面</span>割ったら双子の黄身が出る瞬間</div><div><span class="lab">ねらい</span>縁起物として話題にしやすい。会場の特典にもつなげる</div><div class="r"><span class="lab">参考</span>資料の「おみくじ卵」</div></div>
-      <div class="vrow"><div class="no"><span>5</span></div><div class="t">香港式の卵サンド</div><div><span class="lab">場面</span>マヨネーズで香港の定番「蛋治」を作る</div><div><span class="lab">ねらい</span>香港の料理でマヨネーズを紹介する</div><div class="r"><span class="lab">参考</span>資料のブースのイメージにも「蛋治」</div></div>
+      <div class="vrow"><div class="no"><span>5</span></div><div class="t">香港式の卵サンド</div><div><span class="lab">場面</span>マヨネーズで香港の定番「蛋治」を作る</div><div><span class="lab">ねらい</span>香港の料理でマヨネーズを紹介する</div><div class="r"><span class="lab">参考</span>資料のブースのイメージ「蛋治」・マヨネーズ4種</div></div>
     </div>
     <p class="hint" style="margin-top:10px">字幕・投稿文は繁体字で作ります。誤訳があると信頼を落とすため、香港の方に一度確認していただく前提です。</p>
   </div>
@@ -272,7 +327,7 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
 
 <!-- 04 スケジュール -->
 <section class="frame">
-  <p class="flabel"><b>04</b>　スケジュール案</p>
+  <p class="flabel"><b>05</b>　スケジュール案</p>
   <div class="panel">
     <h2>沖縄滞在中に撮影し、催事の前から投稿を始める</h2>
     <div class="tl">
@@ -288,7 +343,7 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
 
 <!-- 05 確認事項 -->
 <section class="frame">
-  <p class="flabel"><b>05</b>　お電話でご相談したいこと</p>
+  <p class="flabel"><b>06</b>　お電話でご相談したいこと</p>
   <div class="panel">
     <h2>この6点を伺えれば、具体的なプランにできます</h2>
     <div class="asks">
