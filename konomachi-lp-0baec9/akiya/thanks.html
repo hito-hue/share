@@ -43,6 +43,21 @@ h1{margin:14px 0 0;font-family:var(--maru);font-weight:900;font-size:clamp(24px,
 .prep b{font-family:var(--maru);font-weight:900}
 .back{display:inline-block;margin-top:26px;font-weight:700;color:var(--t)}
 .ftr{padding:24px var(--gut) 40px;text-align:center;font-size:13.5px;line-height:1.7}
+/* あわせて（このまちモールの ALSOK るすたくサービス） */
+.nb{display:inline-block}
+.mall{margin-top:22px;display:grid;grid-template-columns:52px 1fr;grid-template-areas:"ico ttl" "body body";gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.mall-ico{grid-area:ico;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--y3);border:1.5px solid #fff3b8}
+.mall-ico svg{width:32px;height:32px}
+.mall-ttl{grid-area:ttl}
+.mall-body{grid-area:body}
+.mall b{display:block;font-family:var(--maru);font-weight:900;font-size:17px;line-height:1.45}
+.mall p{margin-top:0;font-size:14.5px;line-height:1.7}
+.btn2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;min-height:54px;padding:8px 14px 8px 16px;border:2px solid var(--t);border-radius:14px;background:#fff;color:var(--t);font-family:var(--maru);font-weight:900;font-size:15.5px;line-height:1.35;text-decoration:none}
+.btn2 small{display:block;font-family:var(--sans);font-weight:700;font-size:11.5px;color:var(--ink)}
+.btn2 svg{width:18px;height:18px;flex:none}
+.btn2:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.mall .note{margin-top:8px;font-size:12px;line-height:1.6}
+@media (min-width:600px){.mall{grid-template-columns:72px 1fr;grid-template-areas:"ico ttl" "ico body";gap:6px 18px;padding:20px 22px}.mall-ico{width:72px;height:72px}.mall-ico svg{width:44px;height:44px}.mall-ttl{align-self:end}.mall-body{align-self:start}}
 </style>
 </head>
 <body>
@@ -60,10 +75,20 @@ h1{margin:14px 0 0;font-family:var(--maru);font-weight:900;font-size:clamp(24px,
         <li><span class="n">3</span><div><b>切り替え完了</b>手続き完了後の最初の検針日から切り替わります。切替え日は郵送でお知らせします。</div></li>
       </ol>
       <div class="prep"><b>お手元にあるとスムーズです</b><br>「電気ご使用量のお知らせ（検針票）」または今の電力会社の会員ページ（お客さま番号・供給地点特定番号が分かるもの）</div>
+      <div class="mall">
+        <div class="mall-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 32 12l22 18" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 26v26h22" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 32l12 4.5v8.2c0 7.3-5.1 11.8-12 14.3-6.9-2.5-12-7-12-14.3v-8.2z" fill="#f2c500" stroke="#0b5566" stroke-width="4" stroke-linejoin="round"/><path d="m40.5 45 4 4 7-8" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <b class="mall-ttl">空き家の管理も、<span class="nb">プロに相談できます</span></b>
+        <div class="mall-body">
+          <p>広島ガスの通販サイト「このまちモール」から、ALSOKの空き家管理・留守宅管理サービス「HOME ALSOK るすたくサービス」にお問い合わせいただけます。</p>
+          <a class="btn2" href="https://konomachi-mall.hiroshima-gas.co.jp/products/rusutaku?utm_source=istation&amp;utm_medium=referral&amp;utm_campaign=akiya_thanks" target="_blank" rel="noopener" data-mall="thanks"><span><small>このまちモール</small><span class="nb">HOME ALSOK</span> <span class="nb">るすたくサービスを見る</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="note">※このまちモール（運営：広島ガス株式会社）のページに移動します。</p>
+        </div>
+      </div>
       <a class="back" href="index.html">← ページのはじめに戻る</a>
     </div>
   </div>
 </main>
 <footer class="ftr">運営：株式会社アイ・ステーション（このまち電気の媒介店）<br>電気の提供：広島ガス株式会社（小売電気事業者 登録番号 A0822）</footer>
+<script>document.querySelectorAll('[data-mall]').forEach(function(a){ a.addEventListener('click', function(){ try { window.clarity && clarity('event', 'mall_alsok_' + a.getAttribute('data-mall')); } catch (e) {} }); });</script>
 </body>
 </html>

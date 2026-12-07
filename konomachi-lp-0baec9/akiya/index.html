@@ -205,6 +205,34 @@ ul,ol{margin:0;padding:0;list-style:none}
   .sticky{display:none}
   .ftr{padding-block:52px 60px}
 }
+/* ⑤ あわせて（広島ガス様ご希望：このまちモールの ALSOK るすたくサービスへの導線）
+   電気のお申し込みの邪魔をしないよう、フォームの下に置き、ボタンは黄色ではなく白地の枠線にする */
+.mall{background:#fff;padding-block:40px 48px}
+.mallcard{display:grid;grid-template-columns:60px 1fr;grid-template-areas:"ico head" "body body";gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:var(--r);padding:20px 18px;background:#fff}
+.mall-ico{grid-area:ico;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--y3);border:1.5px solid var(--y2)}
+.mall-ico svg{width:38px;height:38px}
+.mall-head{grid-area:head}
+.mall-body{grid-area:body}
+.mall .kicker{margin-bottom:4px}
+.mall h2{font-size:clamp(21px,5.6vw,28px)}
+.mall-txt{margin-top:0;font-size:15.5px;line-height:1.75}
+.btn2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;min-height:60px;padding:10px 18px 10px 20px;border:2px solid var(--t);border-radius:16px;background:#fff;color:var(--t);font-family:var(--maru);font-weight:900;font-size:16.5px;line-height:1.4;text-decoration:none;transition:background .15s ease}
+.btn2 small{display:block;font-family:var(--sans);font-weight:700;font-size:12px;color:var(--ink)}
+.btn2 svg{width:20px;height:20px;flex:none}
+.btn2:hover{background:var(--t3)}
+.btn2:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.mall-note{margin-top:10px;font-size:12.5px;line-height:1.65}
+@media (max-width:380px){.mallcard{grid-template-columns:52px 1fr;padding-inline:16px}.mall-ico{width:52px;height:52px}.mall-ico svg{width:32px;height:32px}.btn2{font-size:15.5px}}
+@media (min-width:900px){
+  .mall{padding-block:56px 72px}
+  .mallcard{grid-template-columns:120px 1fr;grid-template-areas:"ico head" "ico body";gap:10px 32px;align-items:center;max-width:860px;margin:0 auto;padding:32px 36px}
+  .mall-ico{width:120px;height:120px;align-self:center}
+  .mall-head{align-self:end}
+  .mall-body{align-self:start}
+  .mall-txt{margin-top:4px}
+  .mall-ico svg{width:70px;height:70px}
+  .btn2{display:inline-flex;min-width:420px;font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -351,6 +379,24 @@ ul,ol{margin:0;padding:0;list-style:none}
     </form>
   </div>
 </section>
+
+<!-- ⑤ あわせて（広島ガス様ご希望：このまちモールの ALSOK るすたくサービス） -->
+<section class="mall" id="mall" aria-labelledby="mallTtl">
+  <div class="wrap">
+    <div class="mallcard rv">
+      <div class="mall-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 32 12l22 18" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 26v26h22" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 32l12 4.5v8.2c0 7.3-5.1 11.8-12 14.3-6.9-2.5-12-7-12-14.3v-8.2z" fill="#f2c500" stroke="#0b5566" stroke-width="4" stroke-linejoin="round"/><path d="m40.5 45 4 4 7-8" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="mall-head">
+        <span class="kicker">あわせてご検討ください</span>
+        <h2 id="mallTtl">空き家の管理も、<span class="nb">プロに相談できます。</span></h2>
+      </div>
+      <div class="mall-body">
+        <p class="mall-txt">広島ガスの通販サイト「このまちモール」から、ALSOKの空き家管理・留守宅管理サービス「HOME ALSOK るすたくサービス」にお問い合わせいただけます。</p>
+        <a class="btn2" href="https://konomachi-mall.hiroshima-gas.co.jp/products/rusutaku?utm_source=istation&amp;utm_medium=referral&amp;utm_campaign=akiya_lp" target="_blank" rel="noopener" data-mall="lp"><span><small>このまちモール</small><span class="nb">HOME ALSOK</span> <span class="nb">るすたくサービスを見る</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="mall-note">※このまちモール（運営：広島ガス株式会社）のページに移動します。サービスの内容・料金は、リンク先からお問い合わせください。</p>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="ftr">
@@ -404,12 +450,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 
   // スマホの固定ボタン：最初の画面を過ぎたら出し、フォームが見えたら隠す
   var sticky = document.getElementById('sticky'), fv = document.getElementById('top'), form = document.getElementById('form');
-  var fvOut = false, formIn = false;
-  function upd(){ var on = fvOut && !formIn; sticky.classList.toggle('on', on); sticky.setAttribute('aria-hidden', on ? 'false' : 'true'); sticky.querySelector('a').tabIndex = on ? 0 : -1; }
+  var fvOut = false, formIn = false, mallIn = false;
+  function upd(){ var on = fvOut && !formIn && !mallIn; sticky.classList.toggle('on', on); sticky.setAttribute('aria-hidden', on ? 'false' : 'true'); sticky.querySelector('a').tabIndex = on ? 0 : -1; }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function(es){ fvOut = !es[0].isIntersecting; upd(); }).observe(fv);
     new IntersectionObserver(function(es){ formIn = es[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -20% 0px' }).observe(form);
+    new IntersectionObserver(function(es){ mallIn = es[0].isIntersecting; upd(); }).observe(document.getElementById('mall'));
   }
+  // このまちモール（ALSOK）へのリンクのクリックを記録
+  document.querySelectorAll('[data-mall]').forEach(function(a){ a.addEventListener('click', function(){ try { window.clarity && clarity('event', 'mall_alsok_' + a.getAttribute('data-mall')); } catch (e) {} }); });
 
   // 場所が「それ以外」のときのご案内
   f.area.addEventListener('change', function(){ document.getElementById('areaNote').hidden = f.area.value !== 'other'; });
