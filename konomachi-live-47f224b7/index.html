@@ -44,6 +44,9 @@ h1{font-size:20px;line-height:1.35;margin:4px 0 0;font-weight:700}
 .kpi.main .lb,.kpi.main .d,.kpi.main .v small{color:rgba(255,255,255,.78)}
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:26px 2px 10px}
 .sec h2{font-size:15px;margin:0;font-weight:700}
+.atag{display:inline-block;font-size:10.5px;font-weight:700;line-height:1;padding:3px 6px;border-radius:5px;background:#e0ecff;color:#1d4ed8;margin-right:6px;vertical-align:1px}
+.atag.th{background:#dcfce7;color:#15803d}
+.area-note{font-size:11.5px;color:var(--mute);margin-top:10px;line-height:1.7}
 .sec span{font-size:12px;color:var(--mute)}
 .two{grid-template-columns:1.25fr 1fr}
 .pace .row{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin:6px 0}
@@ -175,7 +178,13 @@ const int = (v) => v == null ? '—' : Math.round(v).toLocaleString('ja-JP');
 const pct = (v, d = 2) => v == null ? '—' : (v * 100).toFixed(d) + '%';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const STATUS = { ACTIVE: '配信中', PENDING_REVIEW: '審査中', IN_PROCESS: '処理中', PAUSED: '停止', CAMPAIGN_PAUSED: '停止', ADSET_PAUSED: '停止', DISAPPROVED: '不承認', WITH_ISSUES: '要確認' };
-const REGION = { Tokyo: '東京都', 'Kanagawa Prefecture': '神奈川県', 'Saitama Prefecture': '埼玉県', 'Chiba Prefecture': '千葉県', 'Ibaraki Prefecture': '茨城県', 'Tochigi Prefecture': '栃木県', 'Gunma Prefecture': '群馬県', 'Yamanashi Prefecture': '山梨県' };
+const REGION = { Tokyo: '東京都', 'Kanagawa Prefecture': '神奈川県', 'Saitama Prefecture': '埼玉県', 'Chiba Prefecture': '千葉県', 'Ibaraki Prefecture': '茨城県', 'Tochigi Prefecture': '栃木県', 'Gunma Prefecture': '群馬県', 'Yamanashi Prefecture': '山梨県', 'Shizuoka Prefecture': '静岡県',
+  'Aomori Prefecture': '青森県', 'Iwate Prefecture': '岩手県', 'Miyagi Prefecture': '宮城県', 'Akita Prefecture': '秋田県', 'Yamagata Prefecture': '山形県', 'Fukushima Prefecture': '福島県', Unknown: '不明' };
+// 都県 → エリア（2026-12-08 東北を追加）
+const TOHOKU = ['Aomori Prefecture', 'Iwate Prefecture', 'Miyagi Prefecture', 'Akita Prefecture', 'Yamagata Prefecture', 'Fukushima Prefecture'];
+const regionArea = (n) => (TOHOKU.includes(n) ? '東北' : n === 'Unknown' ? '不明' : '関東');
+const multiArea = (D) => (D.areas || []).length > 1;
+const areaTag = (D, a) => (multiArea(D) && a ? `<span class="atag ${a === '東北' ? 'th' : ''}">${esc(a)}</span>` : '');
 const PLAT = { facebook: 'Facebook', instagram: 'Instagram', whatsapp: 'WhatsApp', audience_network: 'Audience Network', messenger: 'Messenger', threads: 'Threads' };
 
 // 鍵なしで開ける（2026-11-25 伊藤さん「開けないって。鍵なしでいい」）
@@ -293,7 +302,7 @@ function guardHtml(D) {
     const right = !live(a) ? '<span class="r ok">停止中</span>'
       : zero ? (rest > 0 ? `<span class="r">あと ${yen(rest)} で停止</span>` : '<span class="r" style="color:var(--red)">まもなく停止</span>')
       : '<span class="r ok">全体で判定</span>';
-    return `<div class="it${live(a) ? '' : ' off'}"><div class="h"><span>${esc(a.name)}</span><span class="st ${esc(a.status)}">${esc(STATUS[a.status] || a.status)}</span></div>
+    return `<div class="it${live(a) ? '' : ' off'}"><div class="h"><span>${areaTag(D, a.area)}${esc(a.name)}</span><span class="st ${esc(a.status)}">${esc(STATUS[a.status] || a.status)}</span></div>
       <div class="s"><span>通算 <b class="num">${yen(a.spend)}</b>・リード <b class="num">${a.leads}件</b>${zero ? '' : `・CPA <b class="num">${yen(a.cpa)}</b>`}</span>${right}</div>
       ${gauge(zero ? a.spend : a.cpa, '')}</div>`;
   };
@@ -349,9 +358,11 @@ const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function bannersHtml(D) {
   const C = (D.creatives || []).filter((c) => c.hash);
   if (!C.length) return '';
-  const byName = new Map(D.ads.map((a) => [a.name, a]));
+  // 同じバナーを関東・東北の両方で配信していても、バナーごとに合計して出す
+  const byName = new Map();
+  for (const a of D.ads) { const o = byName.get(a.name) || { spend: 0, leads: 0 }; o.spend += a.month.spend; o.leads += a.month.leads; byName.set(a.name, o); }
   const card = (c, i) => {
-    const m = byName.get(c.name)?.month;
+    const s = byName.get(c.name), m = s && { leads: s.leads, cpa: s.leads ? s.spend / s.leads : null };
     const [first, ...rest] = c.body.split('\n');
     return `<article class="adc">
       <div class="adh"><div class="av">${ICON_HOME}</div><div style="min-width:0"><b>${esc(FORM.page)}</b><small>広告</small></div></div>
@@ -386,6 +397,26 @@ function formHtml() {
   <div class="fnote">Metaの管理画面のフォームプレビューの文面をそのまま再現しています（${F.asOf}時点・フォーム「${esc(F.name)}」）。実際のスマホでは1画面ずつ進みます。名前・電話番号はFacebookの登録内容が自動で入ります。</div></div>`;
 }
 
+// エリア（広告セット）ごとの成績（2026-12-08 小林さん「Meta広告のエリアに東北も追加」）
+function areasHtml(D) {
+  const A = D.areas || [];
+  if (!A.length) return '';
+  const md = (s) => (s ? `${+s.slice(5, 7)}/${+s.slice(8)}` : '');
+  const best = Math.min(...A.map((a) => a.month.cpa ?? Infinity));
+  const row = (a) => `<tr><td class="nm" style="min-width:150px"><span class="atag ${a.area === '東北' ? 'th' : ''}">${esc(a.area)}</span><span style="color:var(--mute);font-size:11.5px">${esc(md(a.start))}〜${esc(md(a.end))}</span></td>
+    <td><span class="st ${esc(a.status)}">${esc(STATUS[a.status] || a.status)}</span></td>
+    <td class="num">${yen(a.month.spend)}</td><td class="num"><b>${a.month.leads}件</b></td>
+    <td class="num ${A.length > 1 && a.month.cpa === best && isFinite(best) ? 'best' : ''}">${yen(a.month.cpa)}</td>
+    <td class="num">${yen(a.today.spend)}</td><td class="num">${a.today.leads}件</td>
+    <td class="num">${yen(a.total.cpa)}</td><td class="num">${a.inbox}件</td></tr>`;
+  return `<div class="sec"><h2>エリア別の成績</h2><span>関東・東北を分けて表示（広告セットごと）</span></div>
+  <div class="card tbl"><table>
+    <thead><tr><th>エリア・配信期間</th><th>状態</th><th>今月の消化</th><th>今月のリード</th><th>今月のCPA</th><th>今日の消化</th><th>今日のリード</th><th>通算CPA</th><th>受付件数</th></tr></thead>
+    <tbody>${A.map(row).join('')}</tbody>
+  </table>
+  <div class="area-note">${A.length > 1 ? '予算（1日' + yen(D.dailyBudget) + '）はキャンペーン全体で、Metaが成果の出やすいエリアへ自動で振り分けます。' : '東北の広告を追加すると、ここに関東と並べて表示します。'}受付件数＝受付サーバーに届いた申込（テストは除く）。</div></div>`;
+}
+
 function render(D) {
   const T = D.kpi.today, Y = D.kpi.yesterday, M = D.kpi.month;
   const started = D.today >= D.start;
@@ -393,7 +424,7 @@ function render(D) {
   const nowH = new Date(Date.now() + 9 * 3600e3).getUTCHours();
   // 予算ペース（開始日から月末まで）
   const dIdx = +D.today.slice(8), sIdx = D.start.slice(0, 7) === D.month ? +D.start.slice(8) : 1;
-  const runDays = D.daysInMonth - sIdx + 1, passed = Math.max(0, Math.min(runDays, dIdx - sIdx + 1));
+  const runDays = (D.endDay || D.daysInMonth) - sIdx + 1, passed = Math.max(0, Math.min(runDays, dIdx - sIdx + 1));
   const ideal = D.monthBudget * (passed / runDays);
   const elapsedToday = passed > 0 ? (nowH + 1) / 24 : 0;
   const pace = passed > 0 ? M.spend / Math.max(passed - 1 + elapsedToday, 0.25) : 0;
@@ -453,10 +484,12 @@ function render(D) {
   <div class="sec"><h2>今日の時間帯別</h2><span>棒＝消化金額　数字＝リード</span></div>
   <div class="card">${hoursChart(D.hours, nowH)}</div>
 
+  ${areasHtml(D)}
+
   <div class="sec"><h2>広告ごとの成績（今月）</h2><span>CPAがいちばん良い広告を緑で表示</span></div>
   <div class="card tbl"><table>
     <thead><tr><th>広告</th><th>状態</th><th>消化金額</th><th>表示</th><th>クリック率</th><th>リード</th><th>CPA</th><th>今日の消化</th><th>今日のリード</th></tr></thead>
-    <tbody>${D.ads.map((a) => `<tr><td class="nm">${esc(a.name)}</td><td><span class="st ${esc(a.status)}">${esc(STATUS[a.status] || a.status)}</span></td><td class="num">${yen(a.month.spend)}</td><td class="num">${int(a.month.imp)}</td><td class="num">${pct(a.month.ctr)}</td><td class="num">${lead(a.month)}</td><td class="num ${a.month.cpa === bestCpa && isFinite(bestCpa) ? 'best' : ''}">${yen(a.month.cpa)}</td><td class="num">${yen(a.today.spend)}</td><td class="num">${lead(a.today)}</td></tr>`).join('')}</tbody>
+    <tbody>${D.ads.map((a) => `<tr><td class="nm">${areaTag(D, a.area)}${esc(a.name)}</td><td><span class="st ${esc(a.status)}">${esc(STATUS[a.status] || a.status)}</span></td><td class="num">${yen(a.month.spend)}</td><td class="num">${int(a.month.imp)}</td><td class="num">${pct(a.month.ctr)}</td><td class="num">${lead(a.month)}</td><td class="num ${a.month.cpa === bestCpa && isFinite(bestCpa) ? 'best' : ''}">${yen(a.month.cpa)}</td><td class="num">${yen(a.today.spend)}</td><td class="num">${lead(a.today)}</td></tr>`).join('')}</tbody>
   </table></div>
 
   ${bannersHtml(D)}
@@ -474,6 +507,11 @@ function render(D) {
 
   <div class="sec"><h2>どこに届いているか（今月）</h2><span>Metaの集計</span></div>
   <div class="grid three">
+    ${(() => {
+      const tot = {}; for (const r of D.region) { const k = regionArea(r.name); if (k === '不明') continue; const o = tot[k] || (tot[k] = { spend: 0, leads: 0 }); o.spend += r.spend; o.leads += r.leads; }
+      const rows = Object.entries(tot);
+      return rows.length > 1 ? `<div class="card"><div class="lb" style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">エリア別（消化・リード・CPA）</div>${hlist(rows, (r) => r[0], (r) => r[1].spend, (v) => yen(v))}<div class="area-note">${rows.map(([k, o]) => `${esc(k)}：リード${o.leads}件・CPA ${yen(o.leads ? o.spend / o.leads : null)}`).join('<br>')}</div></div>` : '';
+    })()}
     <div class="card"><div class="lb" style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">都県別の消化金額</div>${hlist(D.region, (r) => REGION[r.name] || r.name, (r) => r.spend, yen)}</div>
     <div class="card"><div class="lb" style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">都県別のリード</div>${hlist(D.region.filter((r) => r.leads), (r) => REGION[r.name] || r.name, (r) => r.leads)}</div>
     <div class="card"><div class="lb" style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">年齢別の消化金額</div>${hlist(D.age, (r) => r.name + '歳', (r) => r.spend, yen)}</div>
@@ -482,13 +520,14 @@ function render(D) {
 
   <div class="sec"><h2>届いたお申込みの内訳</h2><span>受付件数 ${int(D.inbox.total)}件（今日 ${int(D.inbox.today)}件）・お名前や電話番号は表示しません</span></div>
   <div class="grid three">
-    <div class="card"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">建物の場所</div>${hlist(D.inbox.area)}</div>
+    ${multiArea(D) ? `<div class="card"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">どのエリアの広告から来たか</div>${hlist(D.inbox.byArea || [])}</div>` : ''}
+    <div class="card"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">建物の場所${multiArea(D) ? '<span style="font-weight:500;color:var(--mute)">（東北の方は「それ以外」）</span>' : ''}</div>${hlist(D.inbox.area)}</div>
     <div class="card"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">建物の状態</div>${hlist(D.inbox.state)}</div>
     <div class="card"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">今の電力会社</div>${hlist(D.inbox.now)}</div>
     <div class="card"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">お電話の希望時間帯</div>${hlist(D.inbox.time)}</div>
   </div>
   <div class="card" style="margin-top:14px"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:4px">最近のお申込み（新しい順）</div>
-    ${D.inbox.recent.length ? `<ul class="recent">${D.inbox.recent.map((r) => `<li><span class="tm num">${esc(r.at)}</span><span>${esc(r.area || '場所未回答')}・${esc(r.state || '状態未回答')}<div class="ad">${esc(r.ad)}</div></span></li>`).join('')}</ul>` : '<div class="empty">まだお申込みはありません</div>'}
+    ${D.inbox.recent.length ? `<ul class="recent">${D.inbox.recent.map((r) => `<li><span class="tm num">${esc(r.at)}</span><span>${esc(r.area || '場所未回答')}・${esc(r.state || '状態未回答')}<div class="ad">${areaTag(D, r.set)}${esc(r.ad)}</div></span></li>`).join('')}</ul>` : '<div class="empty">まだお申込みはありません</div>'}
   </div>
   <div class="card homeadd"><b>📱 スマホのホーム画面に置けます</b><br>iPhone：画面下の共有ボタン（□に↑）→「ホーム画面に追加」／Android：右上の︙→「ホーム画面に追加」。<br>次からはアイコンをタップするだけで、アプリのように開けます。</div>
   <footer>Metaの数字は15分ほど遅れて反映されます。お申込みの件数は受付サーバーに届いた分（テストは除く）です。<br>このページは関係者向けです。リンクを社外に転送しないでください。</footer>`;
