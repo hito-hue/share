@@ -363,10 +363,140 @@ form.f{background:#fff;color:var(--ink);border-radius:20px;padding:30px;box-shad
   .cta-strip{display:none}
   .fix{display:flex}
 }
+
+/* ===== 12/9 トンマナ調整（アイステ採用サイト寄せ・AI感を抜く）
+   文章・構成・配色（紺×深緑）はそのまま。見た目の型だけ変更。このブロックを消せば12/2版に戻る ===== */
+:root{--soft:#3b4a5a;--mute:#66768a;--r:6px;--r-sm:4px;--sh:0 18px 40px -26px rgba(13,33,53,.45);--sh-sm:0 6px 20px -12px rgba(13,33,53,.18)}
+body{letter-spacing:.03em}
+:focus-visible{border-radius:2px}
+section{overflow:hidden}
+
+/* ボタン：角を小さく・光る影なし・矢印は丸囲み */
+.btn{border-radius:4px;letter-spacing:.05em}
+.btn-p{box-shadow:none}
+.btn-o{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-o:hover{background:#eef3f5}
+.btn-l svg{width:26px;height:26px;padding:4px;border:1.5px solid currentColor;border-radius:50%;margin-left:4px}
+
+/* ヒーロー：方眼は斜めの面の中だけ・斜めのブロックを重ねる */
+.hero{background:#fff;padding-bottom:110px}
+.hero::before{content:"";position:absolute;top:0;bottom:0;right:-10%;width:56%;transform:skewX(-12deg);transform-origin:top;background:
+  repeating-linear-gradient(0deg,transparent 0 39px,rgba(14,143,136,.08) 39px 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,rgba(14,143,136,.06) 39px 40px),
+  var(--teal-ll)}
+.hero::after{display:none}
+.eyebrow{background:none;border:0;border-radius:0;padding:0;gap:12px;color:var(--ink);font-size:14px;letter-spacing:.05em}
+.eyebrow b{background:var(--ink);border-radius:0;padding:4px 12px 3px;font-size:12.5px;letter-spacing:.1em}
+.eyebrow::after{content:"";width:40px;height:2px;background:var(--ink);flex:none}
+.hero h1{letter-spacing:.04em}
+.hero h1 em{display:inline-block;color:#fff;padding:.02em .5em .06em;margin:.14em 0 0 -.12em;background:linear-gradient(104deg,transparent .28em,var(--teal) .28em,var(--teal) calc(100% - .28em),transparent calc(100% - .28em))}
+.hero .q{color:var(--ink)}
+.badges{gap:0;background:#fff;border:2px solid var(--ink);border-radius:2px}
+.bd{border:0;border-left:1px solid var(--line-2);border-radius:0;box-shadow:none;padding:12px 16px}
+.bd:first-child{border-left:0}
+.bd small{color:var(--soft);font-weight:700}
+.shot{isolation:isolate}
+.shot::before{content:"";position:absolute;z-index:-1;right:-7%;bottom:-16%;width:48%;height:40%;background:var(--teal);transform:skewX(-14deg)}
+.shot::after{content:"";position:absolute;z-index:-1;left:-2%;top:-7%;width:34%;height:14px;background:#9ed8d2;transform:skewX(-14deg)}
+.frame{border-radius:4px;border-color:#cdd8de}
+.frame .bar{background:var(--ink);border:0;height:28px}
+.frame .bar i{display:none}
+.frame .bar span{margin-left:0;background:none;border:0;border-radius:0;padding:0;color:#fff;font-weight:700;font-size:11.5px;letter-spacing:.05em}
+.frame .bar span::before{content:"";display:inline-block;width:6px;height:6px;background:#5fd3cb;margin-right:8px;vertical-align:middle}
+.shot .chip{border-radius:2px;box-shadow:none}
+
+/* 見出し：紺の四角い札（灰色の帯の段は左に深緑の棒つき） */
+.sec-h .lb{background:var(--ink);color:#fff;padding:5px 16px 4px;font-size:13px;letter-spacing:.14em;border-radius:2px;margin-bottom:16px;line-height:1.5}
+.sec-h .lb::before{display:none}
+.bg2 .sec-h .lb{margin-left:15px;box-shadow:-9px 0 0 0 var(--bg-2),-15px 0 0 0 var(--teal)}
+.sec-h h2{letter-spacing:.04em}
+
+/* お悩み：紺の四角に番号・アイコンは箱なし */
+.issues{gap:28px 20px}
+.is{border-radius:4px;box-shadow:var(--sh-sm);padding:64px 24px 26px}
+.is .n{top:0;left:24px;right:auto;transform:translateY(-50%);width:46px;height:46px;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:16px;letter-spacing:.04em}
+.is .ic{position:absolute;top:20px;right:20px;width:auto;height:auto;background:none;border-radius:0;margin:0}
+.is .ic svg{width:36px;height:36px;stroke:var(--teal)}
+.why strong.mk{background:var(--teal);color:#fff;padding:3px 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.why{line-height:2.3}
+
+/* 画面と効果 */
+.tab{border-radius:4px;border:2px solid var(--ink);color:var(--ink)}
+.tab .num{border-radius:2px;background:#e6edf0}
+.panel{position:relative}
+.panel .frame{position:relative;z-index:1}
+.panel::before{content:"";position:absolute;left:-34px;bottom:44px;width:220px;height:120px;background:var(--teal);transform:skewX(-14deg)}
+.panel::after{content:"";position:absolute;right:-26px;top:58px;width:150px;height:14px;background:#9ed8d2;transform:skewX(-14deg)}
+.cmp h4{border-bottom-style:solid}
+.cmp li::before{border-radius:2px}
+.cmp .a li::before{background:#e6edf0}
+.cmp .b::after{right:-30px;bottom:-20px;width:170px;height:84px;border:0;border-radius:0;background:var(--teal);opacity:.4;transform:skewX(-18deg)}
+.feat h3::before{content:"";width:6px;height:20px;background:var(--teal);flex:none}
+.feat li{border-radius:4px}
+.cta-strip{border:2px solid var(--ink);border-radius:4px;box-shadow:none}
+
+/* 事例 */
+.case{border-radius:6px}
+.case-hd{background:#fff}
+.case-hd .ic{border-radius:4px}
+.ba-row .bf,.ba-row .af{border-radius:4px}
+.voice{border-radius:4px}
+.others span{border-radius:3px}
+
+/* 料金と伴走 */
+.price{border-radius:6px}
+.price .ribbon{background:var(--teal);color:#fff;border-radius:2px;padding:6px 14px;letter-spacing:.05em}
+.ex div{border-radius:4px}
+.calc{border-top-style:solid}
+.price li::before{border-radius:0;width:6px;height:6px}
+.sup{border-radius:6px}
+.sup .k{background:var(--teal);color:#fff;border:0;border-radius:2px;padding:3px 12px;letter-spacing:.06em}
+.steps .ic{border-radius:4px}
+.sup::after{content:"";position:absolute;right:-30px;bottom:-20px;width:170px;height:84px;background:var(--teal);opacity:.4;transform:skewX(-18deg);pointer-events:none}
+.sup>*{position:relative;z-index:1}
+
+/* FAQ */
+.faq details{border-radius:4px}
+.faq summary::before{background:var(--ink);border-radius:2px}
+.faq .a::before{border-radius:2px}
+
+/* 申し込み */
+.contact::after{content:"hakamory";position:absolute;right:-1%;bottom:-.2em;font:800 clamp(90px,15vw,220px)/1 Manrope,sans-serif;letter-spacing:-.03em;color:rgba(255,255,255,.04);pointer-events:none}
+.contact h2::before{content:"";display:block;width:60px;height:8px;background:var(--teal);transform:skewX(-20deg);margin:0 0 20px 4px}
+.chk li svg{background:var(--teal);stroke:#fff;border-radius:2px;padding:2px}
+.chk li svg circle{display:none}
+.tel{border-radius:4px}
+form.f{border-radius:6px}
+.f input[type=text],.f input[type=tel],.f input[type=email],.f select{border-radius:4px}
+.hope span{border-radius:4px}
+
+@media (max-width:720px){
+  body{letter-spacing:.02em}
+  .sec-h h2{letter-spacing:.01em}
+  #price .sec-h h2{font-size:23px}
+  .cmp .b::after,.sup::after{display:none}
+  .hero{padding-bottom:40px}
+  .hero::before{width:44%;right:-22%}
+  .eyebrow{flex-wrap:wrap;gap:6px 10px}
+  .eyebrow b{white-space:nowrap}
+  .eyebrow::after{display:none}
+  .hero h1 em{margin-top:.18em}
+  .badges{grid-template-columns:1fr 1fr;gap:0}
+  .badges .bd:first-child{border-bottom:1px solid var(--line-2)}
+  .badges .bd:nth-child(2){border-left:0}
+  .issues{gap:30px}
+  .is{padding:32px 18px 18px}
+  .is .ic{display:none}
+  .is .n{display:grid;left:18px;width:38px;height:38px;font-size:14px}
+  .panel::before{left:-40px;width:140px;height:80px;bottom:74px}
+  .panel::after{display:none}
+  .why{line-height:2}
+  .why strong.mk{line-height:2.1}
+}
 </style>
 </head>
 <body>
-<div class="note-bar">確認用（清書版・12/2）｜このページのフォームからは送信されません</div>
+<div class="note-bar">確認用（清書版・12/9 デザイン調整）｜このページのフォームからは送信されません</div>
 
 <header class="hd" id="hd">
   <div class="wrap">
