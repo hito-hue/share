@@ -46,6 +46,16 @@ h1{font-size:20px;line-height:1.35;margin:4px 0 0;font-weight:700}
 .sec h2{font-size:15px;margin:0;font-weight:700}
 .atag{display:inline-block;font-size:10.5px;font-weight:700;line-height:1;padding:3px 6px;border-radius:5px;background:#e0ecff;color:#1d4ed8;margin-right:6px;vertical-align:1px}
 .atag.th{background:#dcfce7;color:#15803d}
+.atag.both{background:#fef3c7;color:#b45309}
+.atag.lp{background:#f3e8ff;color:#7e22ce}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px;font-size:12px}
+.flow span{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:5px 9px;font-weight:600;color:#0f172a}
+.flow i{font-style:normal;color:var(--mute)}
+.prep{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.prep li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.6}
+.prep li b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;font-size:12px;background:#e2e8f0;color:#475569}
+.prep li.ok b{background:#dcfce7;color:#15803d}
+.prep li small{display:block;color:var(--mute);font-size:11.5px}
 .area-note{font-size:11.5px;color:var(--mute);margin-top:10px;line-height:1.7}
 .sec span{font-size:12px;color:var(--mute)}
 .two{grid-template-columns:1.25fr 1fr}
@@ -184,7 +194,11 @@ const REGION = { Tokyo: '東京都', 'Kanagawa Prefecture': '神奈川県', 'Sai
 const TOHOKU = ['Aomori Prefecture', 'Iwate Prefecture', 'Miyagi Prefecture', 'Akita Prefecture', 'Yamagata Prefecture', 'Fukushima Prefecture'];
 const regionArea = (n) => (TOHOKU.includes(n) ? '東北' : n === 'Unknown' ? '不明' : '関東');
 const multiArea = (D) => (D.areas || []).length > 1;
-const areaTag = (D, a) => (multiArea(D) && a ? `<span class="atag ${a === '東北' ? 'th' : ''}">${esc(a)}</span>` : '');
+const areaCls = (a) => (a === '東北' ? 'th' : /＋/.test(a || '') ? 'both' : '');
+const areaTag = (D, a) => (multiArea(D) && a ? `<span class="atag ${areaCls(a)}">${esc(a)}</span>` : '');
+// 形（フォーム版／LP版）の札：LP版のキャンペーンができてから出す（2026-12-09 MTG）
+const multiKind = (D) => (D.kinds || []).length > 1;
+const kindTag = (D, k) => (multiKind(D) && k ? `<span class="atag ${k === 'LP版' ? 'lp' : ''}">${esc(k)}</span>` : '');
 const PLAT = { facebook: 'Facebook', instagram: 'Instagram', whatsapp: 'WhatsApp', audience_network: 'Audience Network', messenger: 'Messenger', threads: 'Threads' };
 
 // 鍵なしで開ける（2026-11-25 伊藤さん「開けないって。鍵なしでいい」）
@@ -307,7 +321,7 @@ function guardHtml(D) {
       ${gauge(zero ? a.spend : a.cpa, '')}</div>`;
   };
   return `
-  <div class="sec"><h2>自動停止ライン（${yen(L)}）</h2><span>配信開始からの通算で判定</span></div>
+  <div class="sec"><h2>自動停止ライン（${yen(L)}）</h2><span>配信開始からの通算で判定${(G.excluded || []).length ? `・対象は${esc(C.kind || 'フォーム版')}だけ` : ''}</span></div>
   <div class="grid two">
     <div class="card guardc">
       <div class="gtop"><div class="lb">キャンペーン全体のCPA（通算）</div>${chip}</div>
@@ -330,7 +344,7 @@ function guardHtml(D) {
       <div class="galist">${ads.map(row).join('')}</div>
     </div>
   </div>
-  <div class="gfoot">※リードがある広告は1本ずつでは止まりません（キャンペーン全体で判定）。止まったものをそのまま再開すると、通算の数字ですぐにまた止まります。</div>`;
+  <div class="gfoot">※リードがある広告は1本ずつでは止まりません（キャンペーン全体で判定）。止まったものをそのまま再開すると、通算の数字ですぐにまた止まります。${(G.excluded || []).length ? `<br>※判定の対象は${esc(C.kind || 'フォーム版')}のキャンペーンだけです。${esc([...new Set(G.excluded.map((x) => x.kind))].join('・'))}は自動では止まりません（下の「フォーム版とLP版の比較」と毎朝のCPA報告で見ます）。` : ''}</div>`;
 }
 
 // 申込フォーム（Metaのインスタントフォーム v4）の文面。2026-11-26 Metaの管理画面のフォームプレビューから写したもの
@@ -360,9 +374,10 @@ function bannersHtml(D) {
   if (!C.length) return '';
   // 同じバナーを関東・東北の両方で配信していても、バナーごとに合計して出す
   const byName = new Map();
-  for (const a of D.ads) { const o = byName.get(a.name) || { spend: 0, leads: 0 }; o.spend += a.month.spend; o.leads += a.month.leads; byName.set(a.name, o); }
+  const base = (n) => String(n || '').replace(/^LP版?[_＿]/i, ''); // LP版の広告は名前の頭に「LP版_」→ 同じバナーとして合計
+  for (const a of D.ads) { const k = base(a.name), o = byName.get(k) || { spend: 0, leads: 0 }; o.spend += a.month.spend; o.leads += a.month.leads; byName.set(k, o); }
   const card = (c, i) => {
-    const s = byName.get(c.name), m = s && { leads: s.leads, cpa: s.leads ? s.spend / s.leads : null };
+    const s = byName.get(base(c.name)), m = s && { leads: s.leads, cpa: s.leads ? s.spend / s.leads : null };
     const [first, ...rest] = c.body.split('\n');
     return `<article class="adc">
       <div class="adh"><div class="av">${ICON_HOME}</div><div style="min-width:0"><b>${esc(FORM.page)}</b><small>広告</small></div></div>
@@ -397,13 +412,53 @@ function formHtml() {
   <div class="fnote">Metaの管理画面のフォームプレビューの文面をそのまま再現しています（${F.asOf}時点・フォーム「${esc(F.name)}」）。実際のスマホでは1画面ずつ進みます。名前・電話番号はFacebookの登録内容が自動で入ります。</div></div>`;
 }
 
+// フォーム版とLP版の比較（2026-12-09 部内MTG「同じバナーでインスタントフォーム版とLP版を分けて回す・予算は半分ずつ」）
+// LP版のキャンペーンがまだ無いときは、つながり方と準備の状況を出す
+function kindsHtml(D) {
+  const K = D.kinds || [];
+  if (!K.length) return '';
+  const px = D.lpPrep?.pixel;
+  const flow = `<div class="flow"><span>LP版の広告</span><i>→</i><span>空き家LP</span><i>→</i><span>申込</span><i>→</i><span>Teams通知・リード台帳（流入元「Meta（LP経由）」）</span><i>＋</i><span>Metaの計測（ピクセル）</span><i>→</i><span>このダッシュボード・毎朝のCPA報告</span></div>`;
+  if (!multiKind(D)) {
+    const item = (ok, t, sub) => `<li class="${ok ? 'ok' : ''}"><b>${ok ? '✓' : '・'}</b><span>${t}${sub ? `<small>${sub}</small>` : ''}</span></li>`;
+    return `<div class="sec"><h2>フォーム版とLP版の比較</h2><span>LP版の広告を追加すると、ここにフォーム版と並べて表示します</span></div>
+    <div class="card">
+      <div style="font-size:12px;color:var(--sub);font-weight:600">LP版のつながり方</div>${flow}
+      <ul class="prep">
+        ${item(true, 'LPの申込 → Teams通知・リード台帳', '広告のURLの印（utm）で「Meta（LP経由）」と、どのバナーか（CR-001〜）が自動で入ります')}
+        ${item(true, 'このダッシュボード・毎朝のCPA報告', 'フォーム版とLP版を分けて、消化・リード・CPAを並べます')}
+        ${item(!!px, `Metaの計測（ピクセル）${px ? '：設置済み' : '：まだありません'}`, px ? `最終受信 ${esc(px.lastFired || 'まだ受信なし')}` : 'LPの申込完了ページに入れると、MetaがLPの申込を数えて学習できます')}
+        ${item(true, '自動停止ルール：LP版は対象外', 'ルールはフォーム版のキャンペーンだけを見ているので、LP版は自動では止まりません。LP版のCPAはここと毎朝の報告で見ます')}
+      </ul>
+    </div>`;
+  }
+  const md = (s) => (s ? `${+s.slice(5, 7)}/${+s.slice(8)}` : '');
+  const best = Math.min(...K.map((k) => k.month.cpa ?? Infinity));
+  // LP版：Metaの計測がまだ数えていなくても、受付件数でCPAの目安を出す
+  const cpaIn = (k) => (k.inbox.month ? k.month.spend / k.inbox.month : null);
+  const row = (k) => `<tr><td class="nm" style="min-width:130px">${kindTag(D, k.kind)}<span style="color:var(--mute);font-size:11.5px">${esc(md(k.start))}〜</span></td>
+    <td><span class="st ${esc(k.status)}">${esc(STATUS[k.status] || k.status)}</span></td>
+    <td class="num">${yen(k.dailyBudget)}</td>
+    <td class="num">${yen(k.month.spend)}</td><td class="num"><b>${k.month.leads}件</b></td><td class="num">${k.inbox.month}件</td>
+    <td class="num ${k.month.cpa === best && isFinite(best) ? 'best' : ''}">${yen(k.month.cpa)}</td><td class="num">${yen(cpaIn(k))}</td>
+    <td class="num">${pct(k.month.ctr)}</td><td class="num">${pct(k.month.cvr, 1)}</td>
+    <td class="num">${yen(k.today.spend)}</td><td class="num">${k.today.leads}件</td><td class="num">${yen(k.total.cpa)}</td></tr>`;
+  return `<div class="sec"><h2>フォーム版とLP版の比較</h2><span>同じバナーで、申込の場所だけを変えて比べています</span></div>
+  <div class="card tbl"><table>
+    <thead><tr><th>形・開始日</th><th>状態</th><th>1日の予算</th><th>今月の消化</th><th>今月のリード</th><th>受付件数</th><th>CPA</th><th>CPA（受付ベース）</th><th>クリック率</th><th>申込率</th><th>今日の消化</th><th>今日のリード</th><th>通算CPA</th></tr></thead>
+    <tbody>${K.map(row).join('')}</tbody>
+  </table>
+  <div class="area-note">リード＝Metaが数えた申込（LP版はLPの申込完了ページの計測${px ? '' : '<b>：まだ未設置のため0件と出ます</b>'}）。受付件数＝受付サーバーに届いた申込（今月・テストは除く。LP版は広告のURLの印で判定）。自動停止ルールはフォーム版だけが対象です。</div>
+  <div style="padding:0 16px 14px">${flow}</div></div>`;
+}
+
 // エリア（広告セット）ごとの成績（2026-12-08 小林さん「Meta広告のエリアに東北も追加」）
 function areasHtml(D) {
   const A = D.areas || [];
   if (!A.length) return '';
   const md = (s) => (s ? `${+s.slice(5, 7)}/${+s.slice(8)}` : '');
   const best = Math.min(...A.map((a) => a.month.cpa ?? Infinity));
-  const row = (a) => `<tr><td class="nm" style="min-width:150px"><span class="atag ${a.area === '東北' ? 'th' : ''}">${esc(a.area)}</span><span style="color:var(--mute);font-size:11.5px">${esc(md(a.start))}〜${esc(md(a.end))}</span></td>
+  const row = (a) => `<tr><td class="nm" style="min-width:150px">${kindTag(D, a.kind)}<span class="atag ${areaCls(a.area)}">${esc(a.area)}</span><span style="color:var(--mute);font-size:11.5px">${esc(md(a.start))}〜${esc(md(a.end))}</span></td>
     <td><span class="st ${esc(a.status)}">${esc(STATUS[a.status] || a.status)}</span></td>
     <td class="num">${yen(a.month.spend)}</td><td class="num"><b>${a.month.leads}件</b></td>
     <td class="num ${A.length > 1 && a.month.cpa === best && isFinite(best) ? 'best' : ''}">${yen(a.month.cpa)}</td>
@@ -414,7 +469,7 @@ function areasHtml(D) {
     <thead><tr><th>エリア・配信期間</th><th>状態</th><th>今月の消化</th><th>今月のリード</th><th>今月のCPA</th><th>今日の消化</th><th>今日のリード</th><th>通算CPA</th><th>受付件数</th></tr></thead>
     <tbody>${A.map(row).join('')}</tbody>
   </table>
-  <div class="area-note">${A.length > 1 ? '予算（1日' + yen(D.dailyBudget) + '）はキャンペーン全体で、Metaが成果の出やすいエリアへ自動で振り分けます。' : '東北の広告を追加すると、ここに関東と並べて表示します。'}受付件数＝受付サーバーに届いた申込（テストは除く）。</div></div>`;
+  <div class="area-note">${multiKind(D) ? '予算はフォーム版とLP版で分けています（上の「フォーム版とLP版の比較」）。同じ形の中では、Metaが成果の出やすいエリアへ自動で振り分けます。' : A.length > 1 ? '予算（1日' + yen(D.dailyBudget) + '）はキャンペーン全体で、Metaが成果の出やすいエリアへ自動で振り分けます。' : '東北を追加すると、ここに関東と並べて表示します。'}受付件数＝受付サーバーに届いた申込（テストは除く）。</div></div>`;
 }
 
 function render(D) {
@@ -484,12 +539,13 @@ function render(D) {
   <div class="sec"><h2>今日の時間帯別</h2><span>棒＝消化金額　数字＝リード</span></div>
   <div class="card">${hoursChart(D.hours, nowH)}</div>
 
+  ${kindsHtml(D)}
   ${areasHtml(D)}
 
   <div class="sec"><h2>広告ごとの成績（今月）</h2><span>CPAがいちばん良い広告を緑で表示</span></div>
   <div class="card tbl"><table>
     <thead><tr><th>広告</th><th>状態</th><th>消化金額</th><th>表示</th><th>クリック率</th><th>リード</th><th>CPA</th><th>今日の消化</th><th>今日のリード</th></tr></thead>
-    <tbody>${D.ads.map((a) => `<tr><td class="nm">${areaTag(D, a.area)}${esc(a.name)}</td><td><span class="st ${esc(a.status)}">${esc(STATUS[a.status] || a.status)}</span></td><td class="num">${yen(a.month.spend)}</td><td class="num">${int(a.month.imp)}</td><td class="num">${pct(a.month.ctr)}</td><td class="num">${lead(a.month)}</td><td class="num ${a.month.cpa === bestCpa && isFinite(bestCpa) ? 'best' : ''}">${yen(a.month.cpa)}</td><td class="num">${yen(a.today.spend)}</td><td class="num">${lead(a.today)}</td></tr>`).join('')}</tbody>
+    <tbody>${D.ads.map((a) => `<tr><td class="nm">${kindTag(D, a.kind)}${areaTag(D, a.area)}${esc(a.name)}</td><td><span class="st ${esc(a.status)}">${esc(STATUS[a.status] || a.status)}</span></td><td class="num">${yen(a.month.spend)}</td><td class="num">${int(a.month.imp)}</td><td class="num">${pct(a.month.ctr)}</td><td class="num">${lead(a.month)}</td><td class="num ${a.month.cpa === bestCpa && isFinite(bestCpa) ? 'best' : ''}">${yen(a.month.cpa)}</td><td class="num">${yen(a.today.spend)}</td><td class="num">${lead(a.today)}</td></tr>`).join('')}</tbody>
   </table></div>
 
   ${bannersHtml(D)}
@@ -527,7 +583,7 @@ function render(D) {
     <div class="card"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">お電話の希望時間帯</div>${hlist(D.inbox.time)}</div>
   </div>
   <div class="card" style="margin-top:14px"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:4px">最近のお申込み（新しい順）</div>
-    ${D.inbox.recent.length ? `<ul class="recent">${D.inbox.recent.map((r) => `<li><span class="tm num">${esc(r.at)}</span><span>${esc(r.area || '場所未回答')}・${esc(r.state || '状態未回答')}<div class="ad">${areaTag(D, r.set)}${esc(r.ad)}</div></span></li>`).join('')}</ul>` : '<div class="empty">まだお申込みはありません</div>'}
+    ${D.inbox.recent.length ? `<ul class="recent">${D.inbox.recent.map((r) => `<li><span class="tm num">${esc(r.at)}</span><span>${esc(r.area || '場所未回答')}・${esc(r.state || '状態未回答')}<div class="ad">${kindTag(D, r.kind)}${areaTag(D, r.set)}${esc(r.ad)}</div></span></li>`).join('')}</ul>` : '<div class="empty">まだお申込みはありません</div>'}
   </div>
   <div class="card homeadd"><b>📱 スマホのホーム画面に置けます</b><br>iPhone：画面下の共有ボタン（□に↑）→「ホーム画面に追加」／Android：右上の︙→「ホーム画面に追加」。<br>次からはアイコンをタップするだけで、アプリのように開けます。</div>
   <footer>Metaの数字は15分ほど遅れて反映されます。お申込みの件数は受付サーバーに届いた分（テストは除く）です。<br>このページは関係者向けです。リンクを社外に転送しないでください。</footer>`;
