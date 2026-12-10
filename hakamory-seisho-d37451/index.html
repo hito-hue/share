@@ -6,18 +6,21 @@
 <meta name="robots" content="noindex,nofollow">
 <title>墓地管理台帳をクラウドへ｜クラウド型 霊園管理システム hakamory（ハカモリー）</title>
 <meta name="description" content="hakamory（ハカモリー）は、墓地台帳と管理料の請求をクラウドでまとめる霊園・寺院向けの霊園管理システム・墓地管理システムです。月額利用料は1区画50円（税抜）、最初の3か月は月額利用料0円（初期費用は別途）。">
-<link rel="icon" href="img/logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0d2135; --ink-2:#1d3550; --soft:#4f6478; --mute:#7a8b9b;
-  --teal:#0e8f88; --teal-d:#0b6f69; --teal-l:#e7f4f3; --teal-ll:#f3faf9;
-  --bg:#ffffff; --bg-2:#f5f8f9; --line:#e1e9ec; --line-2:#cfdbe0;
+  --ink:#062d5a; --ink-2:#18334d; --soft:#50667b; --mute:#7a8b9b;
+  --teal:#006c94; --teal-d:#005a7c; --teal-l:#e7f6fc; --teal-ll:#f4f9fc;
+  --bg:#ffffff; --bg-2:#f4f9fc; --line:#d9e6ef; --line-2:#c5d7e4;
   --mark:rgba(255,214,102,.55); --warn:#c2410c;
   --r:16px; --r-sm:10px; --maxw:1120px;
-  --sh:0 24px 60px -30px rgba(13,33,53,.35); --sh-sm:0 10px 30px -18px rgba(13,33,53,.3);
+  --sh:0 24px 60px -30px rgba(6,45,90,.35); --sh-sm:0 10px 30px -18px rgba(6,45,90,.3);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -42,7 +45,7 @@ a{color:inherit}
 .hd .sp{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none;border-radius:999px;transition:transform .15s,box-shadow .2s,background .2s,color .2s;cursor:pointer;border:0;font-family:inherit;white-space:nowrap}
 .btn:active{transform:translateY(1px)}
-.btn-p{background:var(--teal);color:#fff;box-shadow:0 10px 24px -12px rgba(14,143,136,.8)}
+.btn-p{background:var(--teal);color:#fff;box-shadow:0 10px 24px -12px rgba(0,108,148,.8)}
 .btn-p:hover{background:var(--teal-d)}
 .btn-o{background:#fff;color:var(--teal-d);box-shadow:inset 0 0 0 1.5px var(--teal)}
 .btn-o:hover{background:var(--teal-ll)}
@@ -53,12 +56,12 @@ a{color:inherit}
 /* ヒーロー */
 .hero{position:relative;overflow:hidden;padding:56px 0 120px;background:
   linear-gradient(180deg,#fff 0%,rgba(255,255,255,0) 30%),
-  repeating-linear-gradient(0deg,transparent 0 39px,rgba(14,143,136,.07) 39px 40px),
-  repeating-linear-gradient(90deg,transparent 0 39px,rgba(14,143,136,.05) 39px 40px),
+  repeating-linear-gradient(0deg,transparent 0 39px,rgba(0,108,148,.07) 39px 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,rgba(0,108,148,.05) 39px 40px),
   var(--teal-ll)}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--teal-d);background:#fff;border:1px solid #cfe7e5;border-radius:999px;padding:5px 14px 5px 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--teal-d);background:#fff;border:1px solid #cde8f4;border-radius:999px;padding:5px 14px 5px 8px}
 .eyebrow b{background:var(--teal);color:#fff;border-radius:999px;font-size:11.5px;padding:2px 9px}
 .hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.28;font-weight:900;letter-spacing:.01em;margin:18px 0 14px}
 .hero h1 em{font-style:normal;color:var(--teal-d)}
@@ -79,7 +82,7 @@ a{color:inherit}
 .frame .bar i{width:9px;height:9px;border-radius:50%;background:#d5dde2}
 .frame .bar span{margin-left:10px;font-size:11px;color:var(--mute);background:#fff;border-radius:6px;padding:1px 10px;border:1px solid var(--line)}
 .shot .f1{transform:translateX(4%)}
-.shot .f2{position:absolute;left:-6%;bottom:-12%;width:70%;box-shadow:0 30px 60px -28px rgba(13,33,53,.55)}
+.shot .f2{position:absolute;left:-6%;bottom:-12%;width:70%;box-shadow:0 30px 60px -28px rgba(6,45,90,.55)}
 .shot .chip{position:absolute;right:-1%;bottom:-4%;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.5;box-shadow:var(--sh)}
 .shot .chip b{display:block;font-size:15px}
 .shot .cap{font-size:11.5px;color:var(--mute);margin-top:24%;text-align:right;padding-right:4%}
@@ -121,13 +124,13 @@ section{padding:88px 0}
 .cmp .col{border-radius:var(--r);padding:26px 26px 22px}
 .cmp .a{background:#fff;border:1px solid var(--line)}
 .cmp .b{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.cmp .b::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:28px solid rgba(14,143,136,.25)}
+.cmp .b::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:28px solid rgba(0,108,148,.25)}
 .cmp h4{display:flex;align-items:baseline;justify-content:space-between;font-size:16px;margin-bottom:14px;border-bottom:1px dashed var(--line-2);padding-bottom:12px}
 .cmp .b h4{border-color:rgba(255,255,255,.2)}
 .cmp h4 .num{font-size:40px;line-height:1}
 .cmp h4 .num small{font-size:15px;font-family:"Noto Sans JP";font-weight:700;margin-left:2px}
 .cmp .a h4 .num{color:var(--mute)}
-.cmp .b h4 .num{color:#5fd3cb}
+.cmp .b h4 .num{color:#5cc6ec}
 .cmp ol{list-style:none;counter-reset:s}
 .cmp li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.6;padding:6px 0}
 .cmp li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px Manrope;margin-top:1px}
@@ -176,7 +179,7 @@ section{padding:88px 0}
 .ba-row .to{display:grid;place-items:center}
 .ba-row .to svg{width:24px;height:24px;stroke:var(--teal)}
 .voice{margin:0 30px 28px;padding:20px 24px 20px 58px;background:var(--ink);color:#fff;border-radius:14px;position:relative;font-size:15.5px;line-height:1.85;font-weight:500}
-.voice::before{content:"“";position:absolute;left:18px;top:2px;font:800 54px/1 Manrope;color:#5fd3cb}
+.voice::before{content:"“";position:absolute;left:18px;top:2px;font:800 54px/1 Manrope;color:#5cc6ec}
 .voice cite{display:block;font-style:normal;font-size:12.5px;color:#a9bccb;margin-top:6px}
 .others{max-width:980px;margin:22px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;font-size:14px;color:var(--soft)}
 .others span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink);font-weight:700}
@@ -205,13 +208,13 @@ section{padding:88px 0}
 .price li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
 .sup{background:var(--ink);color:#fff;border-radius:20px;padding:30px;position:relative;overflow:hidden}
 .sup::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.04) 31px 32px);pointer-events:none}
-.sup .k{display:inline-block;font-size:12.5px;font-weight:700;color:#5fd3cb;border:1px solid rgba(95,211,203,.4);border-radius:999px;padding:3px 12px}
+.sup .k{display:inline-block;font-size:12.5px;font-weight:700;color:#5cc6ec;border:1px solid rgba(0,165,217,.4);border-radius:999px;padding:3px 12px}
 .sup h3{font-size:22px;line-height:1.5;margin:12px 0 18px}
 .steps{list-style:none;position:relative}
 .steps li{position:relative;display:flex;gap:16px;padding:0 0 22px}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:46px;bottom:4px;width:2px;background:rgba(255,255,255,.18)}
-.steps .ic{width:44px;height:44px;border-radius:12px;background:rgba(14,143,136,.25);border:1px solid rgba(95,211,203,.35);display:grid;place-items:center;flex:none}
-.steps .ic svg{width:24px;height:24px;stroke:#5fd3cb}
+.steps .ic{width:44px;height:44px;border-radius:12px;background:rgba(0,108,148,.25);border:1px solid rgba(0,165,217,.35);display:grid;place-items:center;flex:none}
+.steps .ic svg{width:24px;height:24px;stroke:#5cc6ec}
 .steps b{display:block;font-size:16px;line-height:1.5;margin-top:2px}
 .steps small{display:block;font-size:12.5px;color:#a9bccb;line-height:1.6;margin-top:2px}
 
@@ -236,7 +239,7 @@ section{padding:88px 0}
 .contact .lead{color:#c3d3df;margin-top:14px}
 .chk{list-style:none;margin:24px 0}
 .chk li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;padding:8px 0}
-.chk li svg{width:24px;height:24px;flex:none;stroke:#5fd3cb}
+.chk li svg{width:24px;height:24px;flex:none;stroke:#5cc6ec}
 .tel{display:block;margin-top:10px;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px 18px}
 .tel small{display:block;font-size:12.5px;color:#a9bccb}
 .tel b{font-size:26px;letter-spacing:.02em}
@@ -249,7 +252,7 @@ form.f{background:#fff;color:var(--ink);border-radius:20px;padding:30px;box-shad
 .opt{background:var(--bg-2);color:var(--mute)}
 .f input[type=text],.f input[type=tel],.f input[type=email],.f select{width:100%;font:inherit;font-size:16px;border:1px solid var(--line-2);border-radius:10px;padding:12px 14px;background:#fff;color:var(--ink);appearance:none;-webkit-appearance:none}
 .f select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
-.f input:focus,.f select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,143,136,.18)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,108,148,.18)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hope{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hope label{position:relative;cursor:pointer}
@@ -366,7 +369,7 @@ form.f{background:#fff;color:var(--ink);border-radius:20px;padding:30px;box-shad
 
 /* ===== 12/9 トンマナ調整（アイステ採用サイト寄せ・AI感を抜く）
    文章・構成・配色（紺×深緑）はそのまま。見た目の型だけ変更。このブロックを消せば12/2版に戻る ===== */
-:root{--soft:#3b4a5a;--mute:#66768a;--r:6px;--r-sm:4px;--sh:0 18px 40px -26px rgba(13,33,53,.45);--sh-sm:0 6px 20px -12px rgba(13,33,53,.18)}
+:root{--soft:#3b4a5a;--mute:#66768a;--r:6px;--r-sm:4px;--sh:0 18px 40px -26px rgba(6,45,90,.45);--sh-sm:0 6px 20px -12px rgba(6,45,90,.18)}
 body{letter-spacing:.03em}
 :focus-visible{border-radius:2px}
 section{overflow:hidden}
@@ -375,14 +378,14 @@ section{overflow:hidden}
 .btn{border-radius:4px;letter-spacing:.05em}
 .btn-p{box-shadow:none}
 .btn-o{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn-o:hover{background:#eef3f5}
+.btn-o:hover{background:#eef5fa}
 .btn-l svg{width:26px;height:26px;padding:4px;border:1.5px solid currentColor;border-radius:50%;margin-left:4px}
 
 /* ヒーロー：方眼は斜めの面の中だけ・斜めのブロックを重ねる */
 .hero{background:#fff;padding-bottom:110px}
 .hero::before{content:"";position:absolute;top:0;bottom:0;right:-10%;width:56%;transform:skewX(-12deg);transform-origin:top;background:
-  repeating-linear-gradient(0deg,transparent 0 39px,rgba(14,143,136,.08) 39px 40px),
-  repeating-linear-gradient(90deg,transparent 0 39px,rgba(14,143,136,.06) 39px 40px),
+  repeating-linear-gradient(0deg,transparent 0 39px,rgba(0,108,148,.08) 39px 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,rgba(0,108,148,.06) 39px 40px),
   var(--teal-ll)}
 .hero::after{display:none}
 .eyebrow{background:none;border:0;border-radius:0;padding:0;gap:12px;color:var(--ink);font-size:14px;letter-spacing:.05em}
@@ -397,12 +400,12 @@ section{overflow:hidden}
 .bd small{color:var(--soft);font-weight:700}
 .shot{isolation:isolate}
 .shot::before{content:"";position:absolute;z-index:-1;right:-7%;bottom:-16%;width:48%;height:40%;background:var(--teal);transform:skewX(-14deg)}
-.shot::after{content:"";position:absolute;z-index:-1;left:-2%;top:-7%;width:34%;height:14px;background:#9ed8d2;transform:skewX(-14deg)}
-.frame{border-radius:4px;border-color:#cdd8de}
+.shot::after{content:"";position:absolute;z-index:-1;left:-2%;top:-7%;width:34%;height:14px;background:#a6def3;transform:skewX(-14deg)}
+.frame{border-radius:4px;border-color:#cbdbe7}
 .frame .bar{background:var(--ink);border:0;height:28px}
 .frame .bar i{display:none}
 .frame .bar span{margin-left:0;background:none;border:0;border-radius:0;padding:0;color:#fff;font-weight:700;font-size:11.5px;letter-spacing:.05em}
-.frame .bar span::before{content:"";display:inline-block;width:6px;height:6px;background:#5fd3cb;margin-right:8px;vertical-align:middle}
+.frame .bar span::before{content:"";display:inline-block;width:6px;height:6px;background:#5cc6ec;margin-right:8px;vertical-align:middle}
 .shot .chip{border-radius:2px;box-shadow:none}
 
 /* 見出し：紺の四角い札（灰色の帯の段は左に深緑の棒つき） */
@@ -422,14 +425,14 @@ section{overflow:hidden}
 
 /* 画面と効果 */
 .tab{border-radius:4px;border:2px solid var(--ink);color:var(--ink)}
-.tab .num{border-radius:2px;background:#e6edf0}
+.tab .num{border-radius:2px;background:#e3edf4}
 .panel{position:relative}
 .panel .frame{position:relative;z-index:1}
 .panel::before{content:"";position:absolute;left:-34px;bottom:44px;width:220px;height:120px;background:var(--teal);transform:skewX(-14deg)}
-.panel::after{content:"";position:absolute;right:-26px;top:58px;width:150px;height:14px;background:#9ed8d2;transform:skewX(-14deg)}
+.panel::after{content:"";position:absolute;right:-26px;top:58px;width:150px;height:14px;background:#a6def3;transform:skewX(-14deg)}
 .cmp h4{border-bottom-style:solid}
 .cmp li::before{border-radius:2px}
-.cmp .a li::before{background:#e6edf0}
+.cmp .a li::before{background:#e3edf4}
 .cmp .b::after{right:-30px;bottom:-20px;width:170px;height:84px;border:0;border-radius:0;background:var(--teal);opacity:.4;transform:skewX(-18deg)}
 .feat h3::before{content:"";width:6px;height:20px;background:var(--teal);flex:none}
 .feat li{border-radius:4px}
@@ -493,10 +496,34 @@ form.f{border-radius:6px}
   .why{line-height:2}
   .why strong.mk{line-height:2.1}
 }
+
+/* ===== 12/10 公式サイト（lp.hakamory.com）のトンマナに合わせる＋画像の縦横比の修正
+   ・色：紺 #062d5a（ボタン・見出し）／青緑 #006c94（強調）／水色 #00a5d9・#e7f6fc（線・背景）
+   ・ボタン：公式と同じ「紺のベタ・白の太字・角丸8px・影なし」
+   ・画像：height属性のせいで縦に伸びていたのを height:auto で元の比率に ===== */
+img{height:auto}
+body{color:#18334d}
+.btn{border-radius:8px}
+.btn-p{background:var(--ink);color:#fff;box-shadow:none}
+.btn-p:hover{background:#0b3f78}
+.btn-o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-o:hover{background:#e7f6fc}
+.hero::before{background:
+  repeating-linear-gradient(0deg,transparent 0 39px,rgba(0,108,148,.07) 39px 40px),
+  repeating-linear-gradient(90deg,transparent 0 39px,rgba(0,108,148,.05) 39px 40px),
+  #e7f6fc}
+.shot::after{background:#00a5d9}
+.eyebrow::after{background:#00a5d9}
+.bg2 .sec-h .lb{box-shadow:-9px 0 0 0 var(--bg-2),-15px 0 0 0 #00a5d9}
+/* ヒーローの画面写真：本来の比率で低くなった分、請求管理の画面を下に並べ、注記が隠れないように */
+.shot .f2{position:relative;left:-6%;bottom:auto;margin-top:-7%;width:70%}
+.shot .chip{top:auto;bottom:52px;right:-1%}
+.shot .cap{margin-top:16px}
+.shot::before{bottom:44px;height:48%}
 </style>
 </head>
 <body>
-<div class="note-bar">確認用（清書版・12/9 デザイン調整）｜このページのフォームからは送信されません</div>
+<div class="note-bar">確認用（清書版・12/10 画像比率と色を調整）｜このページのフォームからは送信されません</div>
 
 <header class="hd" id="hd">
   <div class="wrap">
