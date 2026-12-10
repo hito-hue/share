@@ -188,7 +188,7 @@ footer{margin-top:28px;font-size:11.5px;color:var(--mute);line-height:1.8;text-a
 .pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
 .pc.win{border:2px solid #06c755}
-.pc .ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px}
+.pc .ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px;min-height:66px}
 .pc .ph b{font-size:15px}.pc .ph small{display:block;font-size:11px;color:var(--mute);margin-top:2px;font-weight:500}
 .badge{flex:none;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#eef0f4;color:var(--sub)}
 .badge.ok{background:#e3f9eb;color:#048a3d}
@@ -336,7 +336,120 @@ function bannersHtml(D) {
   return `<div class="sec"><h2>配信中のバナー</h2><span>画像をタップで大きく</span></div><div class="adsg" style="grid-template-columns:repeat(3,minmax(0,1fr))">${C.map(card).join('')}</div>`;
 }
 
+// 表示の切り替え（#line で LINE配信レポートを直接開ける）
+let VIEW = location.hash === '#line' ? 'line' : 'ads';
+const tabsHtml = (D) => D.line ? `<nav class="tabs" aria-label="表示の切り替え"><a class="tab${VIEW === 'ads' ? ' on' : ''}" href="#ads" data-view="ads">📣 Meta広告</a><a class="tab${VIEW === 'line' ? ' on' : ''}" href="#line" data-view="line">💬 LINE配信レポート<span class="nw">12/10</span></a></nav>` : '';
+const linksHtml = () => `<div class="links"><a class="lk teams" href="${TEAMS}" target="_blank" rel="noopener">💬 Teamsの申込通知チャット</a><a class="lk" href="${SHEET}" target="_blank" rel="noopener">📋 リード管理スプシ</a><a class="lk" href="${LP}" target="_blank" rel="noopener">🌐 LPを見る</a></div>`;
+
+function renderLine(D) {
+  const L = D.line, P = L.patterns || [];
+  const sum = (k) => P.reduce((s, p) => s + Number(p[k] || 0), 0);
+  const sent = sum('sent'), visits = sum('visits'), inputs = sum('inputs'), leads = sum('leads');
+  const hasOpens = P.every((p) => p.opens != null), opens = hasOpens ? sum('opens') : null;
+  const r = (a, b, d = 1) => b ? pct(a / b, d) : '—';
+  const A = D.kpi.total;
+  const best = Math.max(...P.map((p) => p.leads));
+  const pname = (id) => (P.find((p) => p.id === id) || {}).name || '';
+  const WAIT = '確認中';
+  const card = (p) => `<article class="pc${p.leads > 0 && p.leads === best ? ' win' : ''}">
+      <div class="ph"><div><b>${esc(p.name)}</b><small>${esc(p.group)}・${esc(p.groupDesc)}</small></div><span class="badge${p.leads ? ' ok' : ''}">${p.leads ? `申込 ${p.leads}件` : '申込なし'}</span></div>
+      <a class="img" href="${esc(p.img)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="${esc(p.name)}のリッチメッセージ" loading="lazy" width="720" height="720"></a>
+      <div class="stats">
+        <div><span>配信数</span><b class="num">${int(p.sent)}</b></div>
+        <div><span>開封</span>${p.opens != null ? `<b class="num">${int(p.opens)}</b><span>${r(p.opens, p.sent)}</span>` : `<b class="wait">${WAIT}</b>`}</div>
+        <div><span>LP訪問</span><b class="num">${int(p.visits)}</b><span>${r(p.visits, p.sent, 2)}</span></div>
+        <div><span>申込</span><b class="num${p.leads ? ' hit' : ''}">${int(p.leads)}</b><span>${p.visits ? r(p.leads, p.visits, 0) : '—'}</span></div>
+      </div>
+      <div class="msg"><p>${esc(p.head)}</p><details data-k="lmsg${p.id}"><summary>…続き（3本共通の本文）</summary><p>${esc(L.body)}</p></details></div>
+    </article>`;
+  const keep = {}; $app.querySelectorAll('[data-k]').forEach((el) => { keep[el.dataset.k] = { open: el.open }; });
+  $app.innerHTML = `
+  <header>
+    <div>
+      <div class="eyebrow">LINE BROADCAST REPORT</div>
+      <h1>bonobo｜OTOMO公式LINE配信レポート</h1>
+      <div class="camp">${esc(L.sentLabel)} 配信・${esc(L.tool)}</div>
+    </div>
+    <div class="meta"><span class="pill live"><i></i>配信済み</span><span>集計 <b class="num">${esc(L.updated)}</b></span></div>
+  </header>
+  ${linksHtml()}
+  ${tabsHtml(D)}
+  <div class="grid kpis">
+    ${kpi('申込', int(leads), '件', leads ? `${esc(pname((L.leads[0] || {}).p))}から・${esc((L.leads[0] || {}).after || '')}` : 'まだありません', true).replace('kpi main', 'kpi lmain')}
+    ${kpi('配信数', int(sent), '通', `3パターン × 約${int(sent / 3)}人`)}
+    ${hasOpens ? kpi('開封数', int(opens), '人', `開封率 ${r(opens, sent)}`) : `<div class="card kpi"><div class="lb">開封数</div><div class="v wait">${WAIT}</div><div class="d">Lステップで確認後に追記</div></div>`}
+    ${kpi('LP訪問', int(visits), '人', `配信数の ${r(visits, sent, 2)}`)}
+    ${kpi('申込率', r(leads, visits, 0), '', `LP訪問のうち／配信数の ${r(leads, sent, 3)}`)}
+    ${kpi('追加費用', '¥0', '', `今月 ${int(L.monthMsgs.used)} / ${int(L.monthMsgs.limit)}通（枠内）`)}
+  </div>
+
+  <div class="sec"><h2>配信からの流れ</h2><span>配信 → 開封 → LP訪問 → 入力 → 申込</span></div>
+  <div class="card">
+    <div class="funnel">
+      <div class="fn"><div class="lb">配信</div><div class="v num">${int(sent)}</div><div class="r">配信停止の人を除く</div></div>
+      <div class="fn"><div class="lb">開封</div>${hasOpens ? `<div class="v num">${int(opens)}</div><div class="r">開封率 ${r(opens, sent)}</div>` : `<div class="v wait">${WAIT}</div><div class="r">Lステップで確認後</div>`}</div>
+      <div class="fn"><div class="lb">LP訪問</div><div class="v num">${int(visits)}</div><div class="r">${hasOpens ? `開封の ${r(visits, opens)}` : `配信の ${r(visits, sent, 2)}`}</div></div>
+      <div class="fn"><div class="lb">フォーム入力</div><div class="v num">${int(inputs)}</div><div class="r">LP訪問の ${r(inputs, visits, 0)}</div></div>
+      <div class="fn lgoal"><div class="lb">申込</div><div class="v num">${int(leads)}件</div><div class="r">費用0円・1件あたり¥0</div></div>
+    </div>
+    <div class="lnote">※${esc(L.opensNote)}。LP訪問＝LPを閉じたときに届く記録から数えた人数（LINEアプリ内で開いた人だけ・最低人数）。フォーム入力＝入力欄に文字を入れた人。</div>
+  </div>
+
+  <div class="sec"><h2>パターン別の結果</h2><span>画像をタップで大きく</span></div>
+  <div class="pcards">${P.map(card).join('')}</div>
+
+  <div class="grid two" style="margin-top:14px">
+    <div class="card">
+      <div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">配信後の反応（12/10・時刻順）</div>
+      <ul class="tl">${(L.events || []).map((e) => `<li class="${e.k === 'lead' ? 'lead' : ''}"><div class="tm num">${esc(e.t)}</div><div class="dot"></div><div class="tx"><span class="pchip p${e.p}">${esc(pname(e.p))}</span><b>${e.k === 'lead' ? '申込（資料ダウンロード）' : 'LPを訪問'}</b><small>${esc(e.dev)}${e.note ? '・' + esc(e.note) : ''}</small></div></li>`).join('')}</ul>
+    </div>
+    <div class="card">
+      <div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:10px">申込の中身（お名前・連絡先はスプシで）</div>
+      ${(L.leads || []).map((x) => `<div class="leadc"><div class="ic">📄</div><dl>
+        <dt>受付</dt><dd class="num">${esc(x.t)}（${esc(x.after)}）</dd>
+        <dt>パターン</dt><dd><span class="pchip p${x.p}">${esc(pname(x.p))}</span></dd>
+        <dt>種類</dt><dd>${esc(x.form)}</dd>
+        <dt>端末</dt><dd>${esc(x.dev)}</dd>
+        <dt>その後</dt><dd><span class="done">✓ ${esc(x.status)}</span></dd>
+      </dl></div>`).join('') || '<div class="empty">まだありません</div>'}
+    </div>
+  </div>
+
+  <div class="sec"><h2>Meta広告との比べ（参考）</h2><span>同じLP・同じフォーム</span></div>
+  <div class="card">
+    <div class="vs">
+      <div class="side line"><h3>💬 OTOMO公式LINE配信（12/10の1回）</h3>
+        <div class="r"><span>費用</span><b class="num">¥0</b></div>
+        <div class="r"><span>届けた数</span><b class="num">${int(sent)}通</b></div>
+        <div class="r"><span>LP訪問</span><b class="num">${int(visits)}人</b></div>
+        <div class="r"><span>申込</span><b class="num">${int(leads)}件</b></div>
+      </div>
+      <div class="side"><h3>📣 Meta広告（配信開始からの通算）</h3>
+        <div class="r"><span>費用（消化金額）</span><b class="num">${yen(A.spend)}</b></div>
+        <div class="r"><span>表示回数</span><b class="num">${int(A.imp)}回</b></div>
+        <div class="r"><span>LP表示</span><b class="num">${int(A.lpv)}回</b></div>
+        <div class="r"><span>申込（Meta計測）</span><b class="num">${int(A.leads)}件</b></div>
+      </div>
+    </div>
+    <div class="lnote">※LINEはすでにOTOMOとつながっているお店への配信、Meta広告はまだ接点のないお店に届ける配信なので、役割が違います。数字は横並びの目安として見てください。</div>
+  </div>
+
+  <div class="sec"><h2>分かったこと・次の一手</h2><span>${esc(L.updated)} 時点</span></div>
+  <div class="card">
+    <ol class="find">
+      <li><b>反応は配信直後に集中</b>：LP訪問5人のうち4人が配信から30分以内（15:00〜15:27）。申込も配信11分後。</li>
+      <li><b>申込は②ドタキャン</b>（資料ダウンロード→佐治さん対応で送客済み）。①口コミ・③備品破損もLP訪問は2人ずつありましたが申込はなし。<small>※まだ数が少ないので、傾向は参考程度です。</small></li>
+      <li><b>次回の配信案</b>：開封数がそろったら、開封率とあわせてパターンの良し悪しを判断。②ドタキャンを全員向けの軸にして、①③は開封した人だけに別の切り口で再送する形がおすすめです。</li>
+    </ol>
+  </div>
+
+  <footer>LINE配信の数字は、Lステップの配信一覧とリード管理スプシ（流入元＝OTOMO LINE配信）から集めています。お名前や電話番号はこのページには出しません。<br>このページは関係者向けです。リンクを社外に転送しないでください。</footer>`;
+  $app.querySelectorAll('[data-k]').forEach((el) => { const k = keep[el.dataset.k]; if (k && k.open) el.open = true; });
+  $app.hidden = false; $gate.hidden = true;
+}
+
 function render(D) {
+  if (VIEW === 'line' && D.line) return renderLine(D);
   const T = D.kpi.today, Y = D.kpi.yesterday, A = D.kpi.total, M = D.kpi.month;
   const IN = D.inbox || {};
   const leadsReal = IN.ok ? IN.submit : A.leads;  // スプシの申込（テスト除く）を正とする。取れないときはMetaの数
@@ -361,7 +474,8 @@ function render(D) {
     </div>
     <div class="meta"><span class="pill ${st[0]}"><i></i>${st[1]}</span><span>最終更新 <b class="num">${esc(D.generated_at)}</b></span><span>・10分ごとに自動更新</span></div>
   </header>
-  <div class="links"><a class="lk teams" href="${TEAMS}" target="_blank" rel="noopener">💬 Teamsの申込通知チャット</a><a class="lk" href="${SHEET}" target="_blank" rel="noopener">📋 リード管理スプシ</a><a class="lk" href="${LP}" target="_blank" rel="noopener">🌐 LPを見る</a></div>
+  ${linksHtml()}
+  ${tabsHtml(D)}
   <div class="grid kpis">
     ${kpi('今日の消化金額', yen(T.spend), '', `昨日 ${yen(Y.spend)}・1日予算 ${yen(D.dailyBudget)}`, true)}
     ${kpi('今日のクリック', int(T.clicks), '回', `昨日 ${int(Y.clicks)}回`)}
@@ -436,6 +550,7 @@ tick();
 setInterval(tick, 60 * 1000);
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => last && render(last), 200); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+addEventListener('hashchange', () => { VIEW = location.hash === '#line' ? 'line' : 'ads'; if (last) { render(last); scrollTo(0, 0); } });
 })();
 </script>
 </body>
