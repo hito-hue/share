@@ -1,0 +1,843 @@
+<!doctype html>
+<!-- 自動生成：tools/build-eigyo.mjs（site/index.html から作る。ここは直接直さない） -->
+<html lang="ja" data-route="eigyo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>無料セキュリティ診断のご案内｜株式会社アイ・ステーション</title>
+<meta name="description" content="オンライン（画面を一緒に見ながら）または訪問で、今のセキュリティの状態を確認し、診断結果をレポートにしてお渡しします。費用はかかりません。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#19314C">
+<meta property="og:title" content="自社のセキュリティ、本当に大丈夫ですか？｜無料セキュリティ診断">
+<meta property="og:description" content="今の状態を確認し、診断結果をレポートにしてお渡しします。費用はかかりません。">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/ista-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 色は3つだけ：紺（アイステのロゴ）・オレンジ（申し込み）・薄い青灰（地） */
+:root{
+  --navy:#19314C;--navy-2:#2B4A6B;
+  --orange:#EE7B1A;--orange-d:#D96A0C;
+  --tint:#F1F5F9;--tint-2:#E6EDF4;
+  --text:#1F2A37;--sub:#4B5867;--muted:#7A8696;--line:#DCE3EA;
+  --red:#D23B3B;
+  --wrap:1080px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:var(--text);background:#fff;font-size:16px;line-height:1.9;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,.btn,.q{font-feature-settings:"palt";word-break:auto-phrase}
+p,li,dd,label{text-wrap:pretty}
+.step p,.worry h3,.inc p{text-wrap:balance}
+.nb{display:inline-block}
+.wrap{width:min(100% - 40px,var(--wrap));margin-inline:auto}
+:focus-visible{outline:3px solid #7FB0E8;outline-offset:3px}
+
+/* ボタン：オレンジ一色。上に吹き出し */
+.cta{display:inline-flex;flex-direction:column;align-items:center;gap:10px}
+.bubble{position:relative;display:inline-block;padding:4px 14px;border:1.5px solid var(--orange);border-radius:999px;background:#fff;color:var(--orange-d);font-size:13px;font-weight:700;line-height:1.5;letter-spacing:.06em}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-6px;width:9px;height:9px;background:#fff;border-right:1.5px solid var(--orange);border-bottom:1.5px solid var(--orange);transform:translateX(-50%) rotate(45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:64px;min-width:320px;padding:0 34px;border:0;border-radius:6px;background:var(--orange);color:#fff;font-family:inherit;font-size:18px;font-weight:700;line-height:1.4;letter-spacing:.06em;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--orange-d);transition:transform .15s,box-shadow .15s,background .2s}
+.btn:hover{background:#F2882E}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--orange-d)}
+.btn::after{content:"";width:8px;height:8px;border-top:2.5px solid #fff;border-right:2.5px solid #fff;transform:rotate(45deg);margin-left:2px}
+.btn--sm{min-height:44px;min-width:0;padding:0 20px;font-size:14px;box-shadow:0 3px 0 var(--orange-d)}
+.btn--sm::after{width:6px;height:6px;border-width:2px}
+.btn[disabled]{opacity:.7;cursor:wait}
+.cta-note{font-size:13px;color:var(--sub)}
+
+/* ヘッダー */
+.hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.hd__in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy)}
+.brand img,.brand__logo{width:40px;height:40px;flex:none;display:block}
+.brand b{display:block;font-size:15px;font-weight:700;letter-spacing:.08em;line-height:1.3}
+.brand small{display:block;font-size:11px;color:var(--sub);letter-spacing:.08em}
+.hd__r{display:flex;align-items:center;gap:20px}
+.hd__r span{font-size:13px;color:var(--sub)}
+
+/* ファーストビュー */
+.fv{position:relative;isolation:isolate;padding:56px 0 64px;overflow:hidden}
+.fv::before{display:none}
+.fv__grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+.lbl{display:inline-block;padding:5px 12px;border:1px solid var(--navy);font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.06em;line-height:1.5;background:#fff}
+.fv h1{margin-top:22px;font-size:clamp(34px,4.6vw,52px);line-height:1.38;font-weight:900;color:var(--navy);letter-spacing:.03em}
+.mk{background:linear-gradient(transparent 64%,rgba(238,123,26,.28) 64%)}
+.fv__lead{margin-top:22px;max-width:30em;font-size:17px;line-height:2}
+.fv__lead b{color:var(--navy)}
+.facts3{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts3 div{padding:14px 22px 14px 0;margin-right:22px;border-right:1px solid var(--line)}
+.facts3 div:last-child{border-right:0;margin-right:0}
+.facts3 dt{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.facts3 dd{font-size:17px;font-weight:700;color:var(--navy);line-height:1.5}
+.fv__cta{margin-top:34px}
+.fv__media{position:relative;width:100%;max-width:880px}
+.fv__media::before{content:"";position:absolute;left:-100vw;right:-100vw;top:50%;bottom:-200px;background:var(--tint);z-index:-1}
+.fv__photo{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/3.1;background:var(--tint-2)}
+.fv__photo img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.fv__media::after{display:none}
+.cap{margin-top:10px;font-size:12px;color:var(--muted);text-align:right}
+.video video{display:block;width:100%;aspect-ratio:16/9;background:#0f1d2e;border-radius:4px}
+.video p{margin-top:10px;font-size:14px;color:var(--sub)}
+
+/* 見出し */
+.sec{padding:96px 0}
+.sec--tint{background:var(--tint)}
+.ttl{margin-bottom:44px}
+.ttl h2{position:relative;padding-left:20px;font-size:clamp(25px,3.2vw,34px);line-height:1.5;font-weight:900;color:var(--navy);letter-spacing:.04em}
+.ttl h2::before{content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:5px;background:var(--navy)}
+.ttl p{margin-top:16px;max-width:42em;color:var(--sub);font-size:16px}
+.ttl--c{text-align:center}
+.ttl--c h2{padding-left:0}
+.ttl--c h2::before{display:none}
+.ttl--c h2::after{content:"";display:block;width:40px;height:3px;margin:18px auto 0;background:var(--orange)}
+.ttl--c p{margin-inline:auto}
+
+/* 事故の4つ */
+.inc{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--navy)}
+.inc li{display:grid;grid-template-columns:52px 1fr;gap:6px;padding:24px 26px 24px 0;border-bottom:1px solid var(--line)}
+.inc li:nth-child(odd){padding-right:34px;border-right:1px solid var(--line)}
+.inc li:nth-child(even){padding-left:34px}
+.inc .n{font-size:22px;font-weight:900;color:var(--orange);line-height:1.4;font-feature-settings:"tnum"}
+.inc p{font-size:17px;font-weight:700;line-height:1.7}
+.inc small{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--sub);line-height:1.8}
+.qa{display:grid;grid-template-columns:.95fr 1.05fr;margin-top:64px;background:var(--tint)}
+.qa__img{position:relative;min-height:320px}
+.qa__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qa__body{padding:48px 52px}
+.q{font-size:clamp(22px,2.6vw,28px);font-weight:900;line-height:1.6;color:var(--navy)}
+.qa__body p:not(.q){margin-top:18px;line-height:2}
+
+/* お悩み */
+.worries{max-width:860px;margin-inline:auto;display:grid;gap:14px}
+.worry{display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:start;padding:24px 30px;background:#fff;border:1px solid var(--line);border-radius:4px}
+.worry i{display:grid;place-items:center;width:40px;height:40px;margin-top:2px;border-radius:50%;background:var(--navy)}
+.worry i::before{content:"";width:13px;height:7px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:translateY(-2px) rotate(-45deg)}
+.worry h3{font-size:19px;font-weight:700;color:var(--navy);line-height:1.6}
+.worry p{margin-top:4px;color:var(--sub);font-size:15px}
+.down{width:0;height:0;margin:40px auto 0;border-left:42px solid transparent;border-right:42px solid transparent;border-top:24px solid var(--navy)}
+
+/* 診断の内容 */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ab__box{border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.ab__hd{display:flex;align-items:center;gap:14px;min-height:74px;padding:12px 24px;background:var(--navy);color:#fff}
+.ab__hd b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:2px;background:#fff;color:var(--navy);font-size:17px;font-weight:900}
+.ab__hd h3{font-size:18px;font-weight:700;line-height:1.5}
+.ab__hd small{display:block;font-size:12.5px;font-weight:500;opacity:.85}
+.ab ul{padding:10px 24px 16px}
+.ab li{position:relative;padding:12px 0 12px 28px;border-bottom:1px dashed var(--line);font-size:16px;line-height:1.7}
+.ab li:last-child{border-bottom:0}
+.ab li::before{content:"";position:absolute;left:3px;top:19px;width:12px;height:7px;border-left:2.5px solid var(--orange);border-bottom:2.5px solid var(--orange);transform:rotate(-45deg)}
+.online{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:56px}
+.online__photo img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;box-shadow:0 8px 24px -16px rgba(25,49,76,.35)}
+.scr{border:1px solid var(--line);border-radius:6px;background:#fff;box-shadow:0 8px 24px -16px rgba(25,49,76,.35);overflow:hidden}
+.scr__bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--tint);font-size:13px;font-weight:700;color:var(--navy)}
+.scr__bar span{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--sub)}
+.scr__bar span::before{content:"";width:8px;height:8px;border-radius:50%;background:#2E9E6B}
+.scr table{width:100%;border-collapse:collapse;font-size:14px}
+.scr th,.scr td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left}
+.scr thead th{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.08em}
+.scr td:last-child,.scr th:last-child{text-align:right;white-space:nowrap}
+.tag{display:inline-block;min-width:76px;padding:2px 10px;border-radius:2px;font-size:12px;font-weight:700;text-align:center}
+.tag--ok{border:1px solid var(--navy);color:var(--navy)}
+.tag--chk{background:var(--orange);color:#fff}
+.tag--warn{border:1px solid var(--orange);color:var(--orange-d)}
+.scr__note{padding:10px 16px;font-size:11.5px;color:var(--muted);text-align:right}
+.online__txt p{line-height:2}
+.time{margin-top:28px}
+.time__hd{font-size:18px;font-weight:700;color:var(--navy)}
+.time__bar{display:grid;grid-template-columns:2.25fr 1.5fr 1fr;gap:3px;margin-top:12px}
+.time__bar div{padding:10px 12px;font-size:13px;line-height:1.45;color:#fff;background:var(--navy)}
+.time__bar div:nth-child(2){background:var(--navy-2)}
+.time__bar div:nth-child(3){background:#5F7A97}
+.time__bar b{display:block;font-size:15px}
+.note{margin-top:40px;padding:16px 20px;border-left:3px solid var(--line);background:var(--tint);font-size:13.5px;color:var(--sub)}
+
+/* レポート */
+.rep{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+.rep__txt{width:100%;margin-inline:auto}
+.rep__txt .ttl{margin-bottom:24px}
+.rep__list{margin-top:8px;border-top:1px solid var(--line)}
+.rep__list li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rep__list span{font-size:20px;font-weight:900;color:var(--orange);line-height:1.5}
+.rep__list b{display:block;font-size:17px;color:var(--navy)}
+.rep__list small{display:block;font-size:14px;color:var(--sub)}
+.rep figure{width:100%;max-width:960px;margin-inline:auto}
+.paper{position:relative;padding:34px 34px 30px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(25,49,76,.45)}
+.rep__img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(25,49,76,.45)}
+.rep__zoom{display:block;cursor:zoom-in}
+.paper__stamp{position:absolute;top:22px;right:22px;padding:2px 10px;border:1.5px solid var(--red);color:var(--red);font-size:12px;font-weight:700;letter-spacing:.16em}
+.paper__hd{padding-bottom:14px;border-bottom:2px solid var(--navy)}
+.paper__hd b{display:block;padding-right:64px;font-size:19px;font-weight:900;color:var(--navy)}
+.paper__hd small{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--sub)}
+.rank{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:18px;padding:16px 18px;background:var(--tint)}
+.rank__l{display:grid;place-items:center;width:76px;height:76px;border:3px solid var(--navy);background:#fff;font-size:42px;font-weight:900;color:var(--navy);line-height:1}
+.rank small{display:block;font-size:12px;color:var(--muted)}
+.rank p{font-size:15px;font-weight:700;line-height:1.6}
+.scale{display:flex;gap:3px;margin-top:8px}
+.scale i{flex:1;padding:1px 0;font-size:10.5px;font-style:normal;text-align:center;background:#fff;color:var(--muted);border:1px solid var(--line)}
+.scale i.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.paper h4{margin:18px 0 6px;font-size:12.5px;color:var(--muted);letter-spacing:.08em;font-weight:700}
+.paper table{width:100%;border-collapse:collapse;font-size:13.5px}
+.paper td{padding:8px 0;border-bottom:1px solid var(--line)}
+.paper td:last-child{text-align:right}
+.paper ol li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:5px 0;font-size:13.5px;font-weight:700}
+.paper ol span{display:grid;place-items:center;width:22px;height:22px;background:var(--navy);color:#fff;font-size:12px}
+.paper-cap{margin-top:14px;text-align:center;font-size:13px;color:var(--muted)}
+
+/* 流れ */
+.flow{display:grid;grid-template-columns:repeat(3,1fr)}
+.step{position:relative;padding:0 26px;text-align:center}
+.step:not(:last-child)::after{content:"";position:absolute;top:22px;right:-10px;width:20px;height:20px;border-top:3px solid var(--line);border-right:3px solid var(--line);transform:rotate(45deg)}
+.step__n{display:grid;place-items:center;align-content:center;width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:700;line-height:1.1;letter-spacing:.08em}
+.step__n b{display:block;font-size:24px;font-weight:900;letter-spacing:0}
+.step p{font-size:16.5px;font-weight:700;line-height:1.75}
+.step small{display:block;margin-top:6px;font-size:14px;font-weight:400;color:var(--sub)}
+
+/* フォーム */
+.apply__grid{display:grid;grid-template-columns:.68fr 1.32fr;gap:56px;align-items:start}
+.apply__aside{position:sticky;top:100px}
+.apply__aside .ttl{margin-bottom:24px}
+.apply__photo{border-radius:4px;overflow:hidden;aspect-ratio:4/3}
+.apply__photo img{width:100%;height:100%;object-fit:cover;object-position:30% 30%}
+.apply__aside .cap{text-align:left}
+.apply__aside p.msg{margin-top:20px;font-size:14.5px;color:var(--sub)}
+.form{padding:40px 40px 36px;background:#fff;border-top:4px solid var(--navy);box-shadow:0 10px 30px -22px rgba(25,49,76,.4);scroll-margin-top:90px}
+.f{margin:26px 0 0;border:0;padding:0;min-width:0}
+.f:first-child{margin-top:0}
+.f__lb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:10px;padding:0;font-size:15.5px;font-weight:700;color:var(--text)}
+.req,.opt{display:inline-block;padding:1px 7px;border-radius:2px;font-size:11.5px;font-weight:700;line-height:1.6;letter-spacing:.06em}
+.req{background:var(--red);color:#fff}
+.opt{background:var(--tint-2);color:var(--sub)}
+.hint{font-size:12.5px;font-weight:400;color:var(--muted)}
+.inp{width:100%;min-height:54px;padding:12px 15px;border:1px solid #C9D3DD;border-radius:4px;background:#FBFCFD;font-family:inherit;font-size:16px;font-weight:500;line-height:1.6;color:var(--text);transition:border-color .2s,box-shadow .2s;appearance:none}
+.inp::placeholder{color:#A6B0BB}
+.inp:focus{outline:0;border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px rgba(25,49,76,.12)}
+textarea.inp{min-height:120px;resize:vertical}
+.opts{display:grid;gap:8px}
+.opt-i{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;border:1px solid #C9D3DD;border-radius:4px;background:#fff;font-size:15px;line-height:1.55;cursor:pointer;transition:border-color .2s,background .2s}
+.opt-i:hover{border-color:var(--navy-2)}
+.opt-i input{position:absolute;opacity:0;pointer-events:none}
+.mk2{flex:none;display:grid;place-items:center;width:20px;height:20px;border:2px solid #AEB9C6;border-radius:50%;background:#fff;transition:all .15s}
+.opt-i--cb .mk2{border-radius:3px}
+.mk2::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .15s}
+.opt-i--cb .mk2::after{width:9px;height:5px;border-radius:0;background:none;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translateY(-1px) rotate(-45deg) scale(0)}
+.opt-i:has(input:checked){border-color:var(--navy);background:#F3F6FA}
+.opt-i:has(input:checked) .mk2{border-color:var(--navy);background:var(--navy)}
+.opt-i:has(input:checked) .mk2::after{transform:scale(1)}
+.opt-i--cb:has(input:checked) .mk2::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.opt-i:has(input:focus-visible){outline:3px solid #7FB0E8;outline-offset:2px}
+.err{display:none;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--red)}
+.f.is-bad .err{display:block}
+.f.is-bad .inp{border-color:var(--red);background:#FFF8F8}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.submit{margin-top:36px;text-align:center}
+.submit .btn{width:100%;max-width:440px;min-width:0}
+.privacy{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.8}
+.privacy a{color:var(--navy);font-weight:700}
+.form-msg{display:none;margin-top:20px;padding:14px 16px;border-left:3px solid var(--red);background:#FFF5F5;color:var(--red);font-size:14px;font-weight:700}
+.form-msg.is-on{display:block}
+.thanks{padding:24px 0;text-align:center}
+.thanks__ic{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:var(--navy)}
+.thanks__ic::before{content:"";width:26px;height:13px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:translateY(-3px) rotate(-45deg)}
+.thanks h3{font-size:24px;font-weight:900;color:var(--navy)}
+.thanks p{margin-top:14px;color:var(--sub);line-height:2}
+.demo-bar{position:sticky;top:0;z-index:60;padding:8px 16px;background:#FFE7A8;color:#4A3500;font-size:13px;font-weight:700;text-align:center;line-height:1.5}
+.has-demo .hd{top:37px}
+
+/* フッター */
+.ft{padding:44px 0 calc(44px + env(safe-area-inset-bottom));background:var(--navy);color:#fff}
+.ft__in{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.ft .brand{color:#fff}
+
+.ft .brand small{color:rgba(255,255,255,.75)}
+.ft p{margin-top:14px;font-size:13.5px;color:rgba(255,255,255,.85)}
+.ft__links{display:flex;gap:20px;font-size:13px}
+.ft__links a{color:rgba(255,255,255,.85)}
+.ft small.c{display:block;margin-top:8px;font-size:11.5px;color:rgba(255,255,255,.55);text-align:right}
+
+/* スマホの下の申し込みボタン */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.dock.is-on{transform:none}
+.dock .btn{width:100%;min-width:0;min-height:52px;font-size:16px}
+
+/* 表示（控えめなフェードだけ） */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv.is-in{opacity:1;transform:none}
+
+/* ---------- タブレット・スマホ ---------- */
+@media (max-width:1023px){
+  .hd__r span{display:none}
+  .fv__grid{grid-template-columns:1fr;gap:36px}
+  .fv::before{display:none}
+  .fv__media{max-width:640px}
+  .rep{grid-template-columns:1fr;gap:36px}
+  .paper{max-width:560px}
+  .apply__grid{grid-template-columns:1fr;gap:28px}
+  .apply__aside{position:static}
+  .apply__photo,.apply__aside .cap{display:none}
+}
+@media (max-width:767px){
+  body{font-size:15.5px}
+  .hd__in{height:60px}
+  .brand img,.brand__logo{width:34px;height:34px}
+  .brand b{font-size:13.5px}
+  .hd .btn--sm{display:none}
+  .fv{padding:30px 0 44px}
+  .lbl{font-size:12px;padding:4px 10px}
+  .fv h1{margin-top:16px;font-size:clamp(29px,8.2vw,36px)}
+  .fv__lead{margin-top:16px;font-size:15.5px;line-height:1.95}
+  .facts3{grid-template-columns:repeat(3,1fr);margin-top:20px}
+  .facts3 div{padding:10px 8px 10px 0;margin-right:8px}
+  .facts3 dd{font-size:13px;letter-spacing:.02em}
+  .fv__cta{margin-top:26px;display:flex}
+  .cta{width:100%}
+  .btn{min-width:0;width:100%;min-height:58px;font-size:16.5px;padding:0 18px}
+  .fv__media::after{display:none}
+  .sec{padding:60px 0}
+  .ttl{margin-bottom:28px}
+  .ttl h2{font-size:23px;padding-left:16px}
+  .ttl--c h2{padding-left:0}
+  .ttl p{margin-top:12px;font-size:15px}
+  .inc{grid-template-columns:1fr}
+  .inc li,.inc li:nth-child(odd),.inc li:nth-child(even){padding:16px 0;border-right:0;grid-template-columns:40px 1fr}
+  .inc .n{font-size:18px}
+  .inc p{font-size:15.5px}
+  .inc small{font-size:13px}
+  .qa{grid-template-columns:1fr;margin-top:36px}
+  .qa__img{min-height:0;aspect-ratio:16/8}
+  .qa__body{padding:26px 22px}
+  .q{font-size:20px}
+  .worry{grid-template-columns:36px 1fr;gap:14px;padding:16px 18px}
+  .worry i{width:30px;height:30px}
+  .worry i::before{width:10px;height:5px;border-width:2.5px}
+  .worry h3{font-size:16.5px}
+  .worry p{font-size:14px}
+  .down{margin-top:28px;border-left-width:30px;border-right-width:30px;border-top-width:18px}
+  .ab{grid-template-columns:1fr;gap:16px}
+  .ab__hd{padding:12px 18px}
+  .ab ul{padding:4px 18px 10px}
+  .ab li{padding:9px 0 9px 26px;font-size:15px}
+  .ab li::before{top:15px}
+  .online{grid-template-columns:1fr;gap:22px;margin-top:32px}
+  .scr th,.scr td{padding:10px 12px;font-size:13px}
+  .tag{min-width:64px;padding:1px 6px}
+  .note{margin-top:26px}
+  .rep{gap:26px}
+  .rep__txt .ttl{margin-bottom:0}
+  .rep__list{display:none}
+  .paper{padding:22px 18px}
+  .paper__stamp{top:14px;right:14px}
+  .paper__hd b{font-size:17px;padding-right:52px}
+  .rank{gap:14px;padding:12px}
+  .rank__l{width:60px;height:60px;font-size:32px}
+  .flow{grid-template-columns:1fr}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:center;padding:14px 0;text-align:left;border-bottom:1px solid var(--line)}
+  .step:not(:last-child)::after{display:none}
+  .step__n{width:52px;height:52px;margin:0;font-size:9.5px}
+  .step__n b{font-size:20px}
+  .step p{font-size:15px}
+  .step small{margin-top:2px;font-size:13px}
+  .apply__aside p.msg{display:none}
+  .form{padding:26px 18px}
+  .f{margin-top:20px}
+  .inp{min-height:50px}
+  textarea.inp{min-height:96px}
+  .opt-i{min-height:48px;font-size:14.5px}
+  .ft__in{flex-direction:column;align-items:flex-start}
+  .ft small.c{text-align:left}
+}
+@media (min-width:640px) and (max-width:1023px){
+  .opts--w{grid-template-columns:repeat(3,auto);justify-content:start}
+  .opts--w .opt-i{white-space:nowrap}
+}
+@media (min-width:1024px){
+  .fv__grid>div:first-child{text-align:center}
+  .fv__grid>div:first-child>.lbl{display:inline-block}
+  .fv__lead{max-width:34em;margin-inline:auto}
+  .facts3{max-width:760px;margin-inline:auto;justify-content:center}
+  .facts3 div{padding-inline:22px;margin-right:0}
+  .fv__cta{display:flex;justify-content:center}
+  .fv__media{max-width:880px;margin-inline:auto}
+  .rep__txt{max-width:none}
+  .rep__txt .ttl{text-align:center}
+  .rep__txt .ttl h2{padding-left:0}
+  .rep__txt .ttl h2::before{display:none}
+  .rep__txt .ttl h2::after{content:"";display:block;width:40px;height:3px;margin:18px auto 0;background:var(--orange)}
+  .rep__txt .ttl p{margin-inline:auto}
+  .rep__list{display:grid;grid-template-columns:repeat(3,1fr);max-width:960px;margin:8px auto 0;border-bottom:1px solid var(--line)}
+  .rep__list li{display:flex;flex-direction:column;gap:6px;padding:16px 22px;border-bottom:0;border-right:1px solid var(--line)}
+  .rep__list li:last-child{border-right:0}
+  .rep__list li>div{display:block}
+  .rep figure{max-width:960px}
+  .paper-cap{text-align:center}
+  .apply__grid{grid-template-columns:1fr;gap:24px}
+  .apply__aside{position:static;text-align:center}
+  .apply__aside .ttl{margin-bottom:0}
+  .apply__aside .ttl h2{padding-left:0}
+  .apply__aside .ttl h2::before{display:none}
+  .apply__aside .ttl h2::after{content:"";display:block;width:40px;height:3px;margin:18px auto 0;background:var(--orange)}
+  .apply__aside p.msg{max-width:42em;margin:16px auto 0}
+  .form{width:100%;max-width:760px;margin-inline:auto}
+  .opts--m{grid-template-columns:1fr}
+  .opts--w{grid-template-columns:repeat(3,auto);justify-content:start}
+  .opts--w .opt-i{white-space:nowrap;padding-right:22px}
+  .opts--2{grid-template-columns:1fr 1fr}
+  .dock{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="wrap hd__in">
+    <a class="brand" href="#top" aria-label="株式会社アイ・ステーション"><svg class="brand__logo" viewBox="0 0 86.8 86.8" width="36" height="36" aria-hidden="true" focusable="false"><defs><linearGradient id="istaGrad" gradientUnits="userSpaceOnUse" x1="0" y1="2.1" x2="0" y2="58.3"><stop offset="0" stop-color="#0378A8"/><stop offset="1" stop-color="#19314C"/></linearGradient></defs><polygon fill="url(#istaGrad)" points="37.3,14.2 37.3,2.1 38.3,2.1 48.7,2.1 49.8,2.1 49.8,14.2 45.7,19.8 44.3,17.9 47.6,13.4 
+			47.6,4.4 39.4,4.4 39.4,13.4 49.8,27.6 49.8,58.3 48.7,58.3 38.3,58.3 37.3,58.3 37.3,27.6 41.4,22 42.7,23.9 39.4,28.4 39.4,56 
+			47.6,56 47.6,28.4 		"/><path fill="#19314C" d="M3.7,70.3h1.9v1.9H3.7V70.3z M3.7,74.2h1.9v9.6H3.7V74.2z"/><path fill="#19314C" d="M23,74.2h-1.9v-0.4c0-0.4-0.1-0.8-0.3-1.1c-0.2-0.3-0.5-0.5-1-0.5c-0.3,0-0.5,0.1-0.6,0.2
+					c-0.2,0.1-0.3,0.2-0.4,0.4s-0.2,0.3-0.2,0.6c0,0.2-0.1,0.4-0.1,0.7c0,0.3,0,0.5,0,0.7c0,0.2,0.1,0.3,0.1,0.5
+					c0.1,0.1,0.2,0.2,0.3,0.4c0.1,0.1,0.3,0.2,0.6,0.3l1.4,0.6c0.4,0.2,0.7,0.4,1,0.6c0.3,0.2,0.5,0.5,0.6,0.8
+					c0.1,0.3,0.2,0.6,0.3,1c0,0.4,0.1,0.8,0.1,1.3c0,0.6-0.1,1.1-0.2,1.6c-0.1,0.5-0.3,0.9-0.5,1.3c-0.2,0.3-0.6,0.6-1,0.8
+					c-0.4,0.2-0.9,0.3-1.5,0.3c-0.4,0-0.9-0.1-1.3-0.2c-0.4-0.2-0.7-0.4-1-0.7c-0.3-0.3-0.5-0.6-0.7-1c-0.2-0.4-0.2-0.8-0.2-1.3V80
+					h1.9v0.6c0,0.4,0.1,0.7,0.3,1c0.2,0.3,0.5,0.4,1,0.4c0.3,0,0.6,0,0.7-0.1c0.2-0.1,0.3-0.2,0.4-0.4c0.1-0.2,0.1-0.4,0.2-0.6
+					c0-0.3,0-0.5,0-0.8c0-0.4,0-0.6,0-0.9c0-0.2-0.1-0.4-0.2-0.6c-0.1-0.1-0.2-0.3-0.3-0.3c-0.1-0.1-0.3-0.2-0.6-0.3l-1.3-0.6
+					c-0.8-0.3-1.3-0.8-1.6-1.4c-0.3-0.6-0.4-1.3-0.4-2.1c0-0.5,0.1-1,0.2-1.4c0.1-0.5,0.3-0.8,0.6-1.2c0.3-0.3,0.6-0.6,1-0.8
+					c0.4-0.2,0.9-0.3,1.4-0.3c0.5,0,0.9,0.1,1.3,0.3c0.4,0.2,0.7,0.4,1,0.7c0.3,0.3,0.5,0.6,0.6,1c0.1,0.4,0.2,0.7,0.2,1.1V74.2z"/><path fill="#19314C" d="M29.6,72.1h-2.1v-1.8h6.2v1.8h-2.1v11.7h-1.9V72.1z"/><path fill="#19314C" d="M39.8,70.3h1.5l2.9,13.5h-1.9l-0.5-2.9h-2.5l-0.5,2.9h-1.9L39.8,70.3z M40.6,74.2L40.6,74.2l-0.9,4.9
+					h1.9L40.6,74.2z"/><path fill="#19314C" d="M49.6,72.1h-2.1v-1.8h6.2v1.8h-2.1v11.7h-1.9V72.1z"/><path fill="#19314C" d="M58.4,70.3h1.9v13.5h-1.9V70.3z"/><path fill="#19314C" d="M65.5,73.5c0-0.5,0.1-1,0.3-1.4c0.2-0.4,0.4-0.8,0.7-1c0.3-0.3,0.6-0.5,1-0.6c0.4-0.1,0.7-0.2,1.1-0.2
+					c0.4,0,0.8,0.1,1.1,0.2c0.4,0.1,0.7,0.3,1,0.6c0.3,0.3,0.5,0.6,0.7,1c0.2,0.4,0.3,0.9,0.3,1.4v7.1c0,0.6-0.1,1-0.3,1.5
+					c-0.2,0.4-0.4,0.8-0.7,1c-0.3,0.3-0.6,0.5-1,0.6C69.4,83.9,69,84,68.6,84c-0.4,0-0.8-0.1-1.1-0.2c-0.4-0.1-0.7-0.3-1-0.6
+					c-0.3-0.3-0.5-0.6-0.7-1c-0.2-0.4-0.3-0.9-0.3-1.5V73.5z M67.4,80.6c0,0.5,0.1,0.8,0.4,1c0.2,0.2,0.5,0.3,0.9,0.3
+					s0.6-0.1,0.9-0.3c0.2-0.2,0.4-0.6,0.4-1v-7.1c0-0.5-0.1-0.8-0.4-1c-0.2-0.2-0.5-0.3-0.9-0.3s-0.6,0.1-0.9,0.3
+					c-0.2,0.2-0.4,0.6-0.4,1V80.6z"/><path fill="#19314C" d="M76.9,70.3h1.8l2.8,8.1h0v-8.1h1.9v13.5h-1.7l-2.8-8.1h0v8.1h-1.9V70.3z"/><rect x="10.4" y="76.1" fill="#19314C" width="1.9" height="1.9"/></svg><span><b>株式会社アイ・ステーション</b><small>カスタマー支援事業部</small></span></a>
+    <div class="hd__r"><span>既存のお客さま向けのご案内</span><a class="btn btn--sm" href="#apply">無料診断を申し込む</a></div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 01 ファーストビュー -->
+  <section class="fv" aria-labelledby="h1">
+    <div class="wrap fv__grid">
+      <div>
+        <p class="lbl">中小企業のお客さまへ／既存のお客さま向けのご案内</p>
+        <h1 id="h1"><span class="nb">自社のセキュリティ、</span><br><span class="nb"><span class="mk">本当に大丈夫</span>ですか？</span></h1>
+        <p class="fv__lead">オンライン（画面を一緒に見ながら）または訪問で、今の状態を確認し、診断結果をレポートにしてお渡しします。<b>費用はかかりません。</b></p>
+        <dl class="facts3">
+          <div><dt>費用</dt><dd>かかりません</dd></div>
+          <div><dt>時間</dt><dd>全体で1時間ほど</dd></div>
+          <div><dt>方法</dt><dd>オンライン／訪問</dd></div>
+        </dl>
+        <div class="fv__cta">
+          <div class="cta">
+            <span class="bubble">相談だけでも大丈夫です</span>
+            <a class="btn" id="heroCta" href="#apply">無料診断・相談を申し込む</a>
+            
+          </div>
+        </div>
+      </div>
+      <!-- 動画は assets/movie.mp4。空にすると写真に戻る -->
+      <figure class="fv__media" id="heroMedia" data-video="../assets/movie.mp4" data-poster="../assets/movie-poster.jpg">
+        <div class="fv__photo"><img src="../assets/photo/hero.jpg" srcset="../assets/photo/hero-sm.jpg 700w, ../assets/photo/hero.jpg 1400w" sizes="(max-width:1023px) 92vw, 520px" width="1400" height="914" alt="担当者が資料を見せながら、お客さまに説明している様子"></div>
+        <figcaption class="cap">※写真はイメージです</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 事故 -->
+  <section class="sec" id="risk" aria-labelledby="h-risk">
+    <div class="wrap">
+      <header class="ttl ttl--c rv">
+        <h2 id="h-risk"><span class="nb">情報漏洩のニュース、</span><span class="nb">「大きな会社の話」では</span><span class="nb">なくなっています</span></h2>
+        <p>ニュースになるのは大きな会社ですが、実際に起きている事故の多くは、中小企業でも同じ形で起きています。</p>
+      </header>
+      <ol class="inc rv">
+        <li><span class="n">01</span><p>取引先になりすましたメールで、振込先を変えられる</p></li>
+        <li><span class="n">02</span><p>取引先経由で巻き込まれる<small>（自社が入口になることもあります）</small></p></li>
+        <li><span class="n">03</span><p>更新していないルーター・Wi‑Fi機器から入られる<small>（市販のWi‑Fi機器にも脆弱性が見つかることがあります）</small></p></li>
+        <li><span class="n">04</span><p>スマホをつなぐ先の機器（Wi‑Fi・ルーター）が古いまま使われている</p></li>
+      </ol>
+      <div class="qa rv">
+        <div class="qa__img"><img src="../assets/photo/router-k.jpg" srcset="../assets/photo/router-k-sm.jpg 600w, ../assets/photo/router-k.jpg 1200w" sizes="(max-width:767px) 92vw, 500px" width="1200" height="900" alt="オフィスの棚に置かれた、ランプが点灯しているWi‑Fiルーター" loading="lazy"></div>
+        <div class="qa__body">
+          <p class="q"><span class="nb">最後に、</span><span class="nb">自社のネットワーク機器の</span><span class="nb">状態を確認したのは</span><span class="nb">いつですか？</span></p>
+          <p>導入当初は数台のパソコンとルーターだった環境も、いまはスマホやクラウドなど接続先が広がり、AIによる速く大量の攻撃に備えて何重もの守りが必要です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 お悩み -->
+  <section class="sec sec--tint" id="worry" aria-labelledby="h-worry">
+    <div class="wrap">
+      <header class="ttl ttl--c rv"><h2 id="h-worry">こんなお悩み、ありませんか？</h2></header>
+      <div class="worries rv">
+        <div class="worry"><i aria-hidden="true"></i><div><h3>何をすればいいか分からない</h3><p>ニュースを見て不安になるが、何をすればいいのか、どこまでやれば十分なのかが分からない。</p></div></div>
+        <div class="worry"><i aria-hidden="true"></i><div><h3>相談できる人がいない</h3><p>セキュリティについて相談できる担当者が社内にいない。</p></div></div>
+        <div class="worry"><i aria-hidden="true"></i><div><h3>取引先から聞かれた</h3><p>取引先から「セキュリティ対策はどうしていますか」と聞かれて、答えに困った。</p></div></div>
+      </div>
+      <div class="down" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 04 診断の内容 -->
+  <section class="sec" id="check" aria-labelledby="h-check">
+    <div class="wrap">
+      <header class="ttl ttl--c rv">
+        <h2 id="h-check"><span class="nb">まずは、</span><span class="nb">今の状態を知ることが</span><span class="nb">ステップ1です</span></h2>
+        <p>オンライン（画面を一緒に見ながら）または訪問で、担当者が確認します。費用はかかりません。</p>
+      </header>
+      <div class="ab rv">
+        <div class="ab__box">
+          <div class="ab__hd"><b>A</b><h3>診断で確認する項目</h3></div>
+          <ul>
+            <li>回線速度・PCの状態</li>
+            <li>データのバックアップ状況</li>
+            <li>Wi‑Fi環境・外部端末の接続状況</li>
+            <li>マルウェア感染・不正通信の有無</li>
+            <li>パスワード・メールアドレス漏えいの有無</li>
+          </ul>
+        </div>
+        <div class="ab__box">
+          <div class="ab__hd"><b>B</b><h3>機器の診断<small>（オンラインでも確認できます）</small></h3></div>
+          <ul>
+            <li>メールアドレス・パスワードの流出の有無</li>
+            <li>ルーター・Wi‑Fi機器への不正アクセスと脆弱性</li>
+            <li>パソコンの状態（ウイルス感染の有無など）</li>
+            <li>ご希望があれば、ネットの速度やパソコンが重い原因も</li>
+          </ul>
+        </div>
+      </div>
+      <div class="online rv">
+        <figure class="online__photo">
+          <img src="../assets/photo/online.jpg" srcset="../assets/photo/online-sm.jpg 600w, ../assets/photo/online.jpg 1200w" sizes="(max-width:767px) 92vw, 500px" width="1200" height="676" alt="オンラインで担当者とつなぎ、画面を一緒に見ながら話している様子" loading="lazy">
+          <figcaption class="cap">※写真はイメージです</figcaption>
+        </figure>
+        <div class="online__txt">
+          <p>オンラインで担当者と接続し、メール・パスワード、ルーター・Wi‑Fi、パソコンの状態を一緒に確かめます。気になる所があれば、その場でお伝えします。</p>
+          <div class="time">
+            <p class="time__hd">全体で1時間ほど</p>
+            <div class="time__bar" role="img" aria-label="診断15〜30分、説明15分、対策の話10分">
+              <div><b>15〜30分</b>診断</div><div><b>15分</b>説明</div><div><b>10分</b>対策の話</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note rv">特定の被害の防止や解決をお約束するものではありません。現状を確認し、今後の考え方を整理するためのものです。</p>
+    </div>
+  </section>
+
+  <!-- 05 レポート -->
+  <section class="sec sec--tint" id="report" aria-labelledby="h-report">
+    <div class="wrap rep">
+      <div class="rep__txt rv">
+        <header class="ttl ttl--c">
+          <h2 id="h-report"><span class="nb">診断したら、</span><span class="nb">こんなレポートを</span><span class="nb">お渡しします</span></h2>
+          <p>診断結果のランクと、先に手を付ける所を1枚にまとめます。</p>
+        </header>
+        <ol class="rep__list">
+          <li><span>1</span><div><b>診断結果のランク</b><small>今の状態がひと目で分かります</small></div></li>
+          <li><span>2</span><div><b>項目ごとの状態</b><small>メール・パスワード、ルーター・Wi‑Fi、パソコンなど</small></div></li>
+          <li><span>3</span><div><b>先に手を付ける所</b><small>何から始めればいいかを順番に</small></div></li>
+        </ol>
+      </div>
+      <figure class="rv">
+        <a class="rep__zoom" href="../assets/report-sample.jpg" target="_blank" rel="noopener" aria-label="診断結果レポートの見本を大きく表示">
+          <img class="rep__img" src="../assets/report-sample.jpg" srcset="../assets/report-sample-sm.jpg 800w, ../assets/report-sample.jpg 1600w" sizes="(max-width:1023px) 92vw, 1080px" width="1600" height="900" alt="診断結果レポートの見本（8項目のレーダー図・総合ランク・対策の表）" loading="lazy">
+        </a>
+        <figcaption class="paper-cap">見本です。内容はすべてサンプルです。画像を押すと大きく表示します。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 06 流れ -->
+  <section class="sec" id="flow" aria-labelledby="h-flow">
+    <div class="wrap">
+      <header class="ttl ttl--c rv"><h2 id="h-flow"><span class="nb">まずは無料診断から、</span><span class="nb">レポートのお渡しまで</span></h2></header>
+      <ol class="flow rv">
+        <li class="step"><div class="step__n">STEP<b>1</b></div><p>下のフォームからお申し込み<small>（1分）</small></p></li>
+        <li class="step"><div class="step__n">STEP<b>2</b></div><p>担当者からご連絡し、オンラインまたは訪問の日程を決定<small>（1時間ほど）</small></p></li>
+        <li class="step"><div class="step__n">STEP<b>3</b></div><p>診断結果レポートとアドバイスをお渡し<small>その先どうするかは、お客さまが決めてください</small></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 07 フォーム -->
+  <section class="sec sec--tint" id="apply" aria-labelledby="h-apply">
+    <div class="wrap apply__grid">
+      <aside class="apply__aside rv">
+        <header class="ttl ttl--c"><h2 id="h-apply"><span class="nb">無料診断・相談の</span><span class="nb">お申し込み</span></h2></header>
+        <p class="msg">ご不明な点は、いつもの担当者にそのままご連絡いただいても大丈夫です。</p>
+      </aside>
+
+      <div class="form rv" id="formCard">
+        <form id="leadForm" novalidate>
+          <!-- 営業用ページ（/eigyo/）だけ出す：ご案内した当社の担当者名（?tanto=名前 で最初から入る） -->
+          <div class="f" data-f="rep" id="repField" hidden>
+            <label class="f__lb" for="rep">ご案内した当社の担当者名<span class="req">必須</span></label>
+            <input class="inp" id="rep" name="rep" type="text" maxlength="60" placeholder="例：日野" disabled>
+            <p class="err">ご案内した当社の担当者名をご入力ください</p>
+          </div>
+          <div class="f" data-f="company">
+            <label class="f__lb" for="company">会社名<span class="req">必須</span></label>
+            <input class="inp" id="company" name="company" type="text" autocomplete="organization" maxlength="100" placeholder="例：株式会社〇〇" required>
+            <p class="err">会社名をご入力ください</p>
+          </div>
+          <div class="f" data-f="name">
+            <label class="f__lb" for="name">ご担当者名<span class="req">必須</span></label>
+            <input class="inp" id="name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="例：山田 太郎" required>
+            <p class="err">ご担当者名をご入力ください</p>
+          </div>
+          <fieldset class="f" data-f="method">
+            <legend class="f__lb">ご希望の対応方法</legend>
+            <div class="opts opts--3 opts--m">
+              <label class="opt-i"><input type="radio" name="method" value="オンライン（画面を一緒に見ながら）"><span class="mk2"></span>オンライン（画面を一緒に見ながら）</label>
+              <label class="opt-i"><input type="radio" name="method" value="訪問"><span class="mk2"></span>訪問</label>
+              <label class="opt-i"><input type="radio" name="method" value="どちらでもよい"><span class="mk2"></span>どちらでもよい</label>
+            </div>
+          </fieldset>
+          <div class="f" data-f="tel">
+            <label class="f__lb" for="tel">電話番号<span class="req">必須</span></label>
+            <input class="inp" id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="例：03-1234-5678" required>
+            <p class="err">電話番号を正しくご入力ください（数字10〜11けた）</p>
+          </div>
+          <div class="f" data-f="email">
+            <label class="f__lb" for="email">メールアドレス<span class="req">必須</span></label>
+            <input class="inp" id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="例：info@example.co.jp" required>
+            <p class="err">メールアドレスを正しくご入力ください</p>
+          </div>
+          <fieldset class="f" data-f="worries">
+            <legend class="f__lb">最近、不安に感じていることは？<span class="hint">（複数選択可）</span></legend>
+            <div class="opts opts--2">
+              <label class="opt-i opt-i--cb"><input type="checkbox" name="worries" value="ニュースを見て、自社の対策に不安がある"><span class="mk2"></span>ニュースを見て、自社の対策に不安がある</label>
+              <label class="opt-i opt-i--cb"><input type="checkbox" name="worries" value="Wi‑Fi・ルーターなど機器の更新ができているか分からない"><span class="mk2"></span>Wi‑Fi・ルーターなど機器の更新ができているか分からない</label>
+              <label class="opt-i opt-i--cb"><input type="checkbox" name="worries" value="相談できる担当者が社内にいない"><span class="mk2"></span>相談できる担当者が社内にいない</label>
+              <label class="opt-i opt-i--cb"><input type="checkbox" name="worries" value="取引先からセキュリティについて聞かれた"><span class="mk2"></span>取引先からセキュリティについて聞かれた</label>
+            </div>
+          </fieldset>
+          <fieldset class="f" data-f="wish">
+            <legend class="f__lb">無料診断を希望しますか</legend>
+            <div class="opts opts--3 opts--w">
+              <label class="opt-i"><input type="radio" name="wish" value="希望する"><span class="mk2"></span>希望する</label>
+              <label class="opt-i"><input type="radio" name="wish" value="詳細を聞いてから検討したい"><span class="mk2"></span>詳細を聞いてから検討したい</label>
+              <label class="opt-i"><input type="radio" name="wish" value="希望しない"><span class="mk2"></span>希望しない</label>
+            </div>
+          </fieldset>
+          <div class="f" data-f="time">
+            <label class="f__lb" for="time">連絡の取りやすい時間帯<span class="opt">任意</span></label>
+            <input class="inp" id="time" name="time" type="text" maxlength="100" placeholder="例：平日の14時〜17時">
+          </div>
+          <div class="f" data-f="message">
+            <label class="f__lb" for="message">ご質問・気になっていること<span class="opt">任意</span></label>
+            <textarea class="inp" id="message" name="message" maxlength="2000" placeholder="例：最近、パソコンの動きが遅い気がする など"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><label>空欄のままにしてください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="form-msg" id="formMsg" role="alert"></div>
+          <div class="submit">
+            <button class="btn" type="submit" id="submitBtn">無料診断・相談を申し込む</button>
+            <p class="privacy">途中まで入力された内容も、<a href="https://i-sta.co.jp/homepage/privacy_policy/" target="_blank" rel="noopener">プライバシーポリシー</a>に沿って当社からのご連絡に使うことがあります。</p>
+          </div>
+        </form>
+
+        <div class="thanks" id="thanks" hidden tabindex="-1">
+          <div class="thanks__ic" aria-hidden="true"></div>
+          <h3>お申し込みありがとうございました</h3>
+          <p>内容を受け付けました。<br>担当者から、ご入力いただいた連絡先へご連絡いたします。</p>
+          <p>ご不明な点は、いつもの担当者にそのままご連絡いただいても大丈夫です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <a class="brand" href="#top"><svg class="brand__logo" viewBox="0 0 86.8 86.8" width="36" height="36" aria-hidden="true" focusable="false"><polygon fill="#fff" points="37.3,14.2 37.3,2.1 38.3,2.1 48.7,2.1 49.8,2.1 49.8,14.2 45.7,19.8 44.3,17.9 47.6,13.4 
+			47.6,4.4 39.4,4.4 39.4,13.4 49.8,27.6 49.8,58.3 48.7,58.3 38.3,58.3 37.3,58.3 37.3,27.6 41.4,22 42.7,23.9 39.4,28.4 39.4,56 
+			47.6,56 47.6,28.4 		"/><path fill="#fff" d="M3.7,70.3h1.9v1.9H3.7V70.3z M3.7,74.2h1.9v9.6H3.7V74.2z"/><path fill="#fff" d="M23,74.2h-1.9v-0.4c0-0.4-0.1-0.8-0.3-1.1c-0.2-0.3-0.5-0.5-1-0.5c-0.3,0-0.5,0.1-0.6,0.2
+					c-0.2,0.1-0.3,0.2-0.4,0.4s-0.2,0.3-0.2,0.6c0,0.2-0.1,0.4-0.1,0.7c0,0.3,0,0.5,0,0.7c0,0.2,0.1,0.3,0.1,0.5
+					c0.1,0.1,0.2,0.2,0.3,0.4c0.1,0.1,0.3,0.2,0.6,0.3l1.4,0.6c0.4,0.2,0.7,0.4,1,0.6c0.3,0.2,0.5,0.5,0.6,0.8
+					c0.1,0.3,0.2,0.6,0.3,1c0,0.4,0.1,0.8,0.1,1.3c0,0.6-0.1,1.1-0.2,1.6c-0.1,0.5-0.3,0.9-0.5,1.3c-0.2,0.3-0.6,0.6-1,0.8
+					c-0.4,0.2-0.9,0.3-1.5,0.3c-0.4,0-0.9-0.1-1.3-0.2c-0.4-0.2-0.7-0.4-1-0.7c-0.3-0.3-0.5-0.6-0.7-1c-0.2-0.4-0.2-0.8-0.2-1.3V80
+					h1.9v0.6c0,0.4,0.1,0.7,0.3,1c0.2,0.3,0.5,0.4,1,0.4c0.3,0,0.6,0,0.7-0.1c0.2-0.1,0.3-0.2,0.4-0.4c0.1-0.2,0.1-0.4,0.2-0.6
+					c0-0.3,0-0.5,0-0.8c0-0.4,0-0.6,0-0.9c0-0.2-0.1-0.4-0.2-0.6c-0.1-0.1-0.2-0.3-0.3-0.3c-0.1-0.1-0.3-0.2-0.6-0.3l-1.3-0.6
+					c-0.8-0.3-1.3-0.8-1.6-1.4c-0.3-0.6-0.4-1.3-0.4-2.1c0-0.5,0.1-1,0.2-1.4c0.1-0.5,0.3-0.8,0.6-1.2c0.3-0.3,0.6-0.6,1-0.8
+					c0.4-0.2,0.9-0.3,1.4-0.3c0.5,0,0.9,0.1,1.3,0.3c0.4,0.2,0.7,0.4,1,0.7c0.3,0.3,0.5,0.6,0.6,1c0.1,0.4,0.2,0.7,0.2,1.1V74.2z"/><path fill="#fff" d="M29.6,72.1h-2.1v-1.8h6.2v1.8h-2.1v11.7h-1.9V72.1z"/><path fill="#fff" d="M39.8,70.3h1.5l2.9,13.5h-1.9l-0.5-2.9h-2.5l-0.5,2.9h-1.9L39.8,70.3z M40.6,74.2L40.6,74.2l-0.9,4.9
+					h1.9L40.6,74.2z"/><path fill="#fff" d="M49.6,72.1h-2.1v-1.8h6.2v1.8h-2.1v11.7h-1.9V72.1z"/><path fill="#fff" d="M58.4,70.3h1.9v13.5h-1.9V70.3z"/><path fill="#fff" d="M65.5,73.5c0-0.5,0.1-1,0.3-1.4c0.2-0.4,0.4-0.8,0.7-1c0.3-0.3,0.6-0.5,1-0.6c0.4-0.1,0.7-0.2,1.1-0.2
+					c0.4,0,0.8,0.1,1.1,0.2c0.4,0.1,0.7,0.3,1,0.6c0.3,0.3,0.5,0.6,0.7,1c0.2,0.4,0.3,0.9,0.3,1.4v7.1c0,0.6-0.1,1-0.3,1.5
+					c-0.2,0.4-0.4,0.8-0.7,1c-0.3,0.3-0.6,0.5-1,0.6C69.4,83.9,69,84,68.6,84c-0.4,0-0.8-0.1-1.1-0.2c-0.4-0.1-0.7-0.3-1-0.6
+					c-0.3-0.3-0.5-0.6-0.7-1c-0.2-0.4-0.3-0.9-0.3-1.5V73.5z M67.4,80.6c0,0.5,0.1,0.8,0.4,1c0.2,0.2,0.5,0.3,0.9,0.3
+					s0.6-0.1,0.9-0.3c0.2-0.2,0.4-0.6,0.4-1v-7.1c0-0.5-0.1-0.8-0.4-1c-0.2-0.2-0.5-0.3-0.9-0.3s-0.6,0.1-0.9,0.3
+					c-0.2,0.2-0.4,0.6-0.4,1V80.6z"/><path fill="#fff" d="M76.9,70.3h1.8l2.8,8.1h0v-8.1h1.9v13.5h-1.7l-2.8-8.1h0v8.1h-1.9V70.3z"/><rect x="10.4" y="76.1" fill="#fff" width="1.9" height="1.9"/></svg><span><b>株式会社アイ・ステーション</b><small>カスタマー支援事業部</small></span></a>
+        <p>ご不明な点は、いつもの担当者にそのままご連絡いただいても大丈夫です。</p>
+      </div>
+      <div>
+        <div class="ft__links"><a href="https://i-sta.co.jp/homepage/privacy_policy/" target="_blank" rel="noopener">プライバシーポリシー</a><a href="https://i-sta.co.jp/" target="_blank" rel="noopener">会社情報</a></div>
+        <small class="c">&copy; i-station Co., Ltd.</small>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="#apply">無料診断・相談を申し込む</a></div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 社内確認用は GitHub Pages と手元のファイルだけ。それ以外（本番・独自ドメイン）は必ず送信する
+  const DEMO = /\.github\.io$/.test(location.hostname) || location.protocol === 'file:';
+  // 営業用ページ（/eigyo/index.html・tools/build-eigyo.mjs で作る）は <html data-route="eigyo">。担当者名の欄を出し、送信先は1つ上の階層
+  const SALES = document.documentElement.dataset.route === 'eigyo';
+  const API = SALES ? '../api/lead' : 'api/lead';
+
+  /* 下の申し込みボタン（スマホ）：1画面目のボタンとフォームが見えている間は隠す */
+  const dock = $('#dock'), heroCta = $('#heroCta'), formCard = $('#formCard');
+  let heroVisible = true, formVisible = false, sent = false;
+  const syncDock = () => dock.classList.toggle('is-on', !heroVisible && !formVisible && !sent);
+  new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; syncDock(); }).observe(heroCta);
+  new IntersectionObserver(es => { formVisible = es[0].isIntersecting; syncDock(); }, { rootMargin: '0px 0px -20% 0px' }).observe(formCard);
+
+  /* 控えめなフェード */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -5% 0px' });
+  $$('.rv').forEach(el => reduce ? el.classList.add('is-in') : io.observe(el));
+
+  /* 動画が届いたら写真の代わりに出す */
+  const media = $('#heroMedia');
+  if (media.dataset.video) {
+    media.innerHTML = '';
+    const box = document.createElement('div'); box.className = 'video';
+    const v = document.createElement('video');
+    v.src = media.dataset.video; v.controls = true; v.playsInline = true; v.preload = 'metadata';
+    if (media.dataset.poster) v.poster = media.dataset.poster;
+    const cap = document.createElement('p'); cap.textContent = '1分ほどの動画です（音声あり）';
+    box.append(v, cap); media.appendChild(box);
+  }
+
+  /* 流入元（utm）を控える */
+  const q = new URLSearchParams(location.search);
+  let utm = {};
+  try { utm = JSON.parse(sessionStorage.getItem('lp_utm') || '{}'); } catch (_) {}
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'c'].forEach(k => { if (q.get(k)) utm[k] = q.get(k).slice(0, 200); });
+  try { sessionStorage.setItem('lp_utm', JSON.stringify(utm)); } catch (_) {}
+  let sid = '';
+  try { sid = sessionStorage.getItem('lp_sid') || ''; } catch (_) {}
+  if (!sid) { sid = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2); try { sessionStorage.setItem('lp_sid', sid); } catch (_) {} }
+
+  /* フォーム */
+  const form = $('#leadForm'), msg = $('#formMsg'), btn = $('#submitBtn'), thanks = $('#thanks');
+  if (SALES) {
+    const repIn = $('#rep');
+    $('#repField').hidden = false; repIn.disabled = false; repIn.required = true;
+    const t = (q.get('tanto') || '').trim().slice(0, 60);
+    if (t) repIn.value = t;
+  }
+  const collect = () => {
+    const fd = new FormData(form);
+    return {
+      rep: SALES ? (fd.get('rep') || '').trim() : '',
+      company: (fd.get('company') || '').trim(), name: (fd.get('name') || '').trim(),
+      method: fd.get('method') || '', tel: (fd.get('tel') || '').trim(), email: (fd.get('email') || '').trim(),
+      worries: fd.getAll('worries'), wish: fd.get('wish') || '',
+      time: (fd.get('time') || '').trim(), message: (fd.get('message') || '').trim(), website: fd.get('website') || ''
+    };
+  };
+  const digits = s => s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '');
+  const rules = {
+    ...(SALES ? { rep: d => d.rep.length > 0 } : {}),
+    company: d => d.company.length > 0,
+    name: d => d.name.length > 0,
+    tel: d => /^0\d{9,10}$/.test(digits(d.tel)),
+    email: d => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.replace(/＠/g, '@'))
+  };
+  const setBad = (key, bad) => { const f = $(`[data-f="${key}"]`, form); if (f) f.classList.toggle('is-bad', bad); };
+  const validate = (d, only) => {
+    let firstBad = null;
+    Object.keys(rules).forEach(k => { if (only && only !== k) return; const ok = rules[k](d); setBad(k, !ok); if (!ok && !firstBad) firstBad = k; });
+    return firstBad;
+  };
+  form.addEventListener('input', e => { const k = e.target.name; if (rules[k] && $(`[data-f="${k}"]`, form).classList.contains('is-bad')) validate(collect(), k); queuePartial(); });
+  form.addEventListener('change', queuePartial);
+  $$('.inp', form).forEach(el => el.addEventListener('blur', () => { const k = el.name; if (rules[k] && el.value.trim()) validate(collect(), k); }));
+
+  // 入力途中の控え（送信ボタンを押さずに離れた方も、担当者がご連絡できるように）
+  let partialTimer = null, lastPartial = '';
+  function sendPartial(useBeacon) {
+    if (DEMO || sent) return;
+    const d = collect();
+    if (d.website) return;
+    if (!(d.company || d.name || d.tel || d.email)) return;
+    const body = JSON.stringify({ kind: 'partial', sid, utm, ref: document.referrer.slice(0, 300), page: location.pathname, data: d });
+    if (body === lastPartial) return;
+    lastPartial = body;
+    // 送れなかったときは次の機会にもう一度送れるよう、控えの記録を戻す
+    if (useBeacon && navigator.sendBeacon && navigator.sendBeacon(API, new Blob([body], { type: 'application/json' }))) return;
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true })
+      .then(r => { if (!r.ok && lastPartial === body) lastPartial = ''; })
+      .catch(() => { if (lastPartial === body) lastPartial = ''; });
+  }
+  function queuePartial() { clearTimeout(partialTimer); partialTimer = setTimeout(() => sendPartial(false), 2500); }
+  addEventListener('pagehide', () => sendPartial(true));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') sendPartial(true); });
+
+  const showThanks = () => {
+    sent = true; form.hidden = true; thanks.hidden = false; syncDock();
+    thanks.focus({ preventScroll: true });
+    formCard.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    (window.dataLayer = window.dataLayer || []).push({ event: 'lead_submit', form: 'security_shindan' });
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    msg.classList.remove('is-on');
+    const d = collect();
+    const bad = validate(d);
+    if (bad) {
+      const el = $(`[data-f="${bad}"] .inp`, form);
+      el && el.focus({ preventScroll: true });
+      $(`[data-f="${bad}"]`, form).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      return;
+    }
+    if (DEMO) {
+      const n = document.createElement('p'); n.style.cssText = 'margin-top:18px;padding:10px 14px;background:#FFF4D6;color:#6B4E00;font-weight:700;font-size:14px';
+      n.textContent = '※社内確認用のページのため、実際には送信されていません。'; thanks.appendChild(n); showThanks(); return;
+    }
+    btn.disabled = true; const label = btn.textContent; btn.textContent = '送信しています…';
+    try {
+      const res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'final', sid, utm, ref: document.referrer.slice(0, 300), page: location.pathname, data: d }) });
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok || !j.ok) throw new Error(j.error || 'failed');
+      clearTimeout(partialTimer);
+      showThanks();
+    } catch (err) {
+      msg.textContent = '送信できませんでした。通信の状態をご確認のうえ、もう一度お試しください。うまくいかない場合は、いつもの担当者へご連絡ください。';
+      msg.classList.add('is-on');
+      btn.disabled = false; btn.textContent = label;
+    }
+  });
+
+  if (DEMO) {
+    document.documentElement.classList.add('has-demo');
+    const b = document.createElement('div'); b.className = 'demo-bar';
+    b.textContent = '社内確認用のページです。このページのフォームからは送信されません（送信後の画面だけ確認できます）。';
+    document.body.prepend(b);
+  }
+})();
+</script>
+</body>
+</html>
+
+

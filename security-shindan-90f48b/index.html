@@ -578,6 +578,12 @@ textarea.inp{min-height:120px;resize:vertical}
 
       <div class="form rv" id="formCard">
         <form id="leadForm" novalidate>
+          <!-- 営業用ページ（/eigyo/）だけ出す：ご案内した当社の担当者名（?tanto=名前 で最初から入る） -->
+          <div class="f" data-f="rep" id="repField" hidden>
+            <label class="f__lb" for="rep">ご案内した当社の担当者名<span class="req">必須</span></label>
+            <input class="inp" id="rep" name="rep" type="text" maxlength="60" placeholder="例：日野" disabled>
+            <p class="err">ご案内した当社の担当者名をご入力ください</p>
+          </div>
           <div class="f" data-f="company">
             <label class="f__lb" for="company">会社名<span class="req">必須</span></label>
             <input class="inp" id="company" name="company" type="text" autocomplete="organization" maxlength="100" placeholder="例：株式会社〇〇" required>
@@ -692,7 +698,9 @@ textarea.inp{min-height:120px;resize:vertical}
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 社内確認用は GitHub Pages と手元のファイルだけ。それ以外（本番・独自ドメイン）は必ず送信する
   const DEMO = /\.github\.io$/.test(location.hostname) || location.protocol === 'file:';
-  const API = 'api/lead';
+  // 営業用ページ（/eigyo/index.html・tools/build-eigyo.mjs で作る）は <html data-route="eigyo">。担当者名の欄を出し、送信先は1つ上の階層
+  const SALES = document.documentElement.dataset.route === 'eigyo';
+  const API = SALES ? '../api/lead' : 'api/lead';
 
   /* 下の申し込みボタン（スマホ）：1画面目のボタンとフォームが見えている間は隠す */
   const dock = $('#dock'), heroCta = $('#heroCta'), formCard = $('#formCard');
@@ -729,9 +737,16 @@ textarea.inp{min-height:120px;resize:vertical}
 
   /* フォーム */
   const form = $('#leadForm'), msg = $('#formMsg'), btn = $('#submitBtn'), thanks = $('#thanks');
+  if (SALES) {
+    const repIn = $('#rep');
+    $('#repField').hidden = false; repIn.disabled = false; repIn.required = true;
+    const t = (q.get('tanto') || '').trim().slice(0, 60);
+    if (t) repIn.value = t;
+  }
   const collect = () => {
     const fd = new FormData(form);
     return {
+      rep: SALES ? (fd.get('rep') || '').trim() : '',
       company: (fd.get('company') || '').trim(), name: (fd.get('name') || '').trim(),
       method: fd.get('method') || '', tel: (fd.get('tel') || '').trim(), email: (fd.get('email') || '').trim(),
       worries: fd.getAll('worries'), wish: fd.get('wish') || '',
@@ -740,6 +755,7 @@ textarea.inp{min-height:120px;resize:vertical}
   };
   const digits = s => s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '');
   const rules = {
+    ...(SALES ? { rep: d => d.rep.length > 0 } : {}),
     company: d => d.company.length > 0,
     name: d => d.name.length > 0,
     tel: d => /^0\d{9,10}$/.test(digits(d.tel)),
