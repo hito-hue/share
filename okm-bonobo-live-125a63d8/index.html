@@ -10,8 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="bonobo広告">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f4f6fa">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <title>bonobo 広告ライブ</title>
 <style>
 :root{
@@ -171,6 +173,58 @@ footer{margin-top:28px;font-size:11.5px;color:var(--mute);line-height:1.8;text-a
 .fn .r{font-size:11px;color:var(--mute);margin-top:3px}
 .fn.goal{background:linear-gradient(135deg,#0f766e,#0d9488);border:none;color:#fff}.fn.goal .lb,.fn.goal .r{color:rgba(255,255,255,.8)}
 @media (max-width:560px){.funnel{grid-template-columns:repeat(2,1fr)}.fn.goal{grid-column:span 2}}
+/* 切り替えタブ（Meta広告／LINE配信） */
+.tabs{display:inline-flex;gap:4px;padding:4px;background:#e9edf4;border-radius:12px;margin:0 0 16px}
+.tab{appearance:none;border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--sub);padding:8px 16px;border-radius:9px;cursor:pointer;text-decoration:none}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.tab .nw{display:inline-block;font-size:10px;background:#06c755;color:#fff;border-radius:999px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+/* LINE配信レポート */
+.kpi.lmain{background:linear-gradient(135deg,#048a3d,#06c755);color:#fff;border:none}
+.kpi.lmain .lb,.kpi.lmain .d,.kpi.lmain .v small{color:rgba(255,255,255,.85)}
+.kpi .v.wait{font-size:17px;color:var(--amber);padding-top:5px}
+.fn.lgoal{background:linear-gradient(135deg,#048a3d,#06c755);border:none;color:#fff}.fn.lgoal .lb,.fn.lgoal .r{color:rgba(255,255,255,.85)}
+.fn .v.wait{font-size:15px;color:var(--amber);padding:5px 0 2px}
+.fn:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:6px;height:6px;border-top:2px solid #c3cad6;border-right:2px solid #c3cad6;transform:translateY(-50%) rotate(45deg)}
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.pc.win{border:2px solid #06c755}
+.pc .ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px 10px}
+.pc .ph b{font-size:15px}.pc .ph small{display:block;font-size:11px;color:var(--mute);margin-top:2px;font-weight:500}
+.badge{flex:none;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#eef0f4;color:var(--sub)}
+.badge.ok{background:#e3f9eb;color:#048a3d}
+.pc .img{display:block;aspect-ratio:1/1;background:#eef1f6}.pc .img img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.pc .stats div{padding:10px 6px;text-align:center;border-right:1px solid #f0f2f7}.pc .stats div:last-child{border-right:none}
+.pc .stats span{display:block;font-size:10.5px;color:var(--sub);font-weight:600}
+.pc .stats b{display:block;font-size:18px;margin-top:3px}.pc .stats b.wait{font-size:12px;color:var(--amber);padding-top:4px}
+.pc .stats b.hit{color:#048a3d}
+.pc .msg{padding:10px 14px 12px;font-size:12px;line-height:1.65;color:var(--sub);border-top:1px solid #f0f2f7;margin-top:auto}
+.pc .msg p{margin:0;white-space:pre-line;color:var(--ink)}
+.pc .msg summary{cursor:pointer;color:var(--mute);font-size:11.5px;margin-top:6px;list-style:none}
+.pc .msg summary::-webkit-details-marker{display:none}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:54px 18px 1fr;gap:8px;align-items:start;padding:8px 0;font-size:13px}
+.tl .tm{font-weight:700;color:var(--ink);padding-top:1px}
+.tl .dot{width:12px;height:12px;border-radius:50%;background:#bcd0f8;margin-top:4px;position:relative}
+.tl li:not(:last-child) .dot::after{content:"";position:absolute;left:5px;top:14px;width:2px;height:30px;background:#e4e8f0}
+.tl li.lead .dot{background:#06c755;box-shadow:0 0 0 4px #e3f9eb}
+.tl .tx b{font-weight:700}.tl .tx small{display:block;font-size:11.5px;color:var(--mute);margin-top:1px}
+.pchip{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;background:#eef2ff;color:#3448c5}
+.pchip.p2{background:#fff1e6;color:#c2410c}.pchip.p3{background:#f3e8ff;color:#7e22ce}
+.leadc{display:flex;gap:14px;align-items:flex-start}
+.leadc .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#e3f9eb;color:#048a3d;display:grid;place-items:center;font-size:22px}
+.leadc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px}
+.leadc dt{color:var(--sub)}.leadc dd{margin:0;font-weight:600}
+.leadc .done{display:inline-flex;align-items:center;gap:6px;background:#e3f9eb;color:#048a3d;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs .side{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8fafd}
+.vs .side.line{background:#f1fbf5;border-color:#bfeccf}
+.vs h3{font-size:13px;margin:0 0 8px}
+.vs .r{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);padding:4px 0}.vs .r b{color:var(--ink);font-size:14px}
+.find{margin:0;padding-left:1.2em;font-size:13px;line-height:1.85;color:var(--ink)}.find li{margin:2px 0}.find small{color:var(--mute)}
+.lnote{font-size:11.5px;color:var(--mute);margin-top:10px;line-height:1.75}
+@media (max-width:1000px){.pcards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.pcards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.pc{flex:0 0 82%;scroll-snap-align:start}.vs{grid-template-columns:1fr}.fn:not(:last-child)::after{display:none}.tabs{display:flex}.tab{flex:1;padding:8px 6px}}
 </style>
 </head>
 <body>
