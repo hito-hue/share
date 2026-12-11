@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>音声生成AI 導入検討ボード｜AIO事業のAIコール</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f3f4f6;--dot:#d7dae0;--panel:#fff;--line:#e4e7ec;--line2:#eef0f3;
+  --ink:#101828;--sub:#475467;--muted:#98a2b3;
+  --navy:#17314c;--blue:#2563eb;--bluebg:#eef4ff;--ok:#0f9d58;--okbg:#e8f6ee;--wait:#b54708;--waitbg:#fef3e2;--off:#b42318;--offbg:#fdecea;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.num,.kpi b,.badge,.n{font-family:Inter,"Noto Sans JP",sans-serif}
+a{color:var(--blue)}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);min-width:0;flex-wrap:wrap}
+.crumb .logo{width:22px;height:22px;border-radius:6px;background:var(--navy);display:grid;place-items:center;flex:none}
+.crumb .logo svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
+.crumb b{color:var(--ink);font-weight:700}
+.chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.chip.ok i{background:var(--ok)}.chip.wait i{background:#f79009}.chip.off i{background:var(--off)}.chip.blue i{background:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 56px}
+.frame{margin-top:30px}
+.frame:first-child{margin-top:4px}
+.flabel{font-size:12px;color:var(--muted);font-weight:500;margin:0 0 8px 2px;letter-spacing:.02em}
+.flabel b{color:var(--sub);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:24px}
+h1{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.4;font-weight:700}
+h2{margin:0;font-size:18px;font-weight:700}
+.lead{margin:8px 0 0;color:var(--sub)}
+.lead b{color:var(--ink)}
+.hint{font-size:12px;color:var(--muted)}
+/* 概要 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.kpi span{display:block;font-size:12px;color:var(--sub)}
+.kpi b{display:block;font-size:24px;font-weight:700;margin-top:2px}
+.kpi small{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.kpi.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpi.dark span,.kpi.dark small{color:#c7d2df}
+.kpi.dark b{font-size:19px;line-height:1.4}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.st{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.st .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
+.st .ic svg{width:12px;height:12px;fill:none;stroke-width:2.6}
+.st.ok .ic{background:var(--okbg)}.st.ok .ic svg{stroke:var(--ok)}
+.st.wait .ic{background:var(--waitbg)}.st.wait .ic svg{stroke:var(--wait)}
+.st b{display:block;font-size:13px}
+.st small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+.ask-bg{margin-top:18px;border-left:3px solid var(--navy);background:#f9fafb;border-radius:0 10px 10px 0;padding:12px 16px;font-size:13px;color:var(--sub)}
+.ask-bg b{color:var(--ink)}
+@media(max-width:900px){.kpis,.status{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.kpis,.status{grid-template-columns:1fr}}
+/* しくみ */
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:18px}
+.fs{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.fs:not(:last-child)::after{content:"";position:absolute;top:50%;right:-25px;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--line);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 6px;border-radius:6px;background:var(--navy);color:#fff;font-size:11px;font-weight:700}
+.fs h3{margin:8px 0 2px;font-size:15px}
+.fs p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.6}
+.who{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 7px}
+.who.ai{background:var(--bluebg);color:var(--blue)}.who.hu{background:#f2f4f7;color:var(--sub)}
+@media(max-width:900px){.flow4{grid-template-columns:1fr 1fr;gap:16px}.fs::after{display:none}}
+@media(max-width:480px){.flow4{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.opt.rec{border-color:#bcd0fb;background:#f7f9ff;box-shadow:inset 0 3px 0 var(--blue)}
+.opt h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.opt .path{margin:6px 0 10px;font-size:12.5px;color:var(--sub)}
+.opt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.opt dt{color:var(--sub);white-space:nowrap}
+.opt dd{margin:0}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 7px}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.wait{background:var(--waitbg);color:var(--wait)}.pill.off{background:var(--offbg);color:var(--off)}.pill.blue{background:var(--blue);color:#fff}
+.mk{font-weight:700;margin-right:3px}.mk.g{color:var(--ok)}.mk.b{color:var(--blue)}.mk.y{color:var(--wait)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+/* 実例 */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.case{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.case.wide{grid-column:1/-1}
+.case .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.case .n{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.case h3{margin:0;font-size:15px}
+.case .date{font-size:12px;color:var(--muted)}
+.case p{margin:8px 0 0;font-size:13px;color:var(--sub)}
+.case p b{color:var(--ink)}
+.case ul{margin:8px 0 0;padding-left:1.2em;font-size:13px;color:var(--sub)}
+.case li{margin:2px 0}
+.case li b{color:var(--ink)}
+.players{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pl{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fcfcfd}
+.pl b{display:block;font-size:13px}
+.pl small{display:block;font-size:11.5px;color:var(--sub);line-height:1.5;margin-bottom:6px}
+.pl audio{width:100%;height:34px}
+@media(max-width:1000px){.players{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.cases{grid-template-columns:1fr}}
+@media(max-width:480px){.players{grid-template-columns:1fr}}
+.callout{margin-top:16px;border:1px solid #c7dafc;background:#f2f7ff;border-radius:12px;padding:14px 18px}
+.callout b.t{display:block;font-size:14px;margin-bottom:4px}
+.callout ul{margin:0;padding-left:1.2em;font-size:13px;color:var(--sub)}
+.callout li{margin:3px 0}
+.callout li b{color:var(--ink)}
+/* 比較表 */
+.tbl{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:12.8px;line-height:1.6}
+.cmp th,.cmp td{padding:11px 12px;vertical-align:top;border-bottom:1px solid var(--line2);text-align:left}
+.cmp thead th{background:#f9fafb;border-bottom:1px solid var(--line)}
+.cmp thead th b{display:block;font-size:14px}
+.cmp thead th small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.cmp tbody th{font-size:12.5px;color:var(--sub);white-space:nowrap;font-weight:700}
+.cmp .lab{position:sticky;left:0;background:#fff;z-index:1;width:110px;box-shadow:1px 0 0 var(--line2)}
+.cmp thead .lab{background:#f9fafb}
+.cmp .rec{background:#f4f7ff}
+.cmp thead th.rec{background:#e9effd;box-shadow:inset 0 3px 0 var(--blue)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp .tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;background:#f2f4f7;color:var(--sub)}
+.cmp th.rec .tag{background:var(--blue);color:#fff}
+/* 費用 */
+.costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.cost{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cost.rec{border-color:#bcd0fb;background:#f7f9ff;box-shadow:inset 0 3px 0 var(--blue)}
+.cost h3{margin:0;font-size:14px}
+.cost .cond{font-size:12px;color:var(--muted);margin-top:2px}
+.cost .big{font-size:26px;font-weight:700;margin:8px 0 4px;font-family:Inter,"Noto Sans JP",sans-serif}
+.cost .big small{font-size:13px;color:var(--sub);font-weight:500}
+.cost p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.6}
+@media(max-width:900px){.costs{grid-template-columns:1fr}}
+/* 手順 */
+.steps2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.todo{list-style:none;margin:0;padding:0;counter-reset:t}
+.todo li{position:relative;padding:0 0 14px 36px;counter-increment:t}
+.todo li::before{content:counter(t);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#eef2f6;color:var(--navy);font:700 12px/24px Inter,sans-serif;text-align:center}
+.todo li:not(:last-child)::after{content:"";position:absolute;left:11.5px;top:28px;bottom:2px;width:1px;background:var(--line)}
+.todo b{display:block;font-size:13.5px}
+.todo b em{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.todo span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.box h3{margin:0 0 6px;font-size:14px}
+.box ul{margin:0;padding-left:1.2em;font-size:12.5px;color:var(--sub)}
+.box li{margin:3px 0}
+@media(max-width:900px){.steps2{grid-template-columns:1fr}}
+/* 注意点 */
+.warns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.warn{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.warn h3{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.warn ul{margin:0;padding-left:1.2em;font-size:12.5px;color:var(--sub)}
+.warn li{margin:3px 0}
+@media(max-width:900px){.warns{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.warns{grid-template-columns:1fr}}
+/* 確認事項 */
+.asks{display:grid;gap:12px;margin-top:16px}
+.ask{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ask .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.ask h3{margin:2px 0 4px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ask p{margin:0;color:var(--sub);font-size:13.5px}
+.ask .q{margin-top:8px;font-size:13.5px;color:var(--ink);background:#f9fafb;border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 8px 8px 0}
+.to{font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--sub)}
+@media(max-width:560px){.ask{grid-template-columns:1fr;gap:8px;padding:14px}.panel{padding:18px 14px}}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <div class="crumb"><span class="logo"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" stroke-linecap="round"/></svg></span>
+    <span>AIO事業</span><span>/</span><b>音声生成AI（アポインターの声で台本を読む）</b></div>
+  <div class="chips">
+    <span class="chip blue"><i></i>12/11 生成AI MTG用</span>
+    <span class="chip ok"><i></i>技術的には可能</span>
+    <span class="chip wait"><i></i>社内承認：これから</span>
+    <span class="chip"><i></i>料金は12/3に公式で確認</span>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+<!-- 00 概要 -->
+<section class="frame">
+  <p class="flabel"><b>00</b>　概要</p>
+  <div class="panel">
+    <h1>アポインターの声を覚えさせて、台本を渡すだけで読み上げるAI</h1>
+    <p class="lead"><b>結論：今の技術でできます。</b>アポインター本人の声を<b>1〜2分</b>録音してAIに覚えさせれば、あとは台本（文章）を渡すだけで、その人の声で自然に読み上げた音声ができます。まずは<b>「音声ファイルを作って今のAIコールに登録する」形</b>で小さく試すのがおすすめです。</p>
+    <div class="kpis">
+      <div class="kpi"><span>必要な録音（かんたん版）</span><b class="num">1〜2分</b><small>高品質版は30分以上</small></div>
+      <div class="kpi"><span>月額の目安（おすすめ案）</span><b class="num">約930円〜</b><small>ElevenLabs 月6ドル（1ドル155円で計算）</small></div>
+      <div class="kpi"><span>試用期間</span><b class="num">1〜2週間</b><small>台本10本で聞き比べ→現場で評価</small></div>
+      <div class="kpi dark"><span>はじめる前の条件</span><b>社内承認＋本人の同意書</b><small>会社が契約していないAIは使用禁止のため</small></div>
+    </div>
+    <div class="status">
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>できるかどうか</b><small>できる。伊藤が別案件で同じ仕組みを使用中（02）</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>候補の比較</b><small>6サービスを比較済み（03）</small></div></div>
+      <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/></svg></span><div><b>今のAIコールとの相性</b><small>音声ファイルを差し替えられるか確認が必要（07-1）</small></div></div>
+      <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/></svg></span><div><b>社内申請・承認</b><small>申請文のたたき台は用意済み（07-4）</small></div></div>
+    </div>
+    <div class="ask-bg"><b>ご相談の内容（AIO事業）</b>：AIが架電するたびに、アポインターの声を録音する作業が重い。→ 事前に声を読み込ませておき、ドキュメントを渡せば自然な音声が出るAIがあれば、<b>現場は台本を渡すだけでAIコールを回せる</b>状態にしたい。</div>
+  </div>
+</section>
+
+<!-- 01 しくみ -->
+<section class="frame">
+  <p class="flabel"><b>01</b>　しくみと2つの使い方</p>
+  <div class="panel">
+    <h2>録音は最初の1回だけ。あとは台本を変えるたびに何本でも作り直せる</h2>
+    <div class="flow4">
+      <div class="fs"><span class="badge">01</span><h3>本人の声を録音</h3><p>静かな部屋で、ふだんの電話のトーンで1〜2分読み上げる</p><span class="who hu">アポインター・最初の1回だけ</span></div>
+      <div class="fs"><span class="badge">02</span><h3>AIが「声の型」を作る</h3><p>声の高さ・速さ・クセを覚える。かんたん版は数分で完成</p><span class="who ai">AI</span></div>
+      <div class="fs"><span class="badge">03</span><h3>台本を渡す</h3><p>文章を貼るだけ。社名・地名の読み間違いは読み仮名で直す</p><span class="who hu">現場・毎回これだけ</span></div>
+      <div class="fs"><span class="badge">04</span><h3>本人の声の音声ができる</h3><p>mp3などで書き出して、AIコールに登録</p><span class="who ai">AI</span></div>
+    </div>
+    <div class="two">
+      <div class="opt rec">
+        <h3>A　音声ファイルを作って登録 <span class="pill blue">まずはこちら</span></h3>
+        <p class="path">台本 → AIで音声ファイル化 → 今のAIコールに登録（録音作業がAIに置き換わるだけ）</p>
+        <dl>
+          <dt>手軽さ</dt><dd><span class="mk g">◎</span>今のAIコールが音声の差し替えに対応していれば、仕組みはほぼそのまま</dd>
+          <dt>会話</dt><dd><span class="mk b">○</span>決まったセリフを流れに沿って流す（今と同じ）</dd>
+          <dt>返事の間</dt><dd><span class="mk g">◎</span>前もって作るので待ち時間なし</dd>
+          <dt>費用</dt><dd><span class="mk g">◎</span>作った分だけ。月数百〜数千円</dd>
+        </dl>
+      </div>
+      <div class="opt">
+        <h3>B　通話中にリアルタイムでしゃべらせる</h3>
+        <p class="path">相手の声を聞き取る → AIが返事を考える → その場で本人の声で読み上げ</p>
+        <dl>
+          <dt>手軽さ</dt><dd><span class="mk y">△</span>電話の仕組みとつなぐ設定・開発が必要</dd>
+          <dt>会話</dt><dd><span class="mk g">◎</span>相手の質問に合わせて受け答えできる</dd>
+          <dt>返事の間</dt><dd><span class="mk y">△</span>1秒前後の間が出ることがある（要検証）</dd>
+          <dt>費用</dt><dd><span class="mk y">△</span>通話1分ごとに課金（声＋会話AI＋回線）。規約で最初に「AIです」と名乗る必要あり</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 伊藤の実例 -->
+<section class="frame">
+  <p class="flabel"><b>02</b>　伊藤の実例（実際にやって分かったこと）</p>
+  <div class="panel">
+    <h2>音声生成AIは、すでに業務で使っています</h2>
+    <p class="lead">「台本を渡す → 自然な日本語の音声が出る」は、伊藤が別の案件で日常的に回している形です。今回はそこに「アポインター本人の声」を足すイメージです。</p>
+    <div class="cases">
+      <div class="case wide">
+        <div class="top"><span class="n">1</span><h3>日本語の読み上げAIを28本聞き比べ</h3><span class="date">2026年11月・費用0円</span></div>
+        <p>同じ台本（約45〜60秒）で各社のAIに読ませ、<b>文字起こしAIで「台本どおりに読めたか」を自動チェック</b>しました。</p>
+        <ul>
+          <li><b>ElevenLabs（日本人の声）・Google Gemini・Irodori</b>：読み間違いほぼなし（一致率99%台）</li>
+          <li><b>無料で公開されている海外のAI（Qwen3）</b>：「目利き」を「マイケティ」と読むなど崩れが多く不採用</li>
+          <li><b>VOICEVOX（無料ソフト）</b>：「暇」を「いとま」と読むなど、読み方の直しが必要</li>
+        </ul>
+        <div class="players">
+          <div class="pl"><b>ElevenLabs</b><small>日本人の声（Hiroki）・第1候補のサービス</small><audio controls preload="none" src="audio/eleven.mp3"></audio></div>
+          <div class="pl"><b>Google Gemini</b><small>Googleの読み上げAI</small><audio controls preload="none" src="audio/gemini.mp3"></audio></div>
+          <div class="pl"><b>AivisSpeech</b><small>無料ソフト・自社PCで動く</small><audio controls preload="none" src="audio/aivis.mp3"></audio></div>
+          <div class="pl"><b>Irodori-TTS</b><small>無料の日本語専用AI</small><audio controls preload="none" src="audio/irodori.mp3"></audio></div>
+        </div>
+        <p class="hint">※各約19秒の抜粋。声の複製ではなく、各サービスに用意されている声です（社内での比較用に作成）。</p>
+      </div>
+      <div class="case">
+        <div class="top"><span class="n">2</span><h3>有料プランで「台本→音声」を自動化</h3><span class="date">2026年11月〜・別案件</span></div>
+        <p>広告動画のナレーション用に<b>ElevenLabsの有料プラン（月6ドル）</b>を契約して運用中。AIとつないで、<b>台本を渡すと音声ファイルが自動で出てくる</b>仕組みにしています。</p>
+        <ul>
+          <li>このプランで<b>かんたん声複製（1〜2分の録音）</b>も使える＝今回の第1候補と同じ</li>
+          <li>1文字＝1クレジット。月30,000クレジット＝日本語で約100分ぶん</li>
+        </ul>
+      </div>
+      <div class="case">
+        <div class="top"><span class="n">3</span><h3>医療介護SCの紹介動画を録音ゼロで</h3><span class="date">2026年11月25日・費用0円</span></div>
+        <p>公式LINE用「介護施設義務化ドットコム」の紹介動画（66秒）のナレーションを、<b>GoogleのAI音声で台本から作成</b>。人の録音は一度もしていません。</p>
+        <p><a href="https://hito-hue.github.io/share/gimuka-video-81ce2b/" target="_blank" rel="noopener">動画を見る（社内確認ページ）</a></p>
+      </div>
+      <div class="case">
+        <div class="top"><span class="n">4</span><h3>読み間違いは「読み仮名」で直せる</h3><span class="date">広告動画づくりで経験</span></div>
+        <ul>
+          <li>「光回線」を「こうかいせん」と読んだ → 台本を「ひかり回線」に</li>
+          <li>「日払い」を「ニチバライ」と読んだ → ひらがなに直して解決</li>
+          <li>→ <b>社名・地名・商品名・数字の読み仮名リスト</b>を最初に作るのが一番効く</li>
+        </ul>
+      </div>
+      <div class="case">
+        <div class="top"><span class="n">5</span><h3>ビジネス用途は「落ち着いた声」</h3><span class="date">店舗向け動画で経験</span></div>
+        <ul>
+          <li>無料ソフトのアニメ寄りの声で作ったら「安っぽい」と言われた → 落ち着いた声で作り直し</li>
+          <li>電話は「安心感」が最優先。<b>本人の声を複製するのが一番自然</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <b class="t">やってみて分かったコツ（今回にそのまま使えること）</b>
+      <ul>
+        <li><b>英語圏の声に日本語を読ませるとAIっぽくなる</b> → 日本人の声（今回はアポインター本人の声）なら自然</li>
+        <li><b>長い演技の指示を付けると、指示まで読み上げることがある</b> → 台本はシンプルに、句読点で間を作る</li>
+        <li><b>無料プランは「仕事で使えない」ものが多い</b>（ElevenLabsの無料版・Macの内蔵音声など） → 業務は有料プランで</li>
+        <li><b>作った音声は文字起こしで自動チェック</b>できる → 台本が増えても聞き直しの手間を減らせる</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 比較 -->
+<section class="frame">
+  <p class="flabel"><b>03</b>　候補の比較（2026年12月3日に各社の公式ページで確認）</p>
+  <div class="panel">
+    <h2>品質・手軽さ・つなぎやすさのバランスで ElevenLabs が第1候補</h2>
+    <p class="hint">◎とても良い　○良い・ふつう　△注意・手間あり／料金は1ドル＝155円で計算（税・為替で変わります）／スマホは表を横にスクロール</p>
+    <div class="tbl"><table class="cmp">
+      <thead><tr>
+        <th class="lab"></th>
+        <th class="rec"><b>ElevenLabs</b><small>米国</small><span class="tag">第1候補</span></th>
+        <th><b>Fish Audio</b><small>Hanabi AI社</small><span class="tag">安さ重視の次点</span></th>
+        <th><b>AivisSpeech</b><small>自社PCで動く無料ソフト</small><span class="tag">無料で試すなら</span></th>
+        <th><b>CoeFont</b><small>日本</small><span class="tag">国内重視なら</span></th>
+        <th><b>Google Cloud</b><small>インスタントカスタム音声</small><span class="tag">手続き重め</span></th>
+        <th><b>Microsoft Azure</b><small>パーソナル音声など</small><span class="tag">審査制</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><th class="lab">日本語の自然さ</th>
+          <td class="rec"><span class="mk b">○</span>日本語対応を明記。日本人の声で読み間違いほぼなし（02-1）</td>
+          <td><span class="mk b">○</span>日本語対応を明記。聞き比べで判断</td>
+          <td><span class="mk g">◎</span>日本語特化。仕上がりは学習の出来しだい</td>
+          <td><span class="mk g">◎</span>国内企業で日本語に強い</td>
+          <td><span class="mk b">○</span>2025年9月から日本語に対応</td>
+          <td><span class="mk b">○</span>日本語の読み上げに対応（複製の範囲は要確認）</td></tr>
+        <tr><th class="lab">必要な録音</th>
+          <td class="rec"><span class="mk g">◎</span>かんたん版1〜2分／高品質版30分以上（本人が自分のアカウントで作る決まり）</td>
+          <td><span class="mk g">◎</span>10秒〜（1〜2分で精度アップ）</td>
+          <td><span class="mk y">△</span>短い音声を多数＋その文字起こし</td>
+          <td><span class="mk b">○</span>Web上で収録（量は要確認）</td>
+          <td><span class="mk g">◎</span>見本10秒＋同意文の読み上げ</td>
+          <td><span class="mk b">○</span>5〜90秒＋同意の読み上げ</td></tr>
+        <tr><th class="lab">月の料金目安</th>
+          <td class="rec"><span class="mk g">◎</span>6ドル〜（約930円）／高品質版22ドル〜（約3,400円）</td>
+          <td><span class="mk g">◎</span>15ドル〜（約2,300円）。API従量はさらに安い</td>
+          <td><span class="mk g">◎</span>0円（GPU付きPCと作業時間が必要）</td>
+          <td><span class="mk y">△</span>3,300円〜。APIは月55,000円のプランから</td>
+          <td><span class="mk b">○</span>100万文字で60ドル。無料枠なし</td>
+          <td><span class="mk y">△</span>見積もり（公式に金額なし）</td></tr>
+        <tr><th class="lab">AIコールとの連携</th>
+          <td class="rec"><span class="mk g">◎</span>API・リアルタイム会話・電話連携あり</td>
+          <td><span class="mk b">○</span>APIあり。電話とのつなぎは別途</td>
+          <td><span class="mk y">△</span>PC内のAPIのみ。電話連携は自作</td>
+          <td><span class="mk y">△</span>API（上位プラン）。電話連携の記載なし</td>
+          <td><span class="mk b">○</span>API・リアルタイムあり</td>
+          <td><span class="mk b">○</span>API・リアルタイムあり</td></tr>
+        <tr><th class="lab">ひとこと</th>
+          <td class="rec">伊藤が使用中。品質・手軽さ・つなぎやすさのバランスが一番</td>
+          <td>安くて手軽。運営元・データの扱いの確認が必要</td>
+          <td>お金はかからないが手間と専門知識が要る</td>
+          <td>日本の会社で相談しやすい。API込みだと高め</td>
+          <td>品質は安定。使えるまでの手続きが重い（許可制）</td>
+          <td>Microsoftの担当営業がつく企業だけ申請できる</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- 04 費用 -->
+<section class="frame">
+  <p class="flabel"><b>04</b>　費用の目安</p>
+  <div class="panel">
+    <h2>A（音声ファイル方式）なら月1,000円前後から</h2>
+    <p class="hint">日本語は「1分≒約300文字」で計算した概算です。契約前に最新の公式ページでもう一度確認します。</p>
+    <div class="costs">
+      <div class="cost rec"><h3>A 音声ファイル方式／ElevenLabs</h3><div class="cond">台本10本×2分を、作り直し込みで月60分ぶん作る場合</div><div class="big">約930円<small>／月</small></div><p>60分×300文字＝約18,000文字 → 月6ドルのプラン（30,000文字ぶん）で足りる見込み。高品質複製を使うなら月22ドル（約3,400円）。</p></div>
+      <div class="cost"><h3>B リアルタイム方式／ElevenLabs</h3><div class="cond">月1,000件×平均1分 話す場合</div><div class="big">約12,400円〜<small>／月</small></div><p>会話サービス 1分0.08ドル×1,000分。ほかに会話を考えるAIの料金・電話回線の料金が別にかかる（要確認）。</p></div>
+      <div class="cost"><h3>参考：無料ソフト／AivisSpeech</h3><div class="cond">自社のPCで声の型を作る場合</div><div class="big">0円<small>（ソフト代）</small></div><p>NVIDIA製GPU付きのPCが必要。担当者の作業時間と専門知識がいちばんのコスト。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 試す手順 -->
+<section class="frame">
+  <p class="flabel"><b>05</b>　試す手順（承認後1〜2週間）</p>
+  <div class="panel">
+    <h2>協力してくれるアポインター1〜2名で、小さく試す</h2>
+    <div class="steps2">
+      <ol class="todo">
+        <li><b>社内申請・承認<em>はじめる前に</em></b><span>承認までは無料版も含めて触らない</span></li>
+        <li><b>本人の同意書をもらう<em>1日目</em></b><span>使う目的・範囲・期間・退職時の削除を書いて署名</span></li>
+        <li><b>録音する<em>2日目・30分ほど</em></b><span>かんたん版なら1〜2分。ふだんの電話のトーンで</span></li>
+        <li><b>声の型を作る<em>2日目</em></b><span>アップロードして数分で完成</span></li>
+        <li><b>台本10本で聞き比べ<em>3〜5日目</em></b><span>本人の録音と並べて「どちらが本物か」当ててもらう。読み間違いもここで洗い出す</span></li>
+        <li><b>現場で評価<em>2週目</em></b><span>社内のテスト電話 → 少数の本番で、アポ率・途中で切られる率を今の録音と比べる</span></li>
+        <li><b>続けるか決める<em>2週目の終わり</em></b><span>やめる場合は、声の型と録音データを削除して記録を残す</span></li>
+      </ol>
+      <div class="box">
+        <h3>録音のコツ（仕上がりの8割はここで決まる）</h3>
+        <ul>
+          <li>会議室など静かな部屋で。エアコン・換気扇は止める</li>
+          <li>響かない部屋（カーテン・布の多い部屋）がよい</li>
+          <li>マイクと口の距離を一定に（15〜20cmほど）</li>
+          <li>ほかの人の声・雑音・咳払いを入れない</li>
+          <li>速さ・声の大きさ・テンションを最後までそろえる</li>
+          <li>mp3（192kbps以上）で保存。お客様の名前などは読まない</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 注意点 -->
+<section class="frame">
+  <p class="flabel"><b>06</b>　注意点</p>
+  <div class="panel">
+    <h2>声は本人を特定できる情報。「本人の声のハンコ」を預かるつもりで扱う</h2>
+    <div class="warns">
+      <div class="warn"><h3>本人の書面同意</h3><ul><li>使う目的と範囲（例：AIO事業のAIコールだけ）</li><li>使う期間・本人がやめたいときの扱い</li><li>退職・異動時に、声の型・録音・作った音声を何日以内に消すか</li><li>報酬の有無</li></ul></div>
+      <div class="warn"><h3>なりすまし防止</h3><ul><li>本人が言っていないことも本人の声で言わせられてしまう</li><li>アカウントは会社メールで作り、2段階認証</li><li>使える人を限定（共有パスワードにしない）</li><li>作った音声を別の用途・社外に出さない</li></ul></div>
+      <div class="warn"><h3>「AIです」と名乗るか <span class="pill wait">要確認</span></h3><ul><li>日本の法律で一律に義務づける規定は今回の調べでは見当たらず</li><li>ただしElevenLabsの会話AI（B方式）は規約で最初に名乗るのが必須</li><li>消費者向けの電話勧誘なら特定商取引法のルールあり（法人向けは対象外のことが多い）→ 法務・総務に確認</li></ul></div>
+      <div class="warn"><h3>お客様の個人情報を入れない</h3><ul><li>台本や録音に、お客様の名前・電話番号・住所を入れない</li><li>名前の差し込みが必要なら、AIコール側の機能で行う</li></ul></div>
+      <div class="warn"><h3>データの扱いを確かめる</h3><ul><li>録音がAIの学習に使われるか・保存先・削除できるか</li><li>ElevenLabsは学習への利用を設定でオフにできる（どのプランでも可）</li></ul></div>
+      <div class="warn"><h3>会社のルールに沿う</h3><ul><li>「会社が契約しているAI以外は使用禁止」のため、承認前に個人アカウントや無料版で試さない</li><li>承認後も、承認された用途・人数の範囲で使う</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 確認事項 -->
+<section class="frame">
+  <p class="flabel"><b>07</b>　MTGで決めたいこと</p>
+  <div class="panel">
+    <h2>確認事項</h2>
+    <div class="asks">
+      <div class="ask"><span class="n">1</span><div><h3>今のAIコールのツールで、音声ファイルを差し替えられるか <span class="to">小池さん</span></h3><p>差し替えられれば A方式でほぼそのまま使えます。外部の音声AIとつなげる機能があるかも合わせて確認したいです。</p><p class="q">今お使いのAIコールのツール名を教えてください。</p></div></div>
+      <div class="ask"><span class="n">2</span><div><h3>A（音声ファイル）と B（リアルタイム会話）、どちらを目指すか <span class="to">全員</span></h3><p>伊藤のおすすめは「まずAで効果を確かめ、必要になったらBを検討」です。</p></div></div>
+      <div class="ask"><span class="n">3</span><div><h3>協力してくれるアポインター1〜2名 <span class="to">小池さん</span></h3><p>同意書をもらったうえで、1〜2分の録音にご協力いただく形です。</p></div></div>
+      <div class="ask"><span class="n">4</span><div><h3>社内申請の出し先・様式 <span class="to">折茂さん</span></h3><p>申請文・同意書のたたき台は伊藤が用意します（申請文の案は下の詳細ページにあります）。</p></div></div>
+      <div class="ask"><span class="n">5</span><div><h3>試用の予算と支払い方法 <span class="to">小林さん</span></h3><p>月約930円（かんたん複製）〜約3,400円（高品質複製）。海外サービスのためカード払いが基本です。</p></div></div>
+    </div>
+    <p class="lead" style="margin-top:16px">詳しい説明（申請文のたたき台・出典の一覧つき）：<a href="https://hito-hue.github.io/share/ai-voice-clone-o7ec5y/" target="_blank" rel="noopener">音声生成AI 導入検討のご説明（12/3版）</a></p>
+  </div>
+</section>
+
+<footer>作成：伊藤｜2026年12月11日｜料金・機能は2026年12月3日に各社の公式ページで確認（変わることがあります）<br>このページは検索エンジンに表示されない設定です</footer>
+</main>
+</body>
+</html>
