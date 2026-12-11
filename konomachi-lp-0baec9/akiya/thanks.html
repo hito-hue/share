@@ -43,7 +43,7 @@ h1{margin:14px 0 0;font-family:var(--maru);font-weight:900;font-size:clamp(24px,
 .prep b{font-family:var(--maru);font-weight:900}
 .back{display:inline-block;margin-top:26px;font-weight:700;color:var(--t)}
 .ftr{padding:24px var(--gut) 40px;text-align:center;font-size:13.5px;line-height:1.7}
-/* あわせて（このまちモールの ALSOK るすたくサービス） */
+/* あわせて（このまちモールの空き家・留守宅管理サービス） */
 .nb{display:inline-block}
 .mall{margin-top:22px;display:grid;grid-template-columns:52px 1fr;grid-template-areas:"ico ttl" "body body";gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#fff}
 .mall-ico{grid-area:ico;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--y3);border:1.5px solid #fff3b8}
@@ -77,10 +77,10 @@ h1{margin:14px 0 0;font-family:var(--maru);font-weight:900;font-size:clamp(24px,
       <div class="prep"><b>お手元にあるとスムーズです</b><br>「電気ご使用量のお知らせ（検針票）」または今の電力会社の会員ページ（お客さま番号・供給地点特定番号が分かるもの）</div>
       <div class="mall">
         <div class="mall-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 32 12l22 18" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 26v26h22" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 32l12 4.5v8.2c0 7.3-5.1 11.8-12 14.3-6.9-2.5-12-7-12-14.3v-8.2z" fill="#f2c500" stroke="#0b5566" stroke-width="4" stroke-linejoin="round"/><path d="m40.5 45 4 4 7-8" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <b class="mall-ttl">空き家の管理も、<span class="nb">プロに相談できます</span></b>
+        <b class="mall-ttl">空き家・留守宅を見守る<span class="nb">安心サポート！</span></b>
         <div class="mall-body">
-          <p>広島ガスの通販サイト「このまちモール」から、ALSOKの空き家管理・留守宅管理サービス「HOME ALSOK るすたくサービス」にお問い合わせいただけます。</p>
-          <a class="btn2" href="https://konomachi-mall.hiroshima-gas.co.jp/products/rusutaku?utm_source=istation&amp;utm_medium=referral&amp;utm_campaign=akiya_thanks" target="_blank" rel="noopener" data-mall="thanks"><span><small>このまちモール</small><span class="nb">HOME ALSOK</span> <span class="nb">るすたくサービスを見る</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p>空き家や、長期不在時の管理で<span class="nb">お困り事はございませんか？</span><br>広島ガスのショッピングサイト<span class="nb">「このまちモール」で</span><span class="nb">空き家・留守宅管理サービスを</span><span class="nb">紹介しています！</span></p>
+          <a class="btn2" href="https://konomachi-mall.hiroshima-gas.co.jp/products/rusutaku?utm_source=istation&amp;utm_medium=referral&amp;utm_campaign=akiya_thanks" target="_blank" rel="noopener" data-mall="thanks"><span>このまちモールを見る</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <p class="note">※このまちモール（運営：広島ガス株式会社）のページに移動します。</p>
         </div>
       </div>
@@ -89,6 +89,6 @@ h1{margin:14px 0 0;font-family:var(--maru);font-weight:900;font-size:clamp(24px,
   </div>
 </main>
 <footer class="ftr">運営：株式会社アイ・ステーション（このまち電気の媒介店）<br>電気の提供：広島ガス株式会社（小売電気事業者 登録番号 A0822）</footer>
-<script>document.querySelectorAll('[data-mall]').forEach(function(a){ a.addEventListener('click', function(){ try { window.clarity && clarity('event', 'mall_alsok_' + a.getAttribute('data-mall')); } catch (e) {} }); });</script>
+<script>document.querySelectorAll('[data-mall]').forEach(function(a){ a.addEventListener('click', function(){ try { window.clarity && clarity('event', 'mall_' + a.getAttribute('data-mall')); } catch (e) {} }); });</script>
 </body>
 </html>

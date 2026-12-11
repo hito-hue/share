@@ -205,7 +205,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .sticky{display:none}
   .ftr{padding-block:52px 60px}
 }
-/* ⑤ あわせて（広島ガス様ご希望：このまちモールの ALSOK るすたくサービスへの導線）
+/* ⑤ あわせて（広島ガス様ご希望：このまちモールの空き家・留守宅管理サービスへの導線）
    電気のお申し込みの邪魔をしないよう、フォームの下に置き、ボタンは黄色ではなく白地の枠線にする */
 .mall{background:#fff;padding-block:40px 48px}
 .mallcard{display:grid;grid-template-columns:60px 1fr;grid-template-areas:"ico head" "body body";gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:var(--r);padding:20px 18px;background:#fff}
@@ -391,18 +391,18 @@ ul,ol{margin:0;padding:0;list-style:none}
   </div>
 </section>
 
-<!-- ⑤ あわせて（広島ガス様ご希望：このまちモールの ALSOK るすたくサービス） -->
+<!-- ⑤ あわせて（広島ガス様ご希望：このまちモールの空き家・留守宅管理サービス・2026-12-11 広島ガス様の案に差し替え） -->
 <section class="mall" id="mall" aria-labelledby="mallTtl">
   <div class="wrap">
     <div class="mallcard rv">
       <div class="mall-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30 32 12l22 18" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 26v26h22" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 32l12 4.5v8.2c0 7.3-5.1 11.8-12 14.3-6.9-2.5-12-7-12-14.3v-8.2z" fill="#f2c500" stroke="#0b5566" stroke-width="4" stroke-linejoin="round"/><path d="m40.5 45 4 4 7-8" fill="none" stroke="#0b5566" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="mall-head">
         <span class="kicker">あわせてご検討ください</span>
-        <h2 id="mallTtl">空き家の管理も、<span class="nb">プロに相談できます。</span></h2>
+        <h2 id="mallTtl">空き家・留守宅を見守る<span class="nb">安心サポート！</span></h2>
       </div>
       <div class="mall-body">
-        <p class="mall-txt">広島ガスの通販サイト「このまちモール」から、ALSOKの空き家管理・留守宅管理サービス「HOME ALSOK るすたくサービス」にお問い合わせいただけます。</p>
-        <a class="btn2" href="https://konomachi-mall.hiroshima-gas.co.jp/products/rusutaku?utm_source=istation&amp;utm_medium=referral&amp;utm_campaign=akiya_lp" target="_blank" rel="noopener" data-mall="lp"><span><small>このまちモール</small><span class="nb">HOME ALSOK</span> <span class="nb">るすたくサービスを見る</span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <p class="mall-txt">空き家や、長期不在時の管理で<span class="nb">お困り事はございませんか？</span><br>広島ガスのショッピングサイト<span class="nb">「このまちモール」で</span><span class="nb">空き家・留守宅管理サービスを</span><span class="nb">紹介しています！</span></p>
+        <a class="btn2" href="https://konomachi-mall.hiroshima-gas.co.jp/products/rusutaku?utm_source=istation&amp;utm_medium=referral&amp;utm_campaign=akiya_lp" target="_blank" rel="noopener" data-mall="lp"><span>このまちモールを見る</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 3h4v4M13 3 7.5 8.5M11 9.5V13H3V5h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <p class="mall-note">※このまちモール（運営：広島ガス株式会社）のページに移動します。サービスの内容・料金は、リンク先からお問い合わせください。</p>
       </div>
     </div>
@@ -468,8 +468,8 @@ ul,ol{margin:0;padding:0;list-style:none}
     new IntersectionObserver(function(es){ formIn = es[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -20% 0px' }).observe(form);
     new IntersectionObserver(function(es){ mallIn = es[0].isIntersecting; upd(); }).observe(document.getElementById('mall'));
   }
-  // このまちモール（ALSOK）へのリンクのクリックを記録
-  document.querySelectorAll('[data-mall]').forEach(function(a){ a.addEventListener('click', function(){ try { window.clarity && clarity('event', 'mall_alsok_' + a.getAttribute('data-mall')); } catch (e) {} }); });
+  // このまちモールへのリンクのクリックを記録
+  document.querySelectorAll('[data-mall]').forEach(function(a){ a.addEventListener('click', function(){ try { window.clarity && clarity('event', 'mall_' + a.getAttribute('data-mall')); } catch (e) {} }); });
 
   // 場所が「それ以外」のときのご案内
   f.area.addEventListener('change', function(){ document.getElementById('areaNote').hidden = f.area.value !== 'other'; });
