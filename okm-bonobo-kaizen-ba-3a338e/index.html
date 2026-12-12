@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>bonobo LP 改善案 ビフォーアフター</title>
+<title>bonobo LP 改善案v2 ビフォーアフター</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
@@ -125,6 +125,15 @@ h2{margin:0;font-size:18px;font-weight:700}
 @media(max-width:900px){.others{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.others{grid-template-columns:1fr}}
 
+/* やめたもの → 代わり */
+.swap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:16px}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fcfcfd}
+.sw .x{font-size:13px;color:var(--muted);text-decoration:line-through;text-decoration-color:#d0d5dd}
+.sw .ar{color:var(--muted);text-align:center;font-weight:700}
+.sw .o{font-size:13.5px;font-weight:700;color:var(--ink)}
+@media(max-width:900px){.swap{grid-template-columns:1fr}}
+footer a{color:var(--sub)}
+
 /* 確認事項 */
 .asks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
 .ask{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
@@ -140,9 +149,10 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
 
 <div class="topbar"><div class="in">
   <div class="crumb"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg></span>
-    <span>OKマーケティング</span><span>/</span><b>bonobo LP 改善案</b></div>
+    <span>OKマーケティング</span><span>/</span><b>bonobo LP 改善案v2</b></div>
   <div class="chips">
     <span class="chip ok"><i></i>文言・注意書き：審査済みのまま</span>
+    <span class="chip ok"><i></i>v2：コンパクト・AI感なし</span>
     <span class="chip wait"><i></i>本番：まだ変えていない</span>
     <span class="chip"><i></i>2026/12/12 時点</span>
   </div>
@@ -154,67 +164,84 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
 <section class="frame">
   <p class="flabel"><b>00</b>　概要</p>
   <div class="panel">
-    <h1>bonobo LP 改善案　<span style="display:inline-block">ビフォーアフター</span></h1>
-    <p class="lead">本番のLPを元に、<b>見た目・並び・幅だけ</b>を直した仮のLPです。文言と注意書きはアシロの審査済みのものを書き換えていません（重複していた箇条書きと小見出しを外しただけ）。広告・LINE・メールのリンク先（本番）は、まだ今のままです。</p>
+    <h1>bonobo LP 改善案v2　<span style="display:inline-block">ビフォーアフター</span></h1>
+    <p class="lead">本番のLPを元に、<b>見た目と並びだけ</b>を直した仮のLPです。前回の案（v1）よりさらに<b>コンパクト</b>にし、AIで作ったように見える部品をやめて、保険・法律の案内冊子のような紙面にしました。文言と注意書きは書き換えていません（重複していた箇条書きと小見出しを外しただけ）。広告・LINE・メールのリンク先（本番）は、まだ今のままです。</p>
     <div class="kpis">
-      <div class="kpi"><span>直したところ</span><b class="num">10<small style="display:inline;font-size:14px;color:var(--sub)"> か所</small></b><small>下の02・03で1つずつ比べています</small></div>
+      <div class="kpi"><span>スマホで見たページの長さ</span><b class="num">8,854<span class="to">→</span>6,706</b><small>約24%短く（単位：px・幅390pxのスマホで計測）</small></div>
+      <div class="kpi"><span>やめた部品</span><b class="num">6<small style="display:inline;font-size:14px;color:var(--sub)"> 種類</small></b><small>カード・影・丸いバッジ・横スライド・丸アイコン・紺の帯（下の01）</small></div>
       <div class="kpi"><span>書き換えた文言</span><b class="num">0<small style="display:inline;font-size:14px;color:var(--sub)"> か所</small></b><small>重複の2か所を外しただけ。注意書きはすべて本番と同じ</small></div>
-      <div class="kpi"><span>スマホで見たページの長さ</span><b class="num">8,854<span class="to">→</span>8,112</b><small>約8%短く（単位：px・幅390pxのスマホで計測）</small></div>
       <div class="kpi dark"><span>いまの状態</span><b>確認待ち</b><small>小林さんのOKが出たら、同じ直しを本番に入れます</small></div>
     </div>
     <div class="status">
-      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>仮のLP</b><small>①口コミ・②ドタキャン・③備品破損の3本とも同じ直しで公開済み</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>仮のLP（v2）</b><small>①口コミ・②ドタキャン・③備品破損の3本とも同じ直しで公開済み</small></div></div>
       <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>送信・計測は止めてある</b><small>仮のLPから申込は飛ばず、広告の計測にも数えられません</small></div></div>
       <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>不具合も1つ直した</b><small>「こんなお悩み」から下で左右の余白が2倍になっていた原因</small></div></div>
       <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><div><b>本番への反映</b><small>OKのあと。本番にはタブのアイコンも一緒に付けます</small></div></div>
     </div>
     <div class="links">
-      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen-ded2c9/?v=1" target="_blank" rel="noopener">仮のLP ①口コミ <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen-ded2c9/?v=2" target="_blank" rel="noopener">仮のLP ②ドタキャン <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen-ded2c9/?v=3" target="_blank" rel="noopener">仮のLP ③備品破損 <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen2-f7076e/?v=1" target="_blank" rel="noopener">仮のLP v2 ①口コミ <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen2-f7076e/?v=2" target="_blank" rel="noopener">仮のLP v2 ②ドタキャン <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen2-f7076e/?v=3" target="_blank" rel="noopener">仮のLP v2 ③備品破損 <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- 01 ファーストビュー -->
+<!-- 01 方針 -->
 <section class="frame">
-  <p class="flabel"><b>01</b>　開いてすぐの画面（パソコン／スマホ）</p>
+  <p class="flabel"><b>01</b>　方針：AIで作ったように見える部品をやめた</p>
   <div class="panel">
-    <h2>パソコンでも、スマホと同じ縦1列に</h2>
-    <p class="lead">広告から来る方の多くはスマホなので、スマホの見え方を正にしました。パソコンでは中央に細い幅（520px）で出します。</p>
+    <h2>やめたもの → 代わりにしたもの</h2>
+    <p class="lead">AIで作ったLPによく出る部品を、保険会社のパンフレットや案内冊子で使う組み方に置き換えました。</p>
+    <div class="swap">
+      <div class="sw"><span class="x">カードの箱と影・大きな角丸</span><span class="ar">→</span><span class="o">細い線で区切る一覧（角丸は小さく）</span></div>
+      <div class="sw"><span class="x">紺の太い帯の見出し・青緑の短い線</span><span class="ar">→</span><span class="o">紺の細い罫線＋明朝体の見出し</span></div>
+      <div class="sw"><span class="x">丸いバッジ（お悩み1・このページの事例）</span><span class="ar">→</span><span class="o">小さな文字の見出しラベル</span></div>
+      <div class="sw"><span class="x">点々つきの横スライド（お悩み・事例）</span><span class="ar">→</span><span class="o">3つとも一度に見える縦の一覧</span></div>
+      <div class="sw"><span class="x">丸の中のアイコン3つ・大きな写真の連続</span><span class="ar">→</span><span class="o">線で区切った早見表・番号と縦線の流れ図</span></div>
+      <div class="sw"><span class="x">途中に入る紺の帯・光が走るボタン</span><span class="ar">→</span><span class="o">白地の引用・平らなボタン</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 ファーストビュー -->
+<section class="frame">
+  <p class="flabel"><b>02</b>　開いてすぐの画面（パソコン／スマホ）</p>
+  <div class="panel">
+    <h2>紺の箱をやめて、白地に明朝の見出し</h2>
+    <p class="lead">広告から来る方の多くはスマホなので、スマホの見え方を正にしました。パソコンでもスマホと同じ縦1列（幅520px）で中央に出します。</p>
     <div class="fvwrap">
       <div>
         <div class="pcpair">
           <div><span class="tag b">直す前（本番）</span>
             <a class="shot browser" href="img/before_pc_fv.jpg" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>パソコン（幅1440px）</span></div><img src="img/before_pc_fv.jpg" width="1440" height="900" alt="直す前：パソコンで開いたファーストビュー（横に広い2列）"></a>
             <a class="shot browser" href="img/before_pc_issues.jpg" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>少し下（こんなお悩み）</span></div><img src="img/before_pc_issues.jpg" width="1440" height="900" alt="直す前：パソコンで見たお悩みの段"></a></div>
-          <div><span class="tag a">直した後（改善案）</span>
-            <a class="shot browser" href="img/after_pc_fv.jpg" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>パソコン（幅1440px）</span></div><img src="img/after_pc_fv.jpg" width="1440" height="900" alt="直した後：パソコンでも中央に縦1列"></a>
-            <a class="shot browser" href="img/after_pc_issues.jpg" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>少し下（こんなお悩み）</span></div><img src="img/after_pc_issues.jpg" width="1440" height="900" alt="直した後：パソコンで見たお悩みの段"></a></div>
+          <div><span class="tag a">直した後（v2）</span>
+            <a class="shot browser" href="img/after2_pc_fv.jpg" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>パソコン（幅1440px）</span></div><img src="img/after2_pc_fv.jpg" width="1440" height="900" alt="直した後：パソコンでも中央に縦1列"></a>
+            <a class="shot browser" href="img/after2_pc_issues.jpg" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>少し下（こんなお悩み）</span></div><img src="img/after2_pc_issues.jpg" width="1440" height="900" alt="直した後：パソコンで見たお悩みの段"></a></div>
         </div>
-        <p class="note">本番のパソコン表示は、横に広い紺の帯が続き圧が強く見えていました。また2枚目のとおり、<b>「bonoboがあると」から下の段だけ幅が一段狭くなる</b>ずれがありました（02-2の不具合と同じ原因）。</p>
+        <p class="note">本番のパソコン表示は横に広い紺の帯が続き、圧が強く見えていました。また2枚目のとおり、<b>「bonoboがあると」から下の段だけ幅が一段狭くなる</b>ずれがありました（03-2の不具合と同じ原因）。</p>
       </div>
       <div>
         <div class="sppair">
           <div><span class="tag b">直す前（本番）</span><div class="phone"><a href="img/before_sp_fv.jpg" target="_blank" rel="noopener"><img src="img/before_sp_fv.jpg" width="780" height="1688" alt="直す前：スマホのファーストビュー"></a></div></div>
-          <div><span class="tag a">直した後（改善案）</span><div class="phone"><a href="img/after_sp_fv.jpg" target="_blank" rel="noopener"><img src="img/after_sp_fv.jpg" width="780" height="1688" alt="直した後：スマホのファーストビュー"></a></div></div>
+          <div><span class="tag a">直した後（v2）</span><div class="phone"><a href="img/after2_sp_fv.jpg" target="_blank" rel="noopener"><img src="img/after2_sp_fv.jpg" width="780" height="1688" alt="直した後：スマホのファーストビュー"></a></div></div>
         </div>
-        <p class="note">スマホの開いてすぐの画面は、ほぼ同じです（ボタンの影を薄く・角を少し丸くしただけ）。上の黄色い帯は確認用の目印で、本番には付けません。</p>
+        <p class="note">ボタン2つと注意書きは、どちらも開いてすぐの画面に収まっています。上の黄色い帯は確認用の目印で、本番には付けません。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 02 場所ごと -->
+<!-- 03 場所ごと -->
 <section class="frame">
-  <p class="flabel"><b>02</b>　場所ごとのビフォーアフター（スマホで見た実際の画面）</p>
+  <p class="flabel"><b>03</b>　場所ごとのビフォーアフター（スマホで見た実際の画面）</p>
   <div class="panel">
     <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>上から順に、直したところを並べています</h2><span class="hint">画像はタップで大きく開きます</span></div>
 
     <div class="cmp" style="margin-top:14px">
       <div class="txt"><span class="n">1</span><h3>見出しと動画</h3>
         <ul>
-          <li><b>紺の太い帯の見出し</b>を、白地に紺の文字＋青緑の短い線に（全部の段で同じ）</li>
+          <li><b>紺の太い帯の見出し</b>を、紺の細い罫線＋明朝体に（全部の段で同じ）</li>
           <li>「動画でわかる」のすぐ下にあった<b>「動画」の小見出し</b>（重複）を外した</li>
           <li><b>動画の表紙</b>を、開いてすぐの画面と同じ写真から、動画の後半「bonoboで使えること」の場面に</li>
         </ul>
@@ -222,130 +249,135 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
       <div class="pair">
         <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_video.jpg" target="_blank" rel="noopener"><img src="img/before_sp_video.jpg" width="780" height="754" alt="直す前：動画の段"></a></div>
         <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
-        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_video.jpg" target="_blank" rel="noopener"><img src="img/after_sp_video.jpg" width="780" height="748" alt="直した後：動画の段"></a></div>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after2_sp_video.jpg" target="_blank" rel="noopener"><img src="img/after2_sp_video.jpg" width="780" height="656" alt="直した後：動画の段"></a></div>
       </div>
     </div>
 
     <div class="cmp">
       <div class="txt"><span class="n">2</span><h3>こんなお悩み、ありませんか？</h3>
         <ul>
-          <li>1枚目のカードの<b>「このページの事例」の札と黄色い枠</b>を外した（並び順で1枚目に出るので、札がなくても伝わる）</li>
-          <li>下の<b>「たとえば、こんなとき」の箇条書き</b>を外した（すぐ下の「bonoboがあると」①とまったく同じ内容だった）</li>
-          <li><b>不具合の修正：</b>この段のHTMLが閉じておらず、ここから下の段が全部この中に入っていた。後半の左右の余白が2倍になっていた原因</li>
+          <li><b>大きな写真の横スライド</b>（2枚目・3枚目は指でずらさないと見えない）を、<b>小さな写真の一覧</b>に。3つのお悩みが一度に見える</li>
+          <li>「このページの事例」の札・黄色い枠・丸いバッジを外した（並び順で1番目に出るので、札がなくても伝わる）</li>
+          <li>下の「たとえば、こんなとき」の箇条書きを外した（すぐ下の「bonoboがあると」①とまったく同じ内容）</li>
+          <li><b>不具合の修正：</b>この段のHTMLが閉じておらず、ここから下の段が全部この中に入っていた（後半の左右の余白が2倍になっていた原因）</li>
         </ul></div>
       <div class="pair">
-        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_issues.jpg" target="_blank" rel="noopener"><img src="img/before_sp_issues.jpg" width="780" height="1372" alt="直す前：こんなお悩みの段"></a></div>
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_issues.jpg" target="_blank" rel="noopener"><img src="img/before_sp_issues.jpg" width="780" height="1372" alt="直す前：こんなお悩みの段（横スライド）"></a></div>
         <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
-        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_issues.jpg" target="_blank" rel="noopener"><img src="img/after_sp_issues.jpg" width="780" height="934" alt="直した後：こんなお悩みの段"></a></div>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after2_sp_issues.jpg" target="_blank" rel="noopener"><img src="img/after2_sp_issues.jpg" width="780" height="828" alt="直した後：3つのお悩みの一覧"></a></div>
       </div>
     </div>
 
     <div class="cmp">
       <div class="txt"><span class="n">3</span><h3>bonobo があると</h3>
         <ul>
-          <li><b>大きな写真3枚</b>を、小さな写真＋見出しの横並びに。①→②→③の流れが1画面半で見えるように</li>
-          <li>中の文言（使えること・補償されるもの・注意書き）はそのまま</li>
+          <li><b>大きな写真3枚と矢印</b>を外し、<b>番号と縦の線だけの流れ図</b>に。この段の長さは約半分</li>
+          <li>①→②→③の中の文言（たとえば・使えること・補償されるもの）と注意書きはそのまま</li>
         </ul>
-        <p class="why">写真が大きく、スクロールしても流れがつかみにくかったため。</p></div>
+        <p class="why">写真は「お悩み」や開いてすぐの画面と同じものが多く、繰り返すほどAIの画像に見えやすいため。</p></div>
       <div class="pair">
         <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_flow.jpg" target="_blank" rel="noopener"><img src="img/before_sp_flow.jpg" width="780" height="3134" alt="直す前：bonoboがあるとの段（大きな写真3枚）"></a></div>
         <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
-        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_flow.jpg" target="_blank" rel="noopener"><img src="img/after_sp_flow.jpg" width="780" height="2506" alt="直した後：小さな写真の横並び"></a></div>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after2_sp_flow.jpg" target="_blank" rel="noopener"><img src="img/after2_sp_flow.jpg" width="780" height="1482" alt="直した後：番号と縦の線の流れ図"></a></div>
       </div>
     </div>
 
     <div class="cmp">
-      <div class="txt"><span class="n">4</span><h3>弁護士に頼むと、費用は？</h3>
+      <div class="txt"><span class="n">4</span><h3>弁護士に頼むと、費用は？／その時に備えて</h3>
         <ul>
-          <li>合計の<b>赤い大きな数字（693,000円）</b>を紺に</li>
-          <li>表の<b>紺の見出し</b>を薄いグレーに、枠を細い線に</li>
+          <li>費用の表を<b>明細書のような表</b>に（点線の区切り・数字の桁をそろえる）</li>
+          <li>合計の<b>赤い大きな数字</b>と薄い赤の背景を、紺に</li>
+          <li>続く<b>紺の帯</b>（その時に備えて、少額短期保険のbonobo）を、白地の引用に</li>
         </ul>
-        <p class="why">赤が強く「怖い・押し売り」に見えやすかったため。金額と注意書きは同じ。</p></div>
+        <p class="why">赤と紺の帯が続くと「怖い・押し売り」に見えやすかったため。金額と注意書きは同じ。</p></div>
       <div class="pair">
-        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_estimate.jpg" target="_blank" rel="noopener"><img src="img/before_sp_estimate.jpg" width="780" height="1800" alt="直す前：費用の表（赤い合計）"></a></div>
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_estimate.jpg" target="_blank" rel="noopener"><img src="img/before_sp_estimate.jpg" width="780" height="1800" alt="直す前：費用の表（赤い合計）と紺の帯"></a></div>
         <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
-        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_estimate.jpg" target="_blank" rel="noopener"><img src="img/after_sp_estimate.jpg" width="780" height="1716" alt="直した後：費用の表（紺の合計）"></a></div>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after2_sp_estimate.jpg" target="_blank" rel="noopener"><img src="img/after2_sp_estimate.jpg" width="780" height="1346" alt="直した後：明細書のような表と白地の引用"></a></div>
       </div>
     </div>
 
     <div class="cmp">
       <div class="txt"><span class="n">5</span><h3>bonobo（ボノボ）とは・比較表</h3>
         <ul>
-          <li><b>比較表がスマホ1画面に収まる</b>ように（本番は横にスワイプしないと「顧問弁護士」「一般的な法務サービス」が見えなかった）</li>
-          <li>「→横にスワイプで比較」の案内は不要になったので外した</li>
-          <li>左右の余白が2倍になっていたのが直り、文字が1行に多く入るように（2の不具合の修正の効果）</li>
+          <li><b>丸の中のアイコン3つ</b>を、線で区切った<b>1行の早見表</b>に</li>
+          <li><b>比較表がスマホ1画面に収まる</b>ように（本番は横にスワイプしないと他の2列が見えなかった）。bonoboの列は紺で示す</li>
+          <li>左右の余白が2倍になっていたのが直り、1行に入る文字が増えた（2の不具合の修正の効果）</li>
         </ul></div>
       <div class="pair">
-        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_features.jpg" target="_blank" rel="noopener"><img src="img/before_sp_features.jpg" width="780" height="2440" alt="直す前：比較表（横スワイプ）"></a></div>
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_features.jpg" target="_blank" rel="noopener"><img src="img/before_sp_features.jpg" width="780" height="2440" alt="直す前：丸アイコンと比較表（横スワイプ）"></a></div>
         <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
-        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_features.jpg" target="_blank" rel="noopener"><img src="img/after_sp_features.jpg" width="780" height="2196" alt="直した後：比較表が1画面に"></a></div>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after2_sp_features.jpg" target="_blank" rel="noopener"><img src="img/after2_sp_features.jpg" width="780" height="1940" alt="直した後：早見表と1画面の比較表"></a></div>
       </div>
     </div>
 
     <div class="cmp">
       <div class="txt"><span class="n">6</span><h3>保険金をお支払いした事例</h3>
         <ul>
-          <li>ここでも<b>「このページの事例」の札と枠</b>を外した</li>
-          <li><b>赤い「0円」</b>を青緑に。赤・橙のタグも落ち着いた色に</li>
+          <li><b>横スライドのカード</b>を、線で区切った<b>縦の一覧</b>に。3つの事例が続けて読める</li>
+          <li>金額を<b>横1行</b>に（693,000円 → 自己負担0円）。赤い0円は青緑に</li>
+          <li>赤・橙の丸いタグと「このページの事例」の札を、小さな文字のラベルに</li>
         </ul></div>
       <div class="pair">
-        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_cases.jpg" target="_blank" rel="noopener"><img src="img/before_sp_cases.jpg" width="780" height="1670" alt="直す前：事例カード"></a></div>
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_cases.jpg" target="_blank" rel="noopener"><img src="img/before_sp_cases.jpg" width="780" height="1670" alt="直す前：事例カード（横スライド）"></a></div>
         <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
-        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_cases.jpg" target="_blank" rel="noopener"><img src="img/after_sp_cases.jpg" width="780" height="1610" alt="直した後：事例カード"></a></div>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after2_sp_cases.jpg" target="_blank" rel="noopener"><img src="img/after2_sp_cases.jpg" width="780" height="1856" alt="直した後：事例の一覧"></a></div>
       </div>
     </div>
 
     <div class="cmp">
-      <div class="txt"><span class="n">7</span><h3>料金</h3>
+      <div class="txt"><span class="n">7</span><h3>料金・しめの段</h3>
         <ul>
-          <li><b>紺の箱＋黄色の大きな金額</b>を、白地に左の青緑の線＋紺の金額に</li>
-          <li>しめの段（法務＋保険で、お店を守ります。）とボタンはそのまま</li>
-        </ul>
-        <p class="why">紺の箱が続くと「売り込み」感が強く見えたため。金額・注意書きは同じ。</p></div>
+          <li><b>紺の大きな箱2つ・黄色の金額</b>を、横に並べた2列に（個人事業主／法人を見比べやすく）</li>
+          <li>しめの段の<b>写真と紺の帯</b>を外し、薄いグレーの1枚に。ボタンと「無料です」の2行はそのまま</li>
+        </ul></div>
       <div class="pair">
-        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_price.jpg" target="_blank" rel="noopener"><img src="img/before_sp_price.jpg" width="780" height="2266" alt="直す前：料金（紺の箱）"></a></div>
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_price.jpg" target="_blank" rel="noopener"><img src="img/before_sp_price.jpg" width="780" height="2266" alt="直す前：料金（紺の箱）としめの段"></a></div>
         <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
-        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_price.jpg" target="_blank" rel="noopener"><img src="img/after_sp_price.jpg" width="780" height="2242" alt="直した後：料金（白地）"></a></div>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after2_sp_price.jpg" target="_blank" rel="noopener"><img src="img/after2_sp_price.jpg" width="780" height="1310" alt="直した後：料金の2列と薄いグレーのしめの段"></a></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 03 そのほか -->
+<!-- 04 そのほか -->
 <section class="frame">
-  <p class="flabel"><b>03</b>　そのほかの細かい直し</p>
+  <p class="flabel"><b>04</b>　そのほかの細かい直し</p>
   <div class="panel">
     <h2>画像では分かりにくい直し</h2>
     <div class="others">
-      <div class="oth"><b>8　ボタン</b><span>影を薄く・角を少し丸く。文言・押した先は同じ</span></div>
-      <div class="oth"><b>9　注意書きの文字</b><span>段ごとにばらばらだった大きさ・色をそろえて読みやすく（内容は同じ）</span></div>
-      <div class="oth"><b>10　見出しの改行</b><span>「る。」など1〜2文字だけ次の行に落ちないよう、句読点の位置で改行</span></div>
+      <div class="oth"><b>ボタン</b><span>光が走る演出・押す前の浮き上がり・影をやめて平らに。文言・押した先は同じ</span></div>
+      <div class="oth"><b>文字の詰め方</b><span>日本語の約物（、。「」）の空きを詰める組み方に。印刷物と同じ読み心地に</span></div>
+      <div class="oth"><b>注意書きの文字</b><span>段ごとにばらばらだった大きさ・色をそろえた（内容は同じ）</span></div>
+      <div class="oth"><b>フォーム</b><span>角丸を小さく・タブの印を紺に。項目・必須（資料DLの電話番号も）は本番と同じ。仮のLPでは送信されません</span></div>
       <div class="oth"><b>タブのアイコン</b><span>ブラウザのタブに出るbonoboのアイコンを追加（本番には今は無い）</span></div>
       <div class="oth"><b>確認用の黄色い帯</b><span>仮のLPの一番上だけに付けた目印。本番には付けません</span></div>
-      <div class="oth"><b>フォーム</b><span>項目・必須（資料DLの電話番号も）は本番と同じ。仮のLPでは送信されません</span></div>
     </div>
   </div>
 </section>
 
-<!-- 04 確認事項 -->
+<!-- 05 確認事項 -->
 <section class="frame">
-  <p class="flabel"><b>04</b>　確認事項</p>
+  <p class="flabel"><b>05</b>　確認事項</p>
   <div class="panel">
     <h2>本番に入れる前に決めたいこと</h2>
     <div class="asks">
       <div class="ask"><span class="n">1</span><div><h3>この見た目で本番に入れてよいか</h3>
         <p>OKなら、本番のLP（Meta広告・OTOMO LINE・メールDMの9本のリンク先）に同じ直しを入れます。リンクのURLは変わりません。</p>
-        <p class="q">この改善案の見た目で、本番に反映してよいでしょうか？　直したい点があれば番号（1〜10）で教えてください。</p></div></div>
+        <p class="q">この改善案v2の見た目で、本番に反映してよいでしょうか？　直したい点があれば番号（03の1〜7）で教えてください。</p></div></div>
       <div class="ask"><span class="n">2</span><div><h3>アシロへの再確認が要るか</h3>
-        <p>文言・注意書きは変えていませんが、色・並び・写真の大きさは変わっています。保険の広告物として、見た目の変更でも出し直しが必要かどうかが分かりません。</p>
+        <p>文言・注意書きは変えていませんが、色・並び・写真の数は変わっています。保険の広告物として、見た目の変更でも出し直しが必要かどうかが分かりません。</p>
         <p class="q">見た目だけの変更でも、アシロ（保険会社）の審査に出し直す必要はありますか？</p></div></div>
-      <div class="ask"><span class="n">3</span><div><h3>切り替えた日を記録して、前後で比べる</h3>
+      <div class="ask"><span class="n">3</span><div><h3>写真の差し替え（やるかどうか）</h3>
+        <p>残っているAI感の一番の原因は、写真そのもの（AIで作った画像）です。お店の実際の写真に替えると、さらに自然になります。写真も審査の対象になる可能性があるので、替えるなら2とあわせて確認します。</p>
+        <p class="q">開いてすぐの画面の写真を、実際のお店の写真に替える案も進めますか？</p></div></div>
+      <div class="ask"><span class="n">4</span><div><h3>切り替えた日を記録して、前後で比べる</h3>
         <p>配信中のため、切り替えた日を記録し、LPを見た人のうち申込・資料DLまで進んだ割合を、切り替えの前と後で比べます。</p></div></div>
     </div>
   </div>
 </section>
 
-<footer>画面は2026/12/12に撮影（スマホ＝幅390px・パソコン＝幅1440px／LP①口コミ版）。②ドタキャン・③備品破損も直しは同じです。</footer>
+<footer>画面は2026/12/12に撮影（スマホ＝幅390px・パソコン＝幅1440px／LP①口コミ版）。②ドタキャン・③備品破損も直しは同じです。<br>前回の案（v1・色と並びだけの直し）：<a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen-ded2c9/?v=1" target="_blank" rel="noopener">仮のLP v1</a></footer>
 </main>
 </body>
 </html>
