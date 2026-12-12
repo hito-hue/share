@@ -68,6 +68,9 @@ h2{margin:0;font-size:18px;font-weight:700}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;color:var(--navy);border:1px solid #bfd3ea;background:#eef4fb;border-radius:8px;padding:6px 12px}
 .links a svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.4}
+.links .lb{flex-basis:100%;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:-2px}
+.links+.links{margin-top:14px}
+.links.before a{color:#3f4a55;border-color:#d3d9df;background:#f3f5f7}
 @media(max-width:900px){.kpis,.status{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.kpis,.status{grid-template-columns:1fr}}
 
@@ -179,9 +182,16 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
       <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><div><b>本番への反映</b><small>OKのあと。本番にはタブのアイコンも一緒に付けます</small></div></div>
     </div>
     <div class="links">
-      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen2-f7076e/?v=1" target="_blank" rel="noopener">仮のLP v2 ①口コミ <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen2-f7076e/?v=2" target="_blank" rel="noopener">仮のLP v2 ②ドタキャン <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen2-f7076e/?v=3" target="_blank" rel="noopener">仮のLP v2 ③備品破損 <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <span class="lb">改善案（v2）＝直した後</span>
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen2-f7076e/?v=1" target="_blank" rel="noopener">v2 ①口コミ <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen2-f7076e/?v=2" target="_blank" rel="noopener">v2 ②ドタキャン <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen2-f7076e/?v=3" target="_blank" rel="noopener">v2 ③備品破損 <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+    <div class="links before">
+      <span class="lb">いまの本番＝元のLP（広告のリンク先）</span>
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-2853c6/?v=1" target="_blank" rel="noopener">本番 ①口コミ <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-2853c6/?v=2" target="_blank" rel="noopener">本番 ②ドタキャン <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-2853c6/?v=3" target="_blank" rel="noopener">本番 ③備品破損 <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
     </div>
   </div>
 </section>
