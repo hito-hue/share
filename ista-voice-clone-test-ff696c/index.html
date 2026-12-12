@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>声クローン検証の結果と費用｜AIO事業のAIコール</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f3f4f6;--dot:#d7dae0;--panel:#fff;--line:#e4e7ec;--line2:#eef0f3;
+  --ink:#101828;--sub:#475467;--muted:#98a2b3;
+  --navy:#17314c;--blue:#2563eb;--bluebg:#eef4ff;--ok:#0f9d58;--okbg:#e8f6ee;--wait:#b54708;--waitbg:#fef3e2;--off:#b42318;--offbg:#fdecea;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.num,.kpi b,.badge,.n{font-family:Inter,"Noto Sans JP",sans-serif}
+a{color:var(--blue)}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);min-width:0;flex-wrap:wrap}
+.crumb .logo{width:22px;height:22px;border-radius:6px;background:var(--navy);display:grid;place-items:center;flex:none}
+.crumb .logo svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
+.crumb b{color:var(--ink);font-weight:700}
+.chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.chip.ok i{background:var(--ok)}.chip.wait i{background:#f79009}.chip.off i{background:var(--off)}.chip.blue i{background:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 56px}
+.frame{margin-top:30px}
+.frame:first-child{margin-top:4px}
+.flabel{font-size:12px;color:var(--muted);font-weight:500;margin:0 0 8px 2px;letter-spacing:.02em}
+.flabel b{color:var(--sub);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:24px}
+h1{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.4;font-weight:700}
+h2{margin:0;font-size:18px;font-weight:700}
+.lead{margin:8px 0 0;color:var(--sub)}
+.lead b{color:var(--ink)}
+.hint{font-size:12px;color:var(--muted)}
+/* 概要 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.kpi span{display:block;font-size:12px;color:var(--sub)}
+.kpi b{display:block;font-size:24px;font-weight:700;margin-top:2px}
+.kpi small{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.kpi.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpi.dark span,.kpi.dark small{color:#c7d2df}
+.kpi.dark b{font-size:19px;line-height:1.4}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.st{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.st .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
+.st .ic svg{width:12px;height:12px;fill:none;stroke-width:2.6}
+.st.ok .ic{background:var(--okbg)}.st.ok .ic svg{stroke:var(--ok)}
+.st.wait .ic{background:var(--waitbg)}.st.wait .ic svg{stroke:var(--wait)}
+.st b{display:block;font-size:13px}
+.st small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+.ask-bg{margin-top:18px;border-left:3px solid var(--navy);background:#f9fafb;border-radius:0 10px 10px 0;padding:12px 16px;font-size:13px;color:var(--sub)}
+.ask-bg b{color:var(--ink)}
+@media(max-width:900px){.kpis,.status{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.kpis,.status{grid-template-columns:1fr}}
+/* しくみ */
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:18px}
+.fs{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.fs:not(:last-child)::after{content:"";position:absolute;top:50%;right:-25px;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--line);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 6px;border-radius:6px;background:var(--navy);color:#fff;font-size:11px;font-weight:700}
+.fs h3{margin:8px 0 2px;font-size:15px}
+.fs p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.6}
+.who{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 7px}
+.who.ai{background:var(--bluebg);color:var(--blue)}.who.hu{background:#f2f4f7;color:var(--sub)}
+@media(max-width:900px){.flow4{grid-template-columns:1fr 1fr;gap:16px}.fs::after{display:none}}
+@media(max-width:480px){.flow4{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.opt.rec{border-color:#bcd0fb;background:#f7f9ff;box-shadow:inset 0 3px 0 var(--blue)}
+.opt h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.opt .path{margin:6px 0 10px;font-size:12.5px;color:var(--sub)}
+.opt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.opt dt{color:var(--sub);white-space:nowrap}
+.opt dd{margin:0}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 7px}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.wait{background:var(--waitbg);color:var(--wait)}.pill.off{background:var(--offbg);color:var(--off)}.pill.blue{background:var(--blue);color:#fff}
+.mk{font-weight:700;margin-right:3px}.mk.g{color:var(--ok)}.mk.b{color:var(--blue)}.mk.y{color:var(--wait)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+/* 実例 */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.case{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.case.wide{grid-column:1/-1}
+.case .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.case .n{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.case h3{margin:0;font-size:15px}
+.case .date{font-size:12px;color:var(--muted)}
+.case p{margin:8px 0 0;font-size:13px;color:var(--sub)}
+.case p b{color:var(--ink)}
+.case ul{margin:8px 0 0;padding-left:1.2em;font-size:13px;color:var(--sub)}
+.case li{margin:2px 0}
+.case li b{color:var(--ink)}
+.players{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pl{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fcfcfd}
+.pl b{display:block;font-size:13px}
+.pl small{display:block;font-size:11.5px;color:var(--sub);line-height:1.5;margin-bottom:6px}
+.pl audio{width:100%;height:34px}
+@media(max-width:1000px){.players{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.cases{grid-template-columns:1fr}}
+@media(max-width:480px){.players{grid-template-columns:1fr}}
+.callout{margin-top:16px;border:1px solid #c7dafc;background:#f2f7ff;border-radius:12px;padding:14px 18px}
+.callout b.t{display:block;font-size:14px;margin-bottom:4px}
+.callout ul{margin:0;padding-left:1.2em;font-size:13px;color:var(--sub)}
+.callout li{margin:3px 0}
+.callout li b{color:var(--ink)}
+/* 比較表 */
+.tbl{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:12.8px;line-height:1.6}
+.cmp th,.cmp td{padding:11px 12px;vertical-align:top;border-bottom:1px solid var(--line2);text-align:left}
+.cmp thead th{background:#f9fafb;border-bottom:1px solid var(--line)}
+.cmp thead th b{display:block;font-size:14px}
+.cmp thead th small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.cmp tbody th{font-size:12.5px;color:var(--sub);white-space:nowrap;font-weight:700}
+.cmp .lab{position:sticky;left:0;background:#fff;z-index:1;width:110px;box-shadow:1px 0 0 var(--line2)}
+.cmp thead .lab{background:#f9fafb}
+.cmp .rec{background:#f4f7ff}
+.cmp thead th.rec{background:#e9effd;box-shadow:inset 0 3px 0 var(--blue)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp .tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;background:#f2f4f7;color:var(--sub)}
+.cmp th.rec .tag{background:var(--blue);color:#fff}
+/* 費用 */
+.costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.cost{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cost.rec{border-color:#bcd0fb;background:#f7f9ff;box-shadow:inset 0 3px 0 var(--blue)}
+.cost h3{margin:0;font-size:14px}
+.cost .cond{font-size:12px;color:var(--muted);margin-top:2px}
+.cost .big{font-size:26px;font-weight:700;margin:8px 0 4px;font-family:Inter,"Noto Sans JP",sans-serif}
+.cost .big small{font-size:13px;color:var(--sub);font-weight:500}
+.cost p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.6}
+@media(max-width:900px){.costs{grid-template-columns:1fr}}
+/* 手順 */
+.steps2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.todo{list-style:none;margin:0;padding:0;counter-reset:t}
+.todo li{position:relative;padding:0 0 14px 36px;counter-increment:t}
+.todo li::before{content:counter(t);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#eef2f6;color:var(--navy);font:700 12px/24px Inter,sans-serif;text-align:center}
+.todo li:not(:last-child)::after{content:"";position:absolute;left:11.5px;top:28px;bottom:2px;width:1px;background:var(--line)}
+.todo b{display:block;font-size:13.5px}
+.todo b em{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.todo span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.box h3{margin:0 0 6px;font-size:14px}
+.box ul{margin:0;padding-left:1.2em;font-size:12.5px;color:var(--sub)}
+.box li{margin:3px 0}
+@media(max-width:900px){.steps2{grid-template-columns:1fr}}
+/* 注意点 */
+.warns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.warn{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.warn h3{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.warn ul{margin:0;padding-left:1.2em;font-size:12.5px;color:var(--sub)}
+.warn li{margin:3px 0}
+@media(max-width:900px){.warns{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.warns{grid-template-columns:1fr}}
+/* 確認事項 */
+.asks{display:grid;gap:12px;margin-top:16px}
+.ask{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ask .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.ask h3{margin:2px 0 4px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ask p{margin:0;color:var(--sub);font-size:13.5px}
+.ask .q{margin-top:8px;font-size:13.5px;color:var(--ink);background:#f9fafb;border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 8px 8px 0}
+.to{font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--sub)}
+@media(max-width:560px){.ask{grid-template-columns:1fr;gap:8px;padding:14px}.panel{padding:18px 14px}}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-height:1.8}
+/* このボード用 */
+.players5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.pl{display:flex;flex-direction:column}
+.pl .tag2{align-self:flex-start;font-size:11px;font-weight:700;border-radius:6px;padding:0 7px;margin-bottom:6px}
+.tag2.real{background:var(--navy);color:#fff}.tag2.free{background:var(--okbg);color:var(--ok)}.tag2.paid{background:var(--bluebg);color:var(--blue)}
+.pl small{flex:1}
+.pl.realpl{border-color:#c9d3df;background:#f6f8fb}
+@media(max-width:1100px){.players5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.players5{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.players5{grid-template-columns:1fr}}
+table.res{min-width:760px}
+.res td.c,.res th.c{text-align:center}
+.res .num{font-weight:700}
+.res .hi{color:var(--wait);font-weight:700}
+.res .good{color:var(--ok);font-weight:700}
+.bar{position:relative;height:8px;border-radius:99px;background:#eef0f3;margin-top:6px;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--blue)}
+.plan4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.plan{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;position:relative}
+.plan.rec{border-color:#bcd0fb;background:#f7f9ff;box-shadow:inset 0 3px 0 var(--blue)}
+.plan h3{margin:0;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.plan .yen{font-family:Inter,"Noto Sans JP",sans-serif;font-size:22px;font-weight:700;margin:6px 0 0}
+.plan .yen small{font-size:12px;color:var(--sub);font-weight:500}
+.plan .usd{font-size:12px;color:var(--muted)}
+.plan ul{margin:8px 0 0;padding-left:1.1em;font-size:12.5px;color:var(--sub)}
+.plan li{margin:2px 0}
+.plan.off{opacity:.72}
+@media(max-width:900px){.plan4{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.plan4{grid-template-columns:1fr}}
+table.sc{min-width:820px}
+.sc td b{font-family:Inter,"Noto Sans JP",sans-serif}
+.sc .planname{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 7px}
+.planname.s{background:var(--okbg);color:var(--ok)}.planname.c{background:var(--bluebg);color:var(--blue)}
+.note{margin-top:14px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;border:1px solid #f5d9a8;background:#fffaf0;border-radius:12px;padding:12px 16px;font-size:13px;color:var(--sub)}
+.note b{color:var(--ink)}
+.note .ic{width:22px;height:22px;border-radius:50%;background:var(--waitbg);display:grid;place-items:center}
+.note .ic svg{width:12px;height:12px;stroke:var(--wait);fill:none;stroke-width:2.6}
+.cap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px}
+table.capt{min-width:560px}
+.zp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.zp .warn h3 .pill{margin-left:auto}
+@media(max-width:900px){.cap{grid-template-columns:1fr}.zp{grid-template-columns:1fr}}
+.src{margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.src a{color:var(--muted)}
+
+@media(max-width:560px){
+  .tbl.cards{border:0;overflow:visible}
+  .tbl.cards table{min-width:0;display:block}
+  .tbl.cards thead{display:none}
+  .tbl.cards tbody{display:grid;gap:10px}
+  .tbl.cards tr{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+  .tbl.cards th.lab{display:block;position:static;box-shadow:none;width:auto;padding:0 0 6px;border:0;font-size:14px;color:var(--ink)}
+  .tbl.cards td{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:5px 0;border:0;border-top:1px solid var(--line2);font-size:13px}
+  .tbl.cards td::before{content:attr(data-label);color:var(--muted);font-size:11.5px;font-weight:600}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <div class="crumb"><span class="logo"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" stroke-linecap="round"/></svg></span>
+    <span>AIO事業</span><span>/</span><b>声クローンの検証結果と費用（伊藤の声で実験）</b></div>
+  <div class="chips">
+    <span class="chip ok"><i></i>12/12 検証済み</span>
+    <span class="chip ok"><i></i>月200本の費用：試算済み</span>
+    <span class="chip wait"><i></i>アポインターの声：これから</span>
+    <span class="chip"><i></i>料金は12/12に公式で確認</span>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+<!-- 00 概要 -->
+<section class="frame">
+  <p class="flabel"><b>00</b>　概要</p>
+  <div class="panel">
+    <h1>伊藤の声で、実際に声クローンを作って確かめました</h1>
+    <p class="lead"><b>結論：1分40秒の録音だけで、本人の声で台本を読む音声ができました。</b>読み間違いは0か所。費用は<b>月200本でも月約1,000〜3,700円</b>（ElevenLabs）で、<b>無料の方法でもほぼ同じ質</b>が出ました。</p>
+    <div class="kpis">
+      <div class="kpi"><span>必要だった録音</span><b class="num">1分40秒</b><small>マイク＋静かな部屋。文字起こしは不要</small></div>
+      <div class="kpi"><span>読み間違い（7セリフ）</span><b class="num">0か所</b><small>文字起こしAIで台本と照合（速い版のみ2か所くずれ）</small></div>
+      <div class="kpi"><span>月200本の費用</span><b class="num">約1,000円〜</b><small>1本20秒なら月約1,000円。1本1分でも月約3,700円</small></div>
+      <div class="kpi dark"><span>次の一歩</span><b>アポインター1名で同じ検証</b><small>本人の同意書をもらってから録音</small></div>
+    </div>
+    <div class="status">
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>声クローンの検証</b><small>4種類で作って聞き比べ（01・02）</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>月200本の費用</b><small>実際に使ったクレジットで試算（03・04）</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>かけ放題の回線</b><small>Zoom Phoneを調査（05）</small></div></div>
+      <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/></svg></span><div><b>アポインターの録音・同意</b><small>これから（06）</small></div></div>
+    </div>
+    <div class="ask-bg"><b>12/11 生成AI MTGの宿題</b>：①ElevenLabsで声クローンを検証してフィードバック　②月200本（毎日10本×20日）作るといくらかかるか　③AIコール用にかけ放題の回線はあるか → このボードでまとめて回答します。<br>※検証に使ったのは<b>伊藤本人の声だけ</b>です。お客様の情報やアポインターの声は使っていません。</div>
+  </div>
+</section>
+
+<!-- 01 聞き比べ -->
+<section class="frame">
+  <p class="flabel"><b>01</b>　聞き比べ（同じ台本・7セリフ）</p>
+  <div class="panel">
+    <h2>まず「00 本物」を聞いてから、01〜04を聞いてください</h2>
+    <p class="lead">台本は「お忙しいところ、失礼いたします。わたくし、株式会社アイステーションの、伊藤と申します。」から始まるAIコール用の7セリフ（282文字）です。</p>
+    <div class="players5">
+      <div class="pl realpl"><span class="tag2 real">本物</span><b>00　伊藤の録音そのもの</b><small>お手本に使った録音の1本（同じ台本の前半を読んだもの）</small><audio controls preload="none" src="audio/00_real.m4a"></audio></div>
+      <div class="pl"><span class="tag2 free">無料</span><b>01　Irodori（お手本だけ）</b><small>Macの中だけで作成。声のデータを外に出さない</small><audio controls preload="none" src="audio/01_irodori.m4a"></audio></div>
+      <div class="pl"><span class="tag2 free">無料</span><b>02　Irodori（話し方も指示）</b><small>「電話で丁寧に営業」と指示を追加</small><audio controls preload="none" src="audio/02_irodori_tone.m4a"></audio></div>
+      <div class="pl"><span class="tag2 paid">ElevenLabs</span><b>03　高品質版（v4）</b><small>前もって音声ファイルを作る用</small><audio controls preload="none" src="audio/03_eleven_v4.m4a"></audio></div>
+      <div class="pl"><span class="tag2 paid">ElevenLabs</span><b>04　速い版（flash）</b><small>通話中にその場でしゃべらせる用</small><audio controls preload="none" src="audio/04_eleven_flash.m4a"></audio></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 結果 -->
+<section class="frame">
+  <p class="flabel"><b>02</b>　結果（数字で確かめたこと）</p>
+  <div class="panel">
+    <h2>読み間違いはほぼゼロ。声の高さは無料版がいちばん本物に近い</h2>
+    <p class="lead">耳で聞くだけでなく、<b>文字起こしAIで「台本どおりに読めたか」</b>と、<b>声の高さ</b>（本物との差）を測りました。</p>
+    <div class="tbl cards">
+      <table class="cmp res">
+        <thead><tr><th class="lab">&nbsp;</th><th>読み間違い</th><th>声の高さ（本物 126Hz）</th><th>1回（7セリフ）の費用</th><th>ひとこと</th></tr></thead>
+        <tbody>
+          <tr><th class="lab">01 Irodori</th><td data-label="読み間違い"><span class="v"><span class="good">0か所</span></span></td><td data-label="声の高さ（本物 126Hz）"><span class="v"><span class="num">123Hz</span>（ほぼ同じ）</span></td><td data-label="1回（7セリフ）の費用"><span class="v"><b class="num">0円</b>（Macで約4〜5分）</span></td><td data-label="ひとこと"><span class="v">声の高さがいちばん近い。作るのに少し時間がかかる</span></td></tr>
+          <tr><th class="lab">02 Irodori＋指示</th><td data-label="読み間違い"><span class="v"><span class="good">0か所</span></span></td><td data-label="声の高さ（本物 126Hz）"><span class="v"><span class="num">122Hz</span>（ほぼ同じ）</span></td><td data-label="1回（7セリフ）の費用"><span class="v"><b class="num">0円</b>（Macで約4〜5分）</span></td><td data-label="ひとこと"><span class="v">「電話で丁寧に営業」と話し方を指示した版</span></td></tr>
+          <tr><th class="lab">03 ElevenLabs v4</th><td data-label="読み間違い"><span class="v"><span class="good">0か所</span></span></td><td data-label="声の高さ（本物 126Hz）"><span class="v"><span class="hi">148Hz</span>（高め）</span></td><td data-label="1回（7セリフ）の費用"><span class="v"><b class="num">113</b>クレジット（約4円）</span></td><td data-label="ひとこと"><span class="v">抑揚が大きく明るい。本物より少し高く聞こえる</span></td></tr>
+          <tr><th class="lab">04 ElevenLabs flash</th><td data-label="読み間違い"><span class="v"><span class="hi">2か所くずれ気味</span><br><small class="hint">「失礼いたします」が聞き取れず</small></span></td><td data-label="声の高さ（本物 126Hz）"><span class="v"><span class="num">117Hz</span>（ほぼ同じ）</span></td><td data-label="1回（7セリフ）の費用"><span class="v"><b class="num">56</b>クレジット（約2円）</span></td><td data-label="ひとこと"><span class="v">通話中のリアルタイム用。発音が少し粗い</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <b class="t">やって分かったコツ</b>
+      <ul>
+        <li><b>電話と同じ調子で読むと、AIもその話し方をまねる</b>（明るさ・間の取り方まで似る）</li>
+        <li><b>マイクで録ると仕上がりが良い</b>。今回はPCにつないだマイクで、雑音がほぼゼロ（-61〜-68dB）</li>
+        <li><b>文字起こしは不要</b>。録音を渡すだけで声ができる</li>
+        <li>社名「株式会社アイステーション」も、読み仮名なしで正しく読めた</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 費用 -->
+<section class="frame">
+  <p class="flabel"><b>03</b>　費用：月200本でいくらかかるか（MTGの質問②）</p>
+  <div class="panel">
+    <h2>月200本なら、1本20秒で月約1,000円、1本1分でも月約3,700円</h2>
+    <p class="lead">ElevenLabsは<b>月額制で、毎月クレジットが付く</b>しくみです。音声を作るたびにクレジットが減ります。</p>
+    <div class="plan4">
+      <div class="plan off"><h3>Free</h3><p class="yen">0円</p><p class="usd">$0</p><ul><li>月10,000クレジット</li><li><b>声クローン不可</b>・商用不可</li></ul></div>
+      <div class="plan rec"><h3>Starter <span class="pill blue">まずはこれ</span></h3><p class="yen">約1,010円<small>／月</small></p><p class="usd">$6（初月は$1≒170円）</p><ul><li>月30,000クレジット</li><li>かんたん声クローン（1〜2分の録音）</li><li>商用利用OK</li></ul></div>
+      <div class="plan"><h3>Creator</h3><p class="yen">約3,700円<small>／月</small></p><p class="usd">$22（初月は$11）</p><ul><li>月121,000クレジット</li><li>高品質声クローン（30分以上の録音）</li><li>足りない分を追加購入できる</li></ul></div>
+      <div class="plan"><h3>Pro</h3><p class="yen">約16,600円<small>／月</small></p><p class="usd">$99</p><ul><li>月600,000クレジット</li><li>高音質の書き出し（API）</li></ul></div>
+    </div>
+    <p class="hint" style="margin-top:8px">円は税別。12/12にElevenLabsの支払い画面に出たレート（1ドル≒168円）で計算。ここに消費税10%が加わります。</p>
+
+    <div class="note"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7.5v6M12 17v.01" stroke-linecap="round"/></svg></span><div><b>MTGでの見積もりより、実際はかなり安く済みます。</b>MTGでは「1分の音声＝約1,000クレジット」で計算しましたが、これは一般的な目安（主に英語）でした。<b>日本語で実際に作ったら、1分＝約170クレジット（高品質版）・約100クレジット（速い版）</b>で、約6分の1でした（12/12に2回作って同じ値）。</div></div>
+
+    <div class="tbl cards">
+      <table class="cmp sc">
+        <thead><tr><th class="lab">月200本</th><th>音声の合計</th><th>高品質版（v4）</th><th>速い版（flash）</th></tr></thead>
+        <tbody>
+          <tr><th class="lab">1本20秒</th><td data-label="音声の合計"><span class="v">約67分</span></td><td data-label="高品質版（v4）"><span class="v"><b>約11,500</b>クレジット → <span class="planname s">Starter</span> 月約1,010円</span></td><td data-label="速い版（flash）"><span class="v"><b>約6,500</b>クレジット → <span class="planname s">Starter</span> 月約1,010円</span></td></tr>
+          <tr><th class="lab">1本1分</th><td data-label="音声の合計"><span class="v">約200分</span></td><td data-label="高品質版（v4）"><span class="v"><b>約34,400</b>クレジット → <span class="planname c">Creator</span> 月約3,700円</span></td><td data-label="速い版（flash）"><span class="v"><b>約19,600</b>クレジット → <span class="planname s">Starter</span> 月約1,010円</span></td></tr>
+          <tr><th class="lab">1本1分<br><small class="hint">作り直し込み（×2）</small></th><td data-label="音声の合計"><span class="v">約400分</span></td><td data-label="高品質版（v4）"><span class="v"><b>約68,800</b>クレジット → <span class="planname c">Creator</span> 月約3,700円</span></td><td data-label="速い版（flash）"><span class="v"><b>約39,100</b>クレジット → <span class="planname c">Creator</span> 月約3,700円</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:8px">計算のもと：7セリフ（282文字）を作ったときの実際の消費＝高品質版 113クレジット／39秒、速い版 56クレジット／34秒。<br>土屋さんの通話ログ（約40分）で<b>高品質の声クローン</b>を作る場合は、Creator以上が必要です。</p>
+  </div>
+</section>
+
+<!-- 04 どれくらいできるか -->
+<section class="frame">
+  <p class="flabel"><b>04</b>　どれくらい作れるか（プランごとの上限）</p>
+  <div class="panel">
+    <h2>Starterでも、20秒の音声なら月500本以上作れる</h2>
+    <div class="cap">
+      <div class="tbl cards" style="margin-top:0">
+        <table class="cmp capt">
+          <thead><tr><th class="lab">プラン</th><th>高品質版（v4）</th><th>速い版（flash）</th><th>20秒の音声なら（v4）</th></tr></thead>
+          <tbody>
+            <tr><th class="lab">Starter</th><td data-label="高品質版（v4）"><span class="v">月 約170分</span></td><td data-label="速い版（flash）"><span class="v">月 約300分</span></td><td data-label="20秒の音声なら（v4）"><span class="v"><b class="num">約520本</b>／月</span></td></tr>
+            <tr><th class="lab">Creator</th><td data-label="高品質版（v4）"><span class="v">月 約700分</span></td><td data-label="速い版（flash）"><span class="v">月 約1,200分</span></td><td data-label="20秒の音声なら（v4）"><span class="v"><b class="num">約2,100本</b>／月</span></td></tr>
+            <tr><th class="lab">Pro</th><td data-label="高品質版（v4）"><span class="v">月 約3,500分</span></td><td data-label="速い版（flash）"><span class="v">月 約6,100分</span></td><td data-label="20秒の音声なら（v4）"><span class="v"><b class="num">約10,400本</b>／月</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box">
+        <h3>そのほかの上限・できること</h3>
+        <ul>
+          <li><b>作れる声の数</b>：Starterで<b>10人分</b>まで（実際のアカウントで確認）</li>
+          <li><b>声を作る時間</b>：録音をアップロードしてすぐ（1分かからない）</li>
+          <li><b>無料版（Irodori）</b>：上限なし・0円。ただしMacで動かすので、<b>1分の音声に約5分</b>かかる（月200本×20秒なら約5時間）</li>
+          <li>無料版は<b>声のデータが社外に出ない</b>。商用利用OK（MITライセンス）・本人の同意が条件</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 回線 -->
+<section class="frame">
+  <p class="flabel"><b>05</b>　かけ放題の回線は使えるか（MTGの質問③）</p>
+  <div class="panel">
+    <h2>「Zoom Phoneのかけ放題にAIコールをつなぐ」案は、規約上むずかしい</h2>
+    <p class="lead">かけ放題のプラン自体はあります（<b>グローバルセレクト：1人 月3,476円</b>・年払い・税別で、国内の固定・携帯にかけ放題）。ただし、AIコールの使い方は規約に当たります。</p>
+    <div class="zp">
+      <div class="warn"><h3>規約で禁止 <span class="pill off">NG</span></h3><ul><li>乱用的な自動発信・予測発信</li><li>同時に多数の通話をさばく仕組み（PBXなど）への接続</li><li>途切れない・常に過剰な利用</li><li>違反するとZoomの判断で<b>予告なく停止</b></li></ul></div>
+      <div class="warn"><h3>技術的にも道がない <span class="pill off">NG</span></h3><ul><li>AIからZoom Phoneで発信する<b>公式の仕組み（API）がない</b></li><li>AI電話サービス（Vapi）のZoom連携も「発信：不可」</li><li>同時に話せるのは1人4通話まで</li></ul></div>
+      <div class="warn"><h3>現実的な形 <span class="pill ok">こちら</span></h3><ul><li>他社のかけ放題（ドコモ・楽天・RingCentral・Dialpad）も、機械の大量発信は対象外・禁止</li><li>AIコールは<b>従量の回線</b>（Twilio・Amazon Connectなど）が基本</li><li>相場はIP電話で固定3分約8円・携帯1分約16円</li></ul></div>
+    </div>
+    <p class="src">確認したもの：Zoom 利用規定（Acceptable Use Policy）・Zoom Phone 料金ページ（日本）・Vapi のZoom連携の説明（いずれも12/11に公式で確認）</p>
+  </div>
+</section>
+
+<!-- 06 確認事項 -->
+<section class="frame">
+  <p class="flabel"><b>06</b>　次に決めたいこと</p>
+  <div class="panel">
+    <h2>確認事項</h2>
+    <div class="asks">
+      <div class="ask"><span class="n">1</span><div><h3>どれがいちばん「本人っぽい」か <span class="to">小林さん</span><span class="to">小池さん</span></h3><p>01で聞き比べた感想をください。高品質版（03）と無料版（01）のどちらで進めるかが決まります。</p></div></div>
+      <div class="ask"><span class="n">2</span><div><h3>AIコールに登録する音声の長さと形式 <span class="to">小池さん</span></h3><p>1本20秒か1分かで、必要なプランが変わります（03）。</p><p class="q">今のAIコールに登録している音声は、1本あたり何秒くらいで、形式はmp3・wavのどちらですか？</p></div></div>
+      <div class="ask"><span class="n">3</span><div><h3>土屋さんの通話ログで高品質版を作るか <span class="to">小林さん</span></h3><p>約40分のログがあれば、Creator（月約3,700円）で高品質の声クローンが作れます。今回のかんたん版（1分40秒）と聞き比べると差が分かります。</p></div></div>
+      <div class="ask"><span class="n">4</span><div><h3>会社で契約するアカウントの名義と支払い <span class="to">小林さん</span><span class="to">折茂さん</span></h3><p>会社が契約していないAIは使えないため、本番はアイステーション名義のアカウントで進めたいです。海外サービスなのでカード払いが基本です。</p></div></div>
+      <div class="ask"><span class="n">5</span><div><h3>アポインター本人の同意書 <span class="to">小池さん</span></h3><p>使う目的・期間・やめたときの消し方を決めてから録音します。同意書のたたき台は伊藤が用意します。</p></div></div>
+    </div>
+    <p class="lead" style="margin-top:16px">前回（12/11 MTG）のボード：<a href="https://hito-hue.github.io/share/ista-voice-ai-board-eece75/" target="_blank" rel="noopener">音声生成AI 導入検討ボード</a></p>
+  </div>
+</section>
+
+<footer>作成：伊藤｜2026年12月12日｜料金は12/12にElevenLabsの料金画面・支払い画面で確認、クレジットは実際の利用記録の値（変わることがあります）<br>このページは検索エンジンに表示されない設定です</footer>
+</main>
+</body>
+</html>
