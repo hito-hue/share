@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f6efe0">
+<title>2027年の運勢が届いています</title>
+<meta property="og:title" content="2027年の運勢が届いています">
+<meta property="og:description" content="伊藤 大峻より｜お年玉つきの、あなた専用のおみくじです">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://hito-hue.github.io/share/nenmatsu-0fa906b7/0f697db9df/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+<style>
+:root{--shu:#c8102e;--shu2:#8f0a1f;--gold:#b98f3c;--gold2:#e9cf8b;--gold3:#fff1c8;--ink:#2a1c12;--sub:#6b5a48;--paper:#f6efe0;--card:#fffdf7;--line:#e7dcc4;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overflow-x:hidden}
+body{margin:0;min-height:100svh;overflow-x:clip}
+.scene{overflow-x:clip}
+body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .3  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+  radial-gradient(120% 70% at 50% 0%,#fffaf0 0%,rgba(255,250,240,0) 60%)}
+.mincho{font-family:"Shippori Mincho B1",serif}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.demo{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;z-index:30;font-size:11px;font-weight:700;letter-spacing:.08em;color:#fff;background:rgba(42,28,18,.72);border-radius:999px;padding:4px 10px}
+.snd{position:fixed;top:calc(8px + env(safe-area-inset-top));right:10px;z-index:30;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,253,247,.85);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.snd svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.snd .on{display:none}.snd.is-on .on{display:block}.snd.is-on .off{display:none}
+
+.scene{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:72px 22px calc(40px + env(safe-area-inset-bottom));text-align:center}
+.scene[hidden]{display:none}
+.fade-in{animation:fadeIn .9s var(--ease) both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{font:700 11px/1 "Zen Kaku Gothic New";letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+.btn{appearance:none;border:0;cursor:pointer;font:700 16px "Zen Kaku Gothic New";letter-spacing:.12em;color:#fff;background:linear-gradient(180deg,#d8203a,var(--shu) 55%,var(--shu2));border-radius:999px;padding:16px 38px;box-shadow:0 10px 24px rgba(143,10,31,.28),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s var(--ease),box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1px solid var(--line);font-size:14px;padding:12px 24px}
+.hint{font-size:12.5px;color:var(--sub);margin-top:12px;line-height:1.7}
+
+/* ===== 1 封筒 ===== */
+#s-env .to{font-size:clamp(28px,8.4vw,38px);font-weight:800;letter-spacing:.08em;line-height:1.3;margin:16px 0 6px}
+#s-env .to small{display:block;font-size:12.5px;font-weight:500;letter-spacing:.18em;line-height:1.9;color:var(--sub);margin-top:10px;font-family:"Zen Kaku Gothic New"}
+#s-env .eyebrow{display:inline-flex;align-items:center;gap:12px}
+#s-env .eyebrow::before,#s-env .eyebrow::after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+#s-env .eyebrow::after{transform:scaleX(-1)}
+/* 封筒：開けたら、ふたは手紙の「後ろ」に回る（手紙にかぶらない）→ 手紙が出てくる → 便せんに切り替わる */
+.envwrap{position:relative;width:min(80vw,330px);margin:34px auto 34px;transition:opacity .42s var(--ease),transform .55s var(--ease)}
+.envwrap.out{opacity:0;transform:translateY(-14px) scale(1.07)}
+.envwrap[hidden]{display:none}
+.env{position:relative;width:100%;aspect-ratio:1.45;perspective:1100px;animation:float 5s ease-in-out infinite;cursor:pointer}
+@keyframes float{50%{transform:translateY(-8px)}}
+.env.open{animation-play-state:paused;cursor:default}
+.env .body{position:absolute;inset:0;border-radius:6px;box-shadow:0 24px 40px -14px rgba(80,50,20,.35),0 0 0 1px #eadfc6;
+  background:radial-gradient(circle,rgba(233,207,139,.55) 0 1.1px,transparent 1.5px) 0 0/9px 9px,linear-gradient(180deg,#a50d26,#7d0718)}
+.env .letter{position:absolute;left:7%;right:7%;bottom:7%;height:84%;background:var(--card);border-radius:4px;box-shadow:0 2px 10px rgba(80,50,20,.18);transition:transform 1s var(--ease) .5s;display:flex;align-items:flex-start;justify-content:center;padding-top:12%;z-index:1}
+.env .letter::before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,16,46,.5);border-radius:2px}
+.env .letter span{font-size:13px;letter-spacing:.3em;color:var(--shu);font-weight:700}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:50% 0;transition:transform .75s cubic-bezier(.5,0,.3,1) .18s;z-index:3}
+.env .flap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fbf5e7,#efe3c8);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 4px 4px rgba(80,50,20,.15))}
+.env .front{position:absolute;inset:0;z-index:2;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);background:linear-gradient(170deg,#fffdf8,#f3e8d1);border-radius:6px}
+.env .front::after{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.7%,rgba(200,170,110,.35) 50%,transparent 50.3%),linear-gradient(-32deg,transparent 49.7%,rgba(200,170,110,.35) 50%,transparent 50.3%)}
+.seal{position:absolute;left:50%;top:58%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;z-index:4;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#e8344d,var(--shu) 45%,#7d0718);box-shadow:0 4px 10px rgba(120,10,25,.35),inset 0 -3px 6px rgba(0,0,0,.25),inset 0 2px 3px rgba(255,255,255,.25);transition:transform .38s cubic-bezier(.3,1.6,.5,1),opacity .3s .08s}
+.seal b{font:800 24px "Shippori Mincho B1";color:var(--gold2);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.seal::after{content:"";position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(233,207,139,.55)}
+.seal::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(200,16,46,.35);animation:ring 2.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.55);opacity:0}}
+.env.open .seal{transform:scale(1.35) rotate(-14deg);opacity:0}
+.env.open .seal::before{display:none}
+.env.open .flap{transform:rotateX(180deg)}
+.env.inside .flap{z-index:0}
+.env.inside .flap::before{background:radial-gradient(circle,rgba(233,207,139,.55) 0 1.1px,transparent 1.5px) 0 0/9px 9px,linear-gradient(0deg,#a50d26,#7d0718);filter:none}
+.env.open .letter{transform:translateY(-62%)}
+#toWrap,#envAct{transition:opacity .3s,visibility .3s}
+#toWrap.hide,#envAct.hide{animation:none;opacity:0;visibility:hidden}
+.letterbox{width:min(100%,350px);margin:0 auto}
+.letterbox[hidden]{display:none}
+.paper{position:relative;text-align:left;background:var(--card);border-radius:5px;padding:34px clamp(18px,5.5vw,26px) 28px;margin:0 0 28px;box-shadow:0 30px 50px -24px rgba(80,50,20,.45),0 0 0 1px var(--line)}
+.paper::before{content:"";position:absolute;inset:9px;border:1.5px solid var(--shu);pointer-events:none;border-radius:2px}
+.paper::after{content:"";position:absolute;inset:13px;border:.5px solid var(--shu);opacity:.6;pointer-events:none}
+.paper .dear{font:800 18px/1.4 "Shippori Mincho B1";letter-spacing:.08em;margin:0 0 10px}
+.paper .lt{font-size:clamp(12.5px,3.9vw,15px);line-height:32px;letter-spacing:.02em;margin:0;white-space:pre-line;
+  background:linear-gradient(transparent 31px,#eee3cb 31px) 0 0/100% 32px}
+.paper .sign{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:16px 0 0;font:700 15px "Shippori Mincho B1";letter-spacing:.14em}
+.paper .sign i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 14px "Shippori Mincho B1";font-style:normal;color:var(--gold2);background:radial-gradient(circle at 35% 30%,#e8344d,var(--shu) 45%,#7d0718);box-shadow:0 2px 5px rgba(120,10,25,.3);transform:rotate(-8deg)}
+.letterbox.unfold .paper{animation:unfold .85s var(--ease) both}
+@keyframes unfold{0%{opacity:0;transform:translateY(-26px) scale(.93)}100%{opacity:1;transform:none}}
+.letterbox.unfold #toKuji{animation:fadeIn .7s var(--ease) .55s both}
+
+/* ===== 2 おみくじを振る ===== */
+.box{position:relative;width:118px;height:236px;margin:112px auto 30px;transform-origin:50% 90%}
+.box .bd{position:absolute;inset:0;border-radius:14px 14px 10px 10px;
+  background:linear-gradient(90deg,#7a4a22 0%,#b67b44 18%,#d9a46c 40%,#c58a52 62%,#8c5728 86%,#6b3e1b 100%);
+  box-shadow:0 26px 30px -16px rgba(60,30,10,.55),inset 0 0 0 1px rgba(0,0,0,.15)}
+.box .bd::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.35;background:repeating-linear-gradient(90deg,transparent 0 6px,rgba(60,30,10,.25) 6px 7px,transparent 7px 13px)}
+.box .band{position:absolute;left:50%;top:22%;width:46px;height:56%;margin-left:-23px;background:linear-gradient(180deg,#1c1410,#2b211a);border:1.5px solid var(--gold);border-radius:3px;display:grid;place-items:center}
+.box .band b{writing-mode:vertical-rl;font:800 20px "Shippori Mincho B1";color:var(--gold2);letter-spacing:.24em}
+.box .top{position:absolute;left:-4px;right:-4px;top:-8px;height:22px;border-radius:12px;background:linear-gradient(180deg,#5a3418,#8c5728);box-shadow:inset 0 2px 0 rgba(255,255,255,.12)}
+.box .hole{position:absolute;left:50%;top:-4px;width:16px;height:8px;margin-left:-8px;border-radius:50%;background:#1a0f08}
+.box .stick{position:absolute;left:50%;top:0;width:12px;height:120px;margin-left:-6px;border-radius:2px;background:linear-gradient(90deg,#efe2c3,#fff8e6,#e5d3ad);z-index:-1;transition:transform 1s var(--ease);display:flex;align-items:flex-start;justify-content:center}
+.box .stick::before{content:"";position:absolute;top:0;left:0;right:0;height:16px;background:var(--shu);border-radius:2px 2px 0 0}
+.box.shake{animation:shake .14s linear infinite}
+@keyframes shake{0%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}100%{transform:rotate(-13deg)}}
+.box.out .stick{transform:translateY(-100px)}
+.stickno{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%) scale(.8);opacity:0;white-space:nowrap;font:800 26px "Shippori Mincho B1";letter-spacing:.24em;color:var(--shu);transition:all .6s var(--ease) .5s}
+.box.out + .stickno{opacity:1;transform:translateX(-50%) scale(1)}
+.s2txt{font-size:clamp(18px,5.8vw,22px);font-weight:700;letter-spacing:.06em;line-height:1.6;margin:10px 0 0;transition:opacity .4s}
+.drawing .s2txt,.drawing #shakeHint{opacity:0}
+.drawing #shakeBtn{visibility:hidden}
+
+/* ===== 3 結果 ===== */
+#s-res{justify-content:flex-start;padding-top:84px}
+.slip{position:relative;overflow:hidden;width:min(92vw,420px);background:var(--card);border-radius:4px;padding:30px 22px 26px;box-shadow:0 30px 50px -24px rgba(80,50,20,.45),0 0 0 1px var(--line);clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
+.slip.show{clip-path:inset(0 0 0 0)}
+.slip::before{content:"";position:absolute;inset:9px;border:1.5px solid var(--shu);pointer-events:none}
+.slip::after{content:"";position:absolute;inset:13px;border:.5px solid var(--shu);opacity:.6;pointer-events:none}
+.slip .no{font:700 13px "Shippori Mincho B1";letter-spacing:.3em;color:var(--shu)}
+.slip .who{font-size:12.5px;color:var(--sub);letter-spacing:.12em;margin-top:6px}
+.rank{position:relative;font:800 clamp(78px,24vw,104px)/1.1 "Shippori Mincho B1";color:var(--shu);letter-spacing:.06em;margin:10px 0 4px;opacity:0}
+.slip.show .rank{animation:stamp .7s cubic-bezier(.3,1.6,.5,1) .9s both}
+@keyframes stamp{0%{opacity:0;transform:scale(2.6);filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+.rank .hanko{position:absolute;right:4%;bottom:6%;width:46px;height:46px;border:2.5px solid var(--shu);border-radius:8px;display:grid;place-items:center;font-size:18px;letter-spacing:0;transform:rotate(12deg);opacity:.85;background:rgba(200,16,46,.04)}
+.items{margin:10px 0 0;padding:0;list-style:none;text-align:left}
+.items li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:11px 4px;border-top:1px dashed #e4d6b6;font-size:14.5px;line-height:1.65;opacity:0;transform:translateY(8px)}
+.items li b{font:700 14px "Shippori Mincho B1";color:var(--shu);letter-spacing:.1em}
+.slip.show .items li{animation:fadeIn .6s var(--ease) both}
+.from{margin-top:16px;text-align:left;background:#fbf4e3;border-left:3px solid var(--shu);border-radius:0 8px 8px 0;padding:12px 14px;font-size:14.5px;line-height:1.85;opacity:0}
+.from small{display:block;font-size:11.5px;color:var(--sub);letter-spacing:.14em;margin-bottom:2px}
+.slip.show .from{animation:fadeIn .7s var(--ease) both}
+.next{margin-top:26px;opacity:0}
+.next.show{animation:fadeIn .7s var(--ease) both}
+
+/* ===== 4 お年玉 ===== */
+.pochi{position:relative;width:140px;height:210px;margin:30px auto 34px;cursor:pointer;animation:float 4s ease-in-out infinite}
+.pochi .pb{position:absolute;inset:0;border-radius:8px;background:
+   radial-gradient(circle at 20% 18%,rgba(233,207,139,.5) 0 3px,transparent 3.5px) 0 0/22px 22px,
+   linear-gradient(160deg,#df2a44,var(--shu) 45%,#8f0a1f);box-shadow:0 24px 34px -14px rgba(120,10,25,.55),inset 0 0 0 2px rgba(233,207,139,.6)}
+.pochi .pb b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);writing-mode:vertical-rl;font:800 26px "Shippori Mincho B1";color:var(--gold2);letter-spacing:.3em;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.pochi .pf{position:absolute;left:0;right:0;top:0;height:30%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#b5132e,#9a0c25);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%);transform-origin:50% 0;transition:transform .7s var(--ease);z-index:2}
+.pochi .card{position:absolute;left:12%;right:12%;top:12%;height:70%;border-radius:4px;background:linear-gradient(180deg,#fffaf0,#f8ecd0);z-index:1;transition:transform .9s var(--ease) .4s;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.pochi.open{animation:none}
+.pochi.open .pf{transform:rotateX(180deg)}
+.pochi.open .card{transform:translateY(-58%)}
+.amount{font:800 clamp(44px,13vw,60px)/1.1 "Shippori Mincho B1";letter-spacing:.02em;margin:8px 0 2px;background:linear-gradient(180deg,#d4a94e,#8a6420);-webkit-background-clip:text;background-clip:text;color:transparent}
+.amount small{font-size:.42em;letter-spacing:.1em}
+.prizebox{width:100%;max-width:520px}
+.chips{position:sticky;top:calc(50px + env(safe-area-inset-top));z-index:5;display:flex;gap:6px;overflow-x:auto;padding:12px 2px 10px;margin:14px -22px 4px;padding-left:22px;padding-right:22px;background:linear-gradient(180deg,var(--paper) 80%,rgba(246,239,224,0));scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:700 13px "Zen Kaku Gothic New";border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}
+.pc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s,border-color .2s;animation:fadeIn .5s var(--ease) both}
+.pc:active{transform:scale(.98)}
+.pc .im{aspect-ratio:1/1;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.pc .im img{width:88%;height:88%;object-fit:contain}
+.pc .tag{align-self:flex-start;margin-top:8px;font-size:10.5px;font-weight:700;color:#8a6420;background:#f6ead0;border-radius:5px;padding:1px 7px}
+.pc .nm{font-size:14px;font-weight:700;line-height:1.45;margin-top:4px}
+.pc .nt{font-size:11.5px;color:var(--sub);line-height:1.55;margin-top:3px}
+.pc.sel{border-color:var(--shu);box-shadow:0 0 0 2px var(--shu)}
+.gift .im{color:#fff;font:800 17px/1.3 "Zen Kaku Gothic New";letter-spacing:.02em;text-align:center;padding:8px}
+.g-amazon .im{background:linear-gradient(150deg,#232f3e,#131a22)}.g-amazon .im span{color:#ff9900}
+.g-quo .im{background:linear-gradient(150deg,#7b5bd6,#4b2ea8)}
+.g-paypay .im{background:linear-gradient(150deg,#ff2b3a,#d1001a)}
+.g-sbux .im{background:linear-gradient(150deg,#00704a,#004e33)}
+.g-meal .im{background:linear-gradient(150deg,#e9cf8b,#b98f3c);color:#3a2610}
+.gift .im small{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:4px}
+
+
+/* ===== 4 お年玉スクラッチくじ ===== */
+#s-prize{justify-content:flex-start;padding-top:70px;background:#fff8d6;overflow:hidden}
+#s-prize::before{content:"";position:absolute;left:50%;top:34%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;z-index:-1;
+  background:repeating-conic-gradient(from 0deg,#ffe34d 0deg 7.5deg,#fffdf2 7.5deg 15deg);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pop{font-family:"Mochiy Pop One","Zen Kaku Gothic New",sans-serif}
+.sclogo{position:relative;line-height:1;margin:0 0 14px}
+.sclogo .s1{display:inline-block;font:400 15px "Mochiy Pop One";color:#fff;background:#111;border-radius:999px;padding:6px 14px 5px;letter-spacing:.12em;transform:rotate(-3deg)}
+.sclogo .s2{display:block;font:400 clamp(34px,10.5vw,46px)/1.1 "Mochiy Pop One";color:#111;letter-spacing:.02em;margin-top:6px;
+  -webkit-text-stroke:2px #111;text-shadow:0 4px 0 #fff,0 6px 0 rgba(0,0,0,.18)}
+.sclogo .s2 em{font-style:normal;color:#e60012;-webkit-text-stroke:2px #e60012;margin-left:4px}
+.scard{width:min(92vw,420px);background:#e60012;border-radius:28px;padding:18px 16px 16px;box-shadow:0 18px 34px -12px rgba(140,0,10,.55),inset 0 0 0 3px rgba(255,255,255,.18);color:#fff}
+.sct{margin:2px 0 12px;font:900 18px "Zen Kaku Gothic New";letter-spacing:.04em}
+.sct b{font:400 26px "Mochiy Pop One";color:#ffe34d;margin:0 2px}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cell{position:relative;aspect-ratio:1/1;border-radius:16px;background:#fff;overflow:hidden;touch-action:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);user-select:none;-webkit-user-select:none}
+.cell .sym{position:absolute;inset:0;display:grid;place-items:center}
+.cell canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s;cursor:grab}
+.cell.done canvas{opacity:0;pointer-events:none}
+.cell .x{font:400 40px "Mochiy Pop One";color:#bfbfbf}
+.cell.hit{animation:hitpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hitpop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+.cell.miss{animation:shakex .4s}
+@keyframes shakex{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.coin{width:68%;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fffbe0,#ffd84a 40%,#d99a00 78%,#b07800);
+  box-shadow:0 3px 0 #9a6a00,inset 0 0 0 3px rgba(255,255,255,.55);font:400 clamp(20px,6vw,28px) "Mochiy Pop One";color:#e60012}
+.sstat{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.hits{display:flex;gap:6px}
+.hits i{width:30px;height:30px;border-radius:50%;border:2px dashed rgba(255,255,255,.6);display:grid;place-items:center;font-style:normal}
+.hits i.on{border:0;background:radial-gradient(circle at 35% 28%,#fffbe0,#ffd84a 40%,#d99a00 78%);box-shadow:0 2px 0 #9a6a00;font:400 14px "Mochiy Pop One";color:#e60012;animation:hitpop .45s cubic-bezier(.3,1.6,.5,1)}
+.miss{font:900 13px "Zen Kaku Gothic New";letter-spacing:.06em}
+.miss span{display:inline-flex;gap:4px;margin-left:4px;vertical-align:-3px}
+.miss span i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.35)}
+.miss span i.on{background:#111}
+.ibtn{appearance:none;border:0;cursor:pointer;margin-top:14px;width:100%;font:400 18px "Mochiy Pop One";color:#e60012;background:linear-gradient(180deg,#fff7b0,#ffd84a);border-radius:999px;padding:12px 10px 10px;box-shadow:0 5px 0 #b08000}
+.ibtn small{display:block;font:700 11px "Zen Kaku Gothic New";color:#8a5a00;margin-top:3px}
+.ibtn:disabled{opacity:.5}
+.shint{font:900 13px "Zen Kaku Gothic New";color:#6b4a00;margin:12px 0 0;letter-spacing:.06em}
+.burst{position:fixed;inset:0;z-index:35;display:grid;place-items:center;background:rgba(230,0,18,.92);animation:fadeIn .3s both}
+.burst[hidden]{display:none}
+.burst .bx{width:min(84vw,380px);aspect-ratio:1/1;display:grid;place-content:center;text-align:center;
+  background:radial-gradient(circle,#fff 52%,#e9e9e9 70%,#cfcfcf);clip-path:polygon(50% 0,57% 12%,69% 3%,72% 17%,86% 12%,84% 27%,98% 28%,91% 41%,100% 50%,91% 59%,98% 72%,84% 73%,86% 88%,72% 83%,69% 97%,57% 88%,50% 100%,43% 88%,31% 97%,28% 83%,14% 88%,16% 73%,2% 72%,9% 59%,0 50%,9% 41%,2% 28%,16% 27%,14% 12%,28% 17%,31% 3%,43% 12%);
+  animation:boom .7s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes boom{0%{transform:scale(.2) rotate(-20deg)}100%{transform:scale(1) rotate(0)}}
+.burst .bt b{font:400 clamp(64px,19vw,92px)/1 "Mochiy Pop One";background:linear-gradient(180deg,#f7d774,#b8860b 60%,#8a6400);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #2b1a00}
+.burst .bt span{font:400 36px "Mochiy Pop One";color:#111;margin-left:2px}
+.burst .ba{font:400 clamp(48px,15vw,68px)/1.1 "Mochiy Pop One";background:linear-gradient(180deg,#f7d774,#b8860b 60%,#8a6400);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #2b1a00;margin-top:6px}
+.burst .tap{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;font:900 14px "Zen Kaku Gothic New";letter-spacing:.1em;opacity:.9}
+/* 吉の数と金額の早見表（6つ目＝5,000円の大当たりを光らせる） */
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:0 0 12px;background:rgba(0,0,0,.18);border-radius:18px;padding:10px 4px 8px}
+.ladder .sl{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative}
+.ladder .cn{width:34px;height:34px;border-radius:50%;border:2px dashed rgba(255,255,255,.55);display:grid;place-items:center;font:400 15px "Mochiy Pop One";color:transparent}
+.ladder .cn.on{border:0;background:radial-gradient(circle at 35% 28%,#fffbe0,#ffd84a 40%,#d99a00 78%);box-shadow:0 2px 0 #9a6a00;color:#e60012;animation:hitpop .45s cubic-bezier(.3,1.6,.5,1)}
+.ladder .am{font:900 10.5px/1.2 "Zen Kaku Gothic New";color:rgba(255,255,255,.7);min-height:28px;text-align:center;white-space:nowrap}
+.ladder .am b{display:block;font:400 clamp(10.5px,3.4vw,13px) "Mochiy Pop One";color:#fff}
+.ladder .sl.got .am,.ladder .sl.got .am b{color:#ffe34d}
+.ladder .sl.top .cn:not(.on){border:2px solid #ffe34d;color:rgba(255,227,77,.55);animation:glow 1.5s ease-in-out infinite}
+.ladder .sl.top .am b{color:#ffe34d;font-size:clamp(11px,3.6vw,14px)}
+.ladder .sl.top .am{color:#ffe34d}
+.ladder .sl.top::before{content:"大当たり";position:absolute;top:-19px;left:50%;transform:translateX(-50%) rotate(-4deg);font:900 10px "Zen Kaku Gothic New";letter-spacing:.06em;color:#e60012;background:#ffe34d;border-radius:999px;padding:2px 7px;white-space:nowrap;box-shadow:0 2px 0 #b08000}
+@keyframes glow{0%,100%{box-shadow:0 0 0 2px rgba(255,227,77,.2),0 0 10px rgba(255,227,77,.55)}50%{box-shadow:0 0 0 5px rgba(255,227,77,.35),0 0 24px rgba(255,227,77,1)}}
+.scard{position:relative;margin-top:12px}
+.reach{margin:0 0 10px;background:#111;color:#fff;border-radius:999px;padding:8px 12px 7px;font:900 14px "Zen Kaku Gothic New";letter-spacing:.03em;animation:reachP 1.1s ease-in-out infinite}
+.reach[hidden]{display:none}
+.reach b{font:400 19px "Mochiy Pop One";color:#ffe34d;margin:0 2px}
+.reach em{font-style:normal;font:400 15px "Mochiy Pop One";color:#ff5a6a;margin-right:6px}
+.reach.pop{animation:reachIn .5s cubic-bezier(.3,1.7,.5,1),reachP 1.1s ease-in-out .5s infinite}
+@keyframes reachP{50%{transform:scale(1.035)}}
+@keyframes reachIn{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.scard.reaching .cell:not(.done){box-shadow:0 0 0 3px #ffe34d,0 0 14px rgba(255,227,77,.75);animation:glowc 1.2s ease-in-out infinite}
+@keyframes glowc{50%{box-shadow:0 0 0 3px #fff6b0,0 0 26px rgba(255,227,77,1)}}
+.scard.over .cell:not(.done){opacity:.45;box-shadow:none;animation:none}
+.now{margin:0;font:900 13px "Zen Kaku Gothic New";text-align:left}
+.now b{font:400 18px "Mochiy Pop One";color:#ffe34d;margin:0 2px}
+.burst .bsub{position:absolute;top:calc(50% + min(42vw,190px) + 14px);left:0;right:0;margin:0;text-align:center;color:#fff;font:900 clamp(14px,4.4vw,17px) "Zen Kaku Gothic New";letter-spacing:.04em}
+.burst .bsub b{font:400 22px "Mochiy Pop One";color:#ffe34d;margin:0 3px}
+.burst.jackpot{background:radial-gradient(circle,#ffde3b,#e60012 70%)}
+.toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;top:52%;z-index:36;background:rgba(17,17,17,.92);color:#fff;border-radius:18px;padding:16px 22px;font:900 16px/1.6 "Zen Kaku Gothic New";text-align:center;white-space:nowrap;animation:boom .45s cubic-bezier(.3,1.7,.5,1) both}
+.toast[hidden]{display:none}
+.toast b{display:block;font:400 26px "Mochiy Pop One";color:#ffe34d}
+.rcard{width:min(94vw,460px);background:#e60012;border-radius:28px;padding:20px 14px 16px;color:#fff;box-shadow:0 18px 34px -12px rgba(140,0,10,.55)}
+.rcard .rt{font:400 22px "Mochiy Pop One";margin:0 0 10px;letter-spacing:.04em}
+.rcard .hits{justify-content:center}
+.rcard .ramt{margin:12px 0 0;font:900 15px "Zen Kaku Gothic New"}
+.rcard .ramt b{font:400 36px "Mochiy Pop One";color:#ffe34d;margin-right:2px}
+.rcard .rq{margin:2px 0 6px;font:900 16px "Zen Kaku Gothic New"}
+.rcard .chips{position:static;margin:8px -14px 6px;padding:6px 14px;background:none}
+.rcard .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);color:#fff}
+.rcard .chip.on{background:#fff;color:#e60012;border-color:#fff}
+.rcard .pc{border:0;color:var(--ink)}
+.rcard .pc.sel{box-shadow:0 0 0 3px #ffe34d}
+.rcard .note2{font:700 11.5px "Zen Kaku Gothic New";color:rgba(255,255,255,.85);margin:12px 4px 0;line-height:1.6}
+
+/* 下から出る確認 */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:92svh;overflow:auto;background:var(--card);border-radius:22px 22px 0 0;box-shadow:0 -20px 50px rgba(42,28,18,.25);padding:10px 22px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s var(--ease);text-align:left}
+.sheet.show{transform:none}
+.sheet .grip{width:44px;height:5px;border-radius:3px;background:#e2d6bd;margin:2px auto 14px}
+.sheet h3{font:800 19px "Shippori Mincho B1";margin:0 0 12px;letter-spacing:.04em}
+.sheet .pick{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;background:#fbf4e3;border-radius:14px;padding:10px}
+.sheet .pick .im{width:76px;height:76px;border-radius:10px;background:#fff;display:grid;place-items:center;overflow:hidden;color:#fff;font-weight:800;font-size:12px;text-align:center}
+.sheet .pick .im img{width:90%;height:90%;object-fit:contain}
+.sheet .pick .im small{display:none}
+.sheet .pick b{display:block;font-size:15px;line-height:1.45}
+.sheet .pick small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.sheet .msg{font-size:13.5px;color:var(--sub);line-height:1.8;margin:14px 0 4px}
+.form{display:grid;gap:10px;margin-top:10px}
+.form[hidden]{display:none}
+.form label{display:block;font-size:12.5px;font-weight:700;color:var(--sub)}
+.form input{display:block;width:100%;margin-top:4px;font:16px "Zen Kaku Gothic New";border:1px solid #dccfb2;border-radius:10px;padding:12px;background:#fff;color:var(--ink)}
+.form .row2{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px;align-items:end}
+.form .note{font-size:11.5px;color:var(--sub);line-height:1.6}
+.sheet .acts{display:grid;gap:8px;margin-top:16px}
+.sheet .acts .btn{width:100%}
+.err{color:var(--shu);font-size:12.5px;font-weight:700;min-height:1em}
+.veil{position:fixed;inset:0;z-index:39;background:rgba(42,28,18,.35);opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.show{opacity:1;pointer-events:auto}
+
+/* ===== 5 完了 ===== */
+.done .ok{width:74px;height:74px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle at 35% 30%,#e8344d,var(--shu) 50%,#7d0718);display:grid;place-items:center;box-shadow:0 10px 24px rgba(143,10,31,.3)}
+.done .ok svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.done h2{font:800 22px/1.5 "Shippori Mincho B1";margin:0 0 12px;letter-spacing:.08em}
+/* 完了画面：選んだ景品の写真に赤いチェック */
+.dpick{position:relative;width:136px;height:136px;margin:0 auto 22px;border-radius:24px;background:#fff;display:grid;place-items:center;box-shadow:0 20px 36px -16px rgba(80,50,20,.45),0 0 0 1px var(--line);animation:hitpop .6s cubic-bezier(.3,1.6,.5,1) both}
+.dpick img{width:82%;height:82%;object-fit:contain}
+.dpick .im{width:100%;height:100%;border-radius:24px;display:grid;place-items:center}
+.dpick .ok{position:absolute;right:-12px;bottom:-12px;width:46px;height:46px;margin:0;box-shadow:0 6px 14px rgba(143,10,31,.35);border:3px solid var(--paper)}
+.dpick .ok svg{width:22px;height:22px}
+.dpick.plain{width:74px;height:74px;background:none;box-shadow:none}
+.dpick.plain .ok{position:static;width:74px;height:74px;border:0}.dpick.plain .ok svg{width:34px;height:34px}
+.dname{font:700 17px/1.6 "Zen Kaku Gothic New";margin:0 auto 2px;max-width:300px;text-wrap:balance;word-break:auto-phrase}
+.done p{font-size:14.5px;line-height:1.95;color:var(--sub);margin:0 0 22px}
+.done .acts{display:grid;gap:10px;width:min(86vw,320px);margin:0 auto}
+footer.sig{position:relative;z-index:2;text-align:center;font-size:11px;letter-spacing:.24em;color:#a8957a;padding:0 0 calc(22px + env(safe-area-inset-bottom))}
+/* 1文字だけ次の行に落ちる折り返しを防ぐ（対応ブラウザだけ効く） */
+p,li,.nm,.nt,h2{text-wrap:pretty}
+.items li span,.done p,.nt,.sheet .msg,.hint,.from{word-break:auto-phrase}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* 鍵が無くて開けないとき */
+.lock[hidden],.cardv[hidden],.track[hidden]{display:none!important}
+.lock{position:fixed;inset:0;z-index:60;background:var(--paper);display:grid;place-items:center;padding:24px;text-align:center}
+.lock b{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--shu);color:#fff;font:800 28px "Shippori Mincho B1";margin-bottom:16px}
+.lock p{font-size:15px;line-height:1.9;color:var(--sub);margin:0}
+/* お届けの状況 */
+.track{list-style:none;margin:0 auto 24px;padding:16px 18px;width:min(86vw,320px);background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:left}
+.track .tl{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--gold);line-height:1.4}
+.track ol{list-style:none;margin:0;padding:0}
+.track li{position:relative;display:flex;align-items:baseline;gap:10px;padding:0 0 14px 26px;font-size:14px;line-height:1.5;color:#b3a48e}
+.track li:last-child{padding-bottom:0}
+.track li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:12px;border-radius:50%;border:2px solid #d8ccb4;background:var(--card)}
+.track li:not(:last-child)::after{content:"";position:absolute;left:10px;top:21px;bottom:2px;width:2px;background:#e4d9c3}
+.track li.y{color:var(--ink);font-weight:700}
+.track li.y::before{background:var(--shu);border-color:var(--shu);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+.track li.y:not(:last-child)::after{background:var(--shu)}
+.track small{margin-left:auto;font-size:12px;font-weight:500;color:var(--sub)}
+/* 運勢カード（画像で保存） */
+.lnk{appearance:none;border:0;background:none;margin-top:14px;font:700 13.5px "Zen Kaku Gothic New";color:var(--shu);letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.cardv{position:fixed;inset:0;z-index:55;background:rgba(30,18,10,.72);display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cardv .cbox{width:min(100%,380px);text-align:center}
+.cardv img{display:block;width:auto;max-width:100%;max-height:68svh;margin:0 auto;border-radius:14px;box-shadow:0 24px 50px rgba(0,0,0,.45);-webkit-touch-callout:default;user-select:auto}
+.cardv p{color:#fff;font-size:13.5px;margin:14px 0 12px;letter-spacing:.04em}
+.cardv .cacts{display:grid;gap:8px;width:min(86vw,300px);margin:0 auto}
+.cardv .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="demo" id="demoTag" hidden>デモ（送信はされません）</div>
+<button class="snd" id="snd" aria-label="音"><svg class="off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+
+<!-- 1 封筒 -->
+<section class="scene" id="s-env">
+  <div class="fade-in" id="toWrap">
+    <p class="eyebrow">2026 → 2027</p>
+    <h1 class="to mincho" id="to"></h1>
+  </div>
+  <div class="envwrap" id="envWrap">
+    <div class="env" id="env" role="button" aria-label="封筒をひらく">
+      <div class="body"></div>
+      <div class="letter"><span class="mincho" id="envLabel">御礼</span></div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal"><b>吉</b></div>
+    </div>
+  </div>
+  <div id="envAct"><button class="btn" id="openEnv">ひらく</button></div>
+  <div class="letterbox" id="letter" hidden>
+    <div class="paper">
+      <p class="dear mincho" id="letterDear"></p>
+      <p class="lt mincho" id="letterText"></p>
+      <p class="sign" id="letterSign"></p>
+    </div>
+    <button class="btn" id="toKuji">おみくじを引く</button>
+  </div>
+</section>
+
+<!-- 2 おみくじ -->
+<section class="scene" id="s-kuji" hidden>
+  <p class="eyebrow fade-in">2027 OMIKUJI</p>
+  <p class="s2txt mincho fade-in">スマホを振って、<br>おみくじを引いてください</p>
+  <div style="position:relative">
+    <div class="box" id="box"><div class="stick"></div><div class="bd"></div><div class="top"></div><div class="hole"></div><div class="band"><b>御神籤</b></div></div>
+    <div class="stickno" id="stickNo"></div>
+  </div>
+  <button class="btn" id="shakeBtn">振って引く</button>
+  <p class="hint" id="shakeHint">振れないときは、ボタンを押すだけでも引けます</p>
+</section>
+
+<!-- 3 結果 -->
+<section class="scene" id="s-res" hidden>
+  <div class="slip" id="slip">
+    <div class="no" id="no"></div>
+    <div class="who" id="who"></div>
+    <div class="rank" id="rank"><span id="rankText"></span><span class="hanko mincho">吉</span></div>
+    <ul class="items" id="items"></ul>
+    <div class="from" id="from"><small id="fromLabel">伊藤より</small><span id="fromText"></span></div>
+  </div>
+  <div class="next" id="toPrize"><p class="hint" style="margin:0 0 12px">おみくじには、お年玉もついています</p><button class="btn" id="toPrizeBtn">お年玉をひらく</button><br><button class="lnk" id="saveCard1" type="button">この運勢を画像で保存する</button></div>
+</section>
+
+<!-- 4 お年玉 -->
+<section class="scene" id="s-prize" hidden>
+  <div class="sclogo"><span class="s1">お年玉</span><span class="s2">スクラッチ<em>くじ</em></span></div>
+  <div class="scard" id="scard">
+    <p class="sct">「吉」を集めるほど、お年玉<b>UP</b>！</p>
+    <div class="ladder" id="ladder"></div>
+    <div class="reach" id="reach" hidden></div>
+    <div class="sgrid" id="sgrid"></div>
+    <div class="sstat"><p class="now" id="now"></p><div class="miss">ハズレ3回でおしまい<span id="missDots"><i></i><i></i><i></i></span></div></div>
+    <button class="ibtn" id="itoho"><span id="itohoName">伊藤砲</span><small>1マスを「吉」にしてけずる（1回だけ）</small></button>
+  </div>
+  <p class="shint" id="shint">銀色のマスを、指でこすってけずってください</p>
+  <div class="prizebox" id="prizeBox" hidden>
+    <div class="rcard">
+      <p class="rt">おめでとうございます！</p>
+      <div class="ladder" id="hits2"></div>
+      <p class="ramt"><b id="amount"></b>円相当の景品</p>
+      <p class="rq">どれを受け取りますか？</p>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+      <p class="note2" id="note2">※景品は、えらんだあとに伊藤からLINEでお届けします。</p>
+    </div>
+  </div>
+</section>
+<div class="burst" id="burst" hidden><div class="bx"><div class="bt"><b id="bAmt">1,000</b><span>円</span></div><div class="ba" id="bWord">あたり！</div></div><p class="bsub" id="bSub"></p><p class="tap">タップして景品をえらぶ</p></div>
+<div class="toast" id="toast" hidden></div>
+
+<!-- 5 完了 -->
+<section class="scene done" id="s-done" hidden>
+  <div class="dpick plain" id="donePick"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div></div>
+  <p class="dname" id="doneName"></p>
+  <h2 id="doneTitle"></h2>
+  <p id="doneText"></p>
+  <div class="track" id="track" hidden></div>
+  <div class="acts">
+    <a class="btn" id="toLine" href="https://line.me/R/nv/chat" style="text-decoration:none">LINEでひとこと送る</a>
+    <p class="hint" id="lineHint" style="margin:-2px 0 4px">文はできています。送り先を選んで送るだけです</p>
+    <button class="btn ghost" id="seeAgain">おみくじをもう一度見る</button>
+    <button class="btn ghost" id="saveCard2" type="button">運勢カードを画像で保存</button>
+  </div>
+</section>
+<footer class="sig mincho" id="sig"></footer>
+
+<div class="veil" id="veil"></div>
+<div class="cardv" id="cardV" hidden><div class="cbox"><img id="cardImg" alt="2027年の運勢カード"><p id="cardTip">画像を長押しすると「写真に保存」できます</p><div class="cacts"><button class="btn" id="cardShare" type="button" hidden>保存・共有する</button><button class="btn ghost" id="cardClose" type="button">閉じる</button></div></div></div>
+<div class="lock" id="lock" hidden><div><b>吉</b><p>ページを最後まで読み込めませんでした。<br>LINEのメッセージにあるリンクを、<br>もう一度押してください。</p></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grip"></div>
+  <h3>これにしますか？</h3>
+  <div class="pick" id="pick"></div>
+  <p class="msg" id="sheetMsg"></p>
+  <div class="form" id="addr" hidden>
+    <label>お名前<input id="f_name" autocomplete="name" placeholder="例：山田 太郎"></label>
+    <div class="row2"><label>郵便番号<input id="f_zip" inputmode="numeric" autocomplete="postal-code" maxlength="8" placeholder="1234567"></label><span class="note" id="zipNote">入れると住所が自動で入ります</span></div>
+    <label>住所<input id="f_addr" autocomplete="street-address" placeholder="都道府県・市区町村・番地"></label>
+    <label>建物名・部屋番号<input id="f_bld" placeholder="（あれば）"></label>
+    <label>電話番号（配達用）<input id="f_tel" inputmode="tel" autocomplete="tel" placeholder="09012345678"></label>
+    <p class="note">iPhoneは入力欄を押すと、キーボードの上に自分の住所が出てきます（1回押すだけで入ります）。お届けのためだけに使い、届いたら消します。値段の分からないギフトとしてお送りします。</p>
+  </div>
+  <p class="err" id="err"></p>
+  <div class="acts"><button class="btn" id="decide">これに決める</button><button class="btn ghost" id="cancel">ほかのを見る</button></div>
+</div>
+
+<script>
+var D = /*DATA*/{};
+var ENC = {"id": "0f697db9df", "iv": "I6KDTuEBS0sSaFiz", "ct": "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"};
+</script>
+<script>
+function APP() {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'omikuji-2027-' + D.id;
+  if (/[?&]reset\b/.test(location.search)) { try { localStorage.removeItem(KEY); } catch (e) {} history.replaceState(null, '', location.pathname + location.hash); }
+  var st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var save = function () { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  var yen = function (n) { return n.toLocaleString('ja-JP'); };
+
+  /* ---------- 音（最初は消音。右上で切り替え） ---------- */
+  var AC = null, soundOn = false;
+  function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return AC; }
+  function tone(f, t0, dur, vol, type) { var c = ac(); if (!c || !soundOn) return; var o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, c.currentTime + t0); g.gain.linearRampToValueAtTime(vol, c.currentTime + t0 + .01); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + t0 + dur); o.connect(g).connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + .05); }
+  var sfx = {
+    bell: function () { [1318, 1976, 2637].forEach(function (f, i) { tone(f, i * .02, 1.6 - i * .3, .12 / (i + 1)); }); },
+    rattle: function () { for (var i = 0; i < 9; i++) tone(180 + Math.random() * 120, i * .11, .08, .06, 'square'); },
+    taiko: function () { tone(78, 0, .7, .5); tone(156, 0, .25, .12); },
+    pop: function () { tone(880, 0, .18, .1); tone(1320, .06, .3, .08); }
+  };
+  $('snd').addEventListener('click', function () { soundOn = !soundOn; this.classList.toggle('is-on', soundOn); if (soundOn) { ac() && AC.resume && AC.resume(); sfx.pop(); } });
+
+  /* ---------- 金の粒・紙吹雪 ---------- */
+  var cv = $('fx'), cx = cv.getContext('2d'), W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1);
+  function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  var dust = [], conf = [];
+  for (var i = 0; i < 38; i++) dust.push({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.8, s: .00008 + Math.random() * .00025, a: Math.random() * 6.28 });
+  function confetti(n) {
+    var cols = ['#c8102e', '#e9cf8b', '#b98f3c', '#fffaf0', '#8f0a1f'];
+    for (var i = 0; i < (n || 140); i++) conf.push({ x: Math.random() * W, y: -20 - Math.random() * H * .5, vx: (Math.random() - .5) * 2, vy: 1 + Math.random() * 3, w: 5 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6.28, vr: (Math.random() - .5) * .4, c: cols[i % cols.length], life: 0 });
+  }
+  /* 金の粒がはじける（封印を切ったとき） */
+  function sparkle(x, y) {
+    var cols = ['#e9cf8b', '#b98f3c', '#fff1c8', '#c8102e'];
+    for (var i = 0; i < 46; i++) { var a = Math.random() * 6.283, v = 2 + Math.random() * 4.5; conf.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2.5, w: 3 + Math.random() * 4, h: 4 + Math.random() * 6, r: Math.random() * 6.28, vr: (Math.random() - .5) * .5, c: cols[i % cols.length], life: 0 }); }
+  }
+  (function loop(t) {
+    cx.clearRect(0, 0, W, H);
+    dust.forEach(function (d) { d.y -= d.s * 16; if (d.y < -0.02) { d.y = 1.02; d.x = Math.random(); } var tw = .35 + .35 * Math.sin(t / 900 + d.a); cx.fillStyle = 'rgba(201,160,70,' + tw + ')'; cx.beginPath(); cx.arc(d.x * W, d.y * H, d.r, 0, 6.28); cx.fill(); });
+    for (var i = conf.length - 1; i >= 0; i--) { var p = conf[i]; p.vy = Math.min(p.vy + .08, 4.2); p.vx += (Math.random() - .5) * .3; p.vx *= .98; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.scale(1, Math.cos(p.life / 6)); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore(); if (p.y > H + 40) conf.splice(i, 1); }
+    requestAnimationFrame(loop);
+  })(0);
+
+  /* ---------- 中身を入れる ---------- */
+  if (D.demo) { $('demoTag').hidden = false; if (D.demoLabel) $('demoTag').textContent = D.demoLabel; }
+  $('to').textContent = D.to;
+  var sm = document.createElement('small'); sm.innerHTML = D.sub.split('　').map(function (s) { return s.replace(/[&<>]/g, ''); }).join('<br>'); $('to').appendChild(sm);
+  var SENDER = D.sub.split('より')[0];
+  /* 年が明けてから開いた人には「今年も」→「昨年は」＋新年のあいさつに切り替える */
+  var NEWYEAR = Date.now() >= Date.parse('2027-01-01T00:00:00+09:00');
+  /* 1行目（○○さんへ）は宛名として大きく、残りは便せんの罫線に乗せる。最後に差出人と「吉」の印 */
+  var lp = D.letter.split('\n\n'), dear = lp.shift(), body = lp.join('\n\n');
+  if (NEWYEAR) body = (D.family ? 'あけましておめでとう！\n' : 'あけましておめでとうございます！\n') + body.replace(/今年/g, '昨年').replace(/来年/g, '今年');
+  $('letterDear').textContent = dear; $('letterText').textContent = body;
+  $('letterSign').innerHTML = '<span></span><i>吉</i>'; $('letterSign').firstChild.textContent = SENDER;
+  $('envLabel').textContent = D.family ? 'てがみ' : '御礼';
+  $('no').textContent = D.no;
+  $('who').textContent = D.to + '　2027年の運勢';
+  $('rankText').textContent = D.rank;
+  $('items').innerHTML = D.items.map(function (it, i) { return '<li style="animation-delay:' + (1.5 + i * .18) + 's"><b>' + it[0] + '</b><span>' + it[1] + '</span></li>'; }).join('');
+  $('from').style.animationDelay = (1.6 + D.items.length * .18) + 's';
+  $('fromText').textContent = D.note;
+  if (D.fromLabel) $('fromLabel').textContent = D.fromLabel;
+  $('sig').textContent = 'from ' + D.fromEn;
+  $('stickNo').textContent = D.no;
+  $('note2').textContent = '※商品は、ギフトとしてお家にお届けします（値段は分かりません）。PayPayは' + D.fromName + 'からLINEでお送りします。';
+  $('itohoName').textContent = D.fromName + '砲';
+
+  /* 開封の知らせ：本番（D.api があって下見でない）だけ、選んだときと同じ受付へ送る */
+  function api(kind, body) { return fetch(D.api + kind + '/' + D.id, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ wk: D.wk }, body)), keepalive: true }).then(function (r) { return r.json(); }); }
+  function ping() { if (D.demo || !D.api) return; try { api('e', { type: 'open' }).catch(function () {}); } catch (e) {} }
+
+  function show(id) { ['s-env', 's-kuji', 's-res', 's-prize', 's-done'].forEach(function (s) { $(s).hidden = s !== id; }); scrollTo(0, 0); }
+
+  /* 1 → 封筒を開ける */
+  /* 封印がはじける → ふたが開く（真横を向いた瞬間に手紙の後ろへ回す＝手紙にかぶらない）→ 手紙が出る → 便せんに切り替え。
+     ボタンや文字は消さずに透明にする（消すと中身の高さが変わって封筒がガクッと動くため） */
+  var opening = false;
+  function openEnv() {
+    if (opening) return; opening = true;
+    var env = $('env'), s = env.querySelector('.seal').getBoundingClientRect();
+    sfx.bell(); env.classList.add('open'); $('envAct').classList.add('hide'); $('toWrap').classList.add('hide');
+    sparkle(s.left + s.width / 2, s.top + s.height / 2);
+    setTimeout(function () { env.classList.add('inside'); }, 520);
+    setTimeout(function () { $('envWrap').classList.add('out'); }, 1600);
+    setTimeout(function () {
+      $('envWrap').hidden = true; $('toWrap').hidden = true; $('envAct').hidden = true;
+      $('letter').hidden = false; $('letter').classList.add('unfold'); scrollTo(0, 0);
+    }, 2020);
+    if (!st.opened) ping();
+    st.opened = 1; save();
+  }
+  $('openEnv').addEventListener('click', openEnv);
+  $('env').addEventListener('click', openEnv);
+  $('toKuji').addEventListener('click', function () { show('s-kuji'); armMotion(); });
+
+  /* 2 → 振る（スマホを振る or ボタン） */
+  var drawn = false, lastShake = 0, shakes = 0;
+  function onMotion(e) {
+    var a = e.accelerationIncludingGravity || e.acceleration; if (!a) return;
+    var m = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
+    if (m > 32 && Date.now() - lastShake > 120) { lastShake = Date.now(); if (++shakes >= 3) draw(); }
+  }
+  function armMotion() { if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission !== 'function') addEventListener('devicemotion', onMotion); }
+  $('shakeBtn').addEventListener('click', function () {
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function' && !st.motionAsked) {
+      st.motionAsked = 1; save();
+      DeviceMotionEvent.requestPermission().then(function (r) { if (r === 'granted') { addEventListener('devicemotion', onMotion); $('shakeBtn').textContent = 'スマホを振ってください'; $('shakeHint').textContent = 'もう一度押しても引けます'; } else draw(); }).catch(draw);
+      return;
+    }
+    draw();
+  });
+  function draw() {
+    if (drawn) return; drawn = true;
+    removeEventListener('devicemotion', onMotion);
+    if (navigator.vibrate) navigator.vibrate([30, 40, 30, 40, 30]);
+    var b = $('box'); b.classList.add('shake'); sfx.rattle(); $('shakeBtn').disabled = true; $('s-kuji').classList.add('drawing');
+    setTimeout(function () { b.classList.remove('shake'); b.classList.add('out'); sfx.taiko(); }, 1500);
+    setTimeout(function () { st.drawn = 1; save(); showResult(); }, 3000);
+  }
+  function showResult() {
+    show('s-res');
+    requestAnimationFrame(function () { $('slip').classList.add('show'); });
+    setTimeout(function () { confetti(110); sfx.bell(); }, 1150);
+    setTimeout(function () { $('toPrize').classList.add('show'); }, (2.2 + D.items.length * .18) * 1000);
+  }
+  $('toPrize').addEventListener('click', function (e) { if (e.target.closest('#saveCard1')) return; show('s-prize'); if (st.won) showChoice(true); else initScratch(); });
+
+  /* 4 お年玉スクラッチくじ
+     早見表：吉3つ＝1,000円／4つ＝1,500円／5つ＝2,000円／6つ＝5,000円（大当たり）を全員に見せる。
+     実際に出る吉の数は、その人の金額ぶん（NEED）まで。届いたあとは「あと1つで次の金額！」のリーチで盛り上げ、
+     ハズレ3回でおしまい。ハズレはNEEDに届く前は多くても1回（＝必ずその人の金額まで行き、リーチ中に最低2回はけずれる）。 */
+  var TIERS = { 3: 1000, 4: 1500, 5: 2000, 6: 5000 };
+  var NEED = D.prize >= 5000 ? 6 : D.prize >= 2000 ? 5 : D.prize >= 1500 ? 4 : 3;
+  $('amount').textContent = yen(D.prize); $('bAmt').textContent = yen(D.prize);
+  function drawLadder(el, n) {
+    var h = '';
+    for (var i = 1; i <= 6; i++) {
+      var t = TIERS[i], got = t && n >= i && !(TIERS[i + 1] && n >= i + 1);
+      h += '<div class="sl' + (i === 6 ? ' top' : '') + (got ? ' got' : '') + '"><i class="cn' + (i <= n ? ' on' : '') + '">吉</i><span class="am">' + (t ? '<b>' + yen(t) + '</b>' + (i === 6 ? '' : '円') : '') + '</span></div>';
+    }
+    el.innerHTML = h;
+  }
+  function nextTier(n) { for (var i = n + 1; i <= 6; i++) if (TIERS[i]) return i; return 0; }
+  function curAmt(n) { var a = 0; for (var i = 3; i <= n; i++) a = TIERS[i]; return a; }
+  var hits = 0, miss = 0, scratchStarted = false, won = false, over = false, itohoUsed = false;
+  function toast(html, ms) { var t = $('toast'); t.innerHTML = html; t.hidden = false; t.style.animation = 'none'; t.offsetWidth; t.style.animation = ''; clearTimeout(toast.k); toast.k = setTimeout(function () { t.hidden = true; }, ms || 1500); }
+  function drawStatus(pop) {
+    drawLadder($('ladder'), hits);
+    var nx = nextTier(hits), r = $('reach');
+    $('now').innerHTML = hits >= 3 ? 'いま<b>' + yen(curAmt(hits)) + '</b>円 確定！' : 'あと<b>' + (3 - hits) + '</b>つで 1,000円';
+    if (hits >= 3 && nx) {
+      r.hidden = false;
+      r.innerHTML = (miss >= 2 ? '<em>ラストチャンス！</em>' : '<em>リーチ！</em>') + 'あと1つで<b>' + yen(TIERS[nx]) + '</b>円！';
+      $('scard').classList.add('reaching');
+      if (pop) { r.classList.remove('pop'); r.offsetWidth; r.classList.add('pop'); }
+    } else if (hits < 3 && miss >= 2) {
+      r.hidden = false; r.innerHTML = '<em>ラストチャンス！</em>次がハズレだとおしまい'; $('scard').classList.remove('reaching');
+    } else { r.hidden = true; }
+  }
+  function initScratch() {
+    if (scratchStarted) return; scratchStarted = true;
+    drawStatus(false);
+    var g = $('sgrid'); g.innerHTML = '';
+    for (var i = 0; i < 9; i++) {
+      var c = document.createElement('div'); c.className = 'cell'; c.innerHTML = '<div class="sym"></div><canvas></canvas>'; g.appendChild(c); setupCell(c);
+    }
+  }
+  function decide(c) {
+    if (c.dataset.v) return c.dataset.v;
+    var all = [].slice.call(document.querySelectorAll('.cell'));
+    var undecided = all.filter(function (x) { return !x.dataset.v && x !== c; }).length;
+    var pendCoin = all.filter(function (x) { return x.dataset.v === 'coin' && !x.classList.contains('done'); }).length;
+    var pendX = all.filter(function (x) { return x.dataset.v === 'x' && !x.classList.contains('done'); }).length;
+    var still = NEED - hits - pendCoin; // その人の金額まで、まだ要る「吉」の数
+    var v;
+    if (still <= 0) v = 'x'; // 金額に届いたら、あとはハズレ（リーチでドキドキさせる）
+    else if (miss + pendX < 1 && undecided >= still && Math.random() < 0.35) v = 'x'; // 届く前のハズレは多くても1回（リーチ中に最低2回はけずれる）
+    else v = 'coin';
+    c.dataset.v = v;
+    c.querySelector('.sym').innerHTML = v === 'coin' ? '<div class="coin">吉</div>' : '<div class="x">×</div>';
+    return v;
+  }
+  function setupCell(c) {
+    var cv = c.querySelector('canvas'), ctx, w, h, moved = 0, down = false;
+    function paint() {
+      var r = c.getBoundingClientRect(); var d = Math.min(2, devicePixelRatio || 1); w = r.width; h = r.height;
+      cv.width = w * d; cv.height = h * d; ctx = cv.getContext('2d'); ctx.setTransform(d, 0, 0, d, 0, 0);
+      var gr = ctx.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#c9c9c9'); gr.addColorStop(.45, '#f4f4f4'); gr.addColorStop(.55, '#dadada'); gr.addColorStop(1, '#b9b9b9');
+      ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+      for (var i = 0; i < 160; i++) { ctx.fillStyle = 'rgba(255,255,255,' + Math.random() * .5 + ')'; ctx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5); }
+      ctx.fillStyle = 'rgba(90,90,90,.55)'; ctx.font = '400 13px "Mochiy Pop One", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('けずる', w / 2, h / 2 + 5);
+      ctx.globalCompositeOperation = 'destination-out';
+    }
+    paint();
+    function at(e) { var r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    function scratch(x, y) { ctx.beginPath(); ctx.arc(x, y, Math.max(16, w * .17), 0, 6.283); ctx.fill(); if (++moved % 6 === 0) check(); }
+    function check() {
+      var d = ctx.getImageData(0, 0, cv.width, cv.height).data, n = 0, t = 0;
+      for (var i = 3; i < d.length; i += 64) { t++; if (d[i] < 20) n++; }
+      if (n / t > .42) reveal(c);
+    }
+    cv.addEventListener('pointerdown', function (e) { if (over || c.classList.contains('done')) return; down = true; cv.setPointerCapture(e.pointerId); decide(c); var p = at(e); scratch(p[0], p[1]); });
+    cv.addEventListener('pointermove', function (e) { if (!down || over) return; var p = at(e); scratch(p[0], p[1]); });
+    cv.addEventListener('pointerup', function () { down = false; if (!over) check(); });
+    cv.addEventListener('pointercancel', function () { down = false; });
+  }
+  function reveal(c) {
+    if (c.classList.contains('done') || over) return;
+    var v = decide(c); c.classList.add('done', v === 'coin' ? 'hit' : 'miss');
+    if (v === 'coin') {
+      hits++; sfx.pop(); if (navigator.vibrate) navigator.vibrate(25);
+      if (TIERS[hits]) { setTimeout(sfx.bell, 120); toast('<b>' + yen(TIERS[hits]) + '円</b>' + (hits === 6 ? '大当たり！！' : '確定！'), 1300); }
+      drawStatus(true);
+      if (hits >= 6) return end();
+    } else {
+      miss++; [].forEach.call($('missDots').children, function (d, i) { d.classList.toggle('on', i < miss); }); tone(160, 0, .25, .12, 'square');
+      if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+      if (miss >= 3) return end();
+      if (hits >= 3) toast('おしい…！<br>まだチャンスあり', 1100);
+      drawStatus(true);
+    }
+  }
+  $('itoho').addEventListener('click', function () {
+    if (itohoUsed || over) return; itohoUsed = true; this.disabled = true;
+    var pendCoin = [].filter.call(document.querySelectorAll('.cell'), function (x) { return x.dataset.v === 'coin' && !x.classList.contains('done'); }).length;
+    if (hits + pendCoin >= NEED) { // 金額に届いたあとは「まさかの不発」（ネタ）
+      this.innerHTML = 'まさかの不発…！<small>' + D.fromName + '砲、ここで弾切れ。ごめん！</small>';
+      tone(220, 0, .18, .12, 'sawtooth'); tone(140, .16, .4, .12, 'sawtooth'); toast('<b>不発…！</b>ごめん！', 1500); return;
+    }
+    var c = [].filter.call(document.querySelectorAll('.cell'), function (x) { return !x.dataset.v; })[0]
+      || [].filter.call(document.querySelectorAll('.cell'), function (x) { return !x.classList.contains('done'); })[0];
+    if (!c) return;
+    c.dataset.v = 'coin'; c.querySelector('.sym').innerHTML = '<div class="coin">吉</div>'; reveal(c);
+  });
+  function end() {
+    over = true; won = true; st.won = 1; save();
+    $('scard').classList.remove('reaching'); $('scard').classList.add('over'); $('reach').hidden = true;
+    var nx = nextTier(NEED), jp = NEED >= 6;
+    $('bWord').textContent = jp ? '大当たり！！' : 'あたり！';
+    $('bSub').innerHTML = jp ? '6つ全部そろいました！' : 'あと1つで<b>' + yen(TIERS[nx]) + '円</b>でした！おしい！';
+    $('burst').classList.toggle('jackpot', jp);
+    setTimeout(function () { $('toast').hidden = true; $('burst').hidden = false; confetti(jp ? 260 : 170); sfx.taiko(); setTimeout(sfx.bell, 250); }, 900);
+    var go = function () { $('burst').hidden = true; showChoice(false); };
+    $('burst').onclick = go; setTimeout(function () { if (!$('burst').hidden) go(); }, 5200);
+  }
+  function showChoice(quick) {
+    $('scard').hidden = true; $('shint').hidden = true;
+    drawLadder($('hits2'), NEED);
+    $('prizeBox').hidden = false; if (!quick) { $('prizeBox').classList.add('fade-in'); confetti(80); }
+    scrollTo(0, 0);
+  }
+
+  var ALL = D.products.map(function (p) { return { k: p.id, kind: 'item', cat: p.cat, name: p.name, note: p.note, img: p.img }; })
+    .concat(D.gifts.map(function (g) { return { k: g.id, kind: 'gift', cat: 'PayPay', name: g.name, note: g.note, cls: g.cls, label: g.label }; }));
+  var CATS = ['すべて'].concat(ALL.map(function (x) { return x.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+  var cur = 'すべて';
+  function drawChips() { $('chips').innerHTML = CATS.map(function (c) { return '<button class="chip' + (c === cur ? ' on' : '') + '" data-c="' + c + '">' + c + '</button>'; }).join(''); }
+  function card(x, i) {
+    var im = x.kind === 'item' ? '<div class="im"><img src="' + x.img + '" alt="" loading="lazy"></div>' : '<div class="im">' + x.label + '</div>';
+    return '<div class="pc ' + (x.kind === 'gift' ? 'gift ' + x.cls : '') + '" data-k="' + x.k + '" style="animation-delay:' + Math.min(i, 10) * .04 + 's">' + im + '<span class="tag">' + x.cat + '</span><span class="nm">' + x.name + '</span><span class="nt">' + x.note + '</span></div>';
+  }
+  function drawGrid() { var list = ALL.filter(function (x) { return cur === 'すべて' || x.cat === cur; }); $('grid').innerHTML = list.map(card).join(''); }
+  $('chips').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (!b) return; cur = b.getAttribute('data-c'); drawChips(); drawGrid(); });
+  drawChips(); drawGrid();
+
+  var picked = null;
+  $('grid').addEventListener('click', function (e) {
+    var c = e.target.closest('.pc'); if (!c) return;
+    picked = ALL.filter(function (x) { return x.k === c.getAttribute('data-k'); })[0];
+    [].forEach.call(document.querySelectorAll('.pc'), function (n) { n.classList.toggle('sel', n === c); });
+    $('pick').innerHTML = (picked.kind === 'item' ? '<div class="im"><img src="' + picked.img + '" alt=""></div>' : '<div class="im ' + picked.cls + '" style="background:' + getComputedStyle(c.querySelector('.im')).backgroundImage + '">' + picked.label + '</div>') + '<div><b>' + picked.name + '</b><small>' + yen(D.prize) + '円相当のお年玉</small></div>';
+    var item = picked.kind === 'item';
+    $('addr').hidden = !item; // 商品は、お届け先をこのページで入れてもらう（郵便番号で住所が自動で入る）
+    $('sheetMsg').textContent = item ? 'お届け先を入れてください。' + D.fromName + 'から、値段の分からないギフトとしてお家にお送りします。' : (picked.k === 'meal' ? '次にお会いしたときに、' + yen(D.prize) + '円ぶんごちそうします。' : 'PayPayの受け取りリンクを、' + D.fromName + 'からLINEでお送りします。開いて「受け取る」を押すだけで、' + yen(D.prize) + '円がPayPayに入ります。');
+    $('err').textContent = '';
+    $('sheet').classList.add('show'); $('veil').classList.add('show');
+  });
+  function closeSheet() { $('sheet').classList.remove('show'); $('veil').classList.remove('show'); }
+  $('cancel').addEventListener('click', closeSheet); $('veil').addEventListener('click', closeSheet);
+
+  /* 郵便番号 → 住所（zipcloud） */
+  $('f_zip').addEventListener('input', function () {
+    var z = this.value.replace(/[^\d]/g, ''); if (z.length !== 7) return;
+    var cb = 'zc' + Date.now(); window[cb] = function (r) { delete window[cb]; if (r && r.results && r.results[0]) { var a = r.results[0]; if (!$('f_addr').value) $('f_addr').value = a.address1 + a.address2 + a.address3; $('zipNote').textContent = '住所を入れました。番地を続けて入れてください'; } };
+    var s = document.createElement('script'); s.src = 'https://zipcloud.ibsnet.co.jp/api/search?zipcode=' + z + '&callback=' + cb; document.body.appendChild(s);
+  });
+
+  $('addr').addEventListener('input', function () { $('err').textContent = ''; });
+  $('decide').addEventListener('click', function () {
+    var item = picked.kind === 'item', body = { type: 'choice', k: picked.k };
+    if (item) {
+      var zen = function (v) { return v.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); }).replace(/[‐－―ー−]/g, '-'); };
+      var a = { name: $('f_name').value.trim(), zip: zen($('f_zip').value.trim()), address: ($('f_addr').value + ' ' + $('f_bld').value).trim(), tel: zen($('f_tel').value.trim()) };
+      if (!a.name || !a.address || a.address.length < 6 || !/^\d{3}-?\d{4}$/.test(a.zip.replace(/[^\d-]/g, '')) || a.tel.replace(/[^\d]/g, '').length < 10) { $('err').textContent = 'お名前・郵便番号・住所・電話番号を入れてください'; return; }
+      a.zip = a.zip.replace(/[^\d-]/g, ''); body.addr = a;
+    }
+    var done = function () { st.choice = { name: picked.name, kind: picked.kind, k: picked.k }; save(); closeSheet(); finish(); };
+    if (D.demo || !D.api) { setTimeout(done, 400); return; }
+    $('decide').disabled = true; $('decide').textContent = '送信中…';
+    api('e', body).then(function (j) { if (!j.ok) throw (j.message || 0); done(); })
+      .catch(function (m) { $('err').textContent = typeof m === 'string' ? m : '送れませんでした。電波のよいところでもう一度押してください'; })
+      .then(function () { $('decide').disabled = false; $('decide').textContent = 'これに決める'; });
+  });
+
+  function finish() {
+    var c = st.choice;
+    /* 選んだ景品の写真（PayPayはカード）に赤いチェック。見つからなければチェックだけ */
+    var x = ALL.filter(function (a) { return a.k === c.k; })[0], dp = $('donePick'), ok = dp.querySelector('.ok').outerHTML;
+    if (x && x.kind === 'item') { dp.className = 'dpick'; dp.innerHTML = '<img src="' + x.img + '" alt="">' + ok; }
+    else if (x) { dp.className = 'dpick gift ' + x.cls; dp.innerHTML = '<div class="im">' + x.label + '</div>' + ok; }
+    else { dp.className = 'dpick plain'; dp.innerHTML = ok; }
+    $('doneName').textContent = c.name; $('doneTitle').textContent = 'に決まりました！';
+    $('doneText').textContent = c.kind === 'item' ? D.fromName + 'から、ギフトとして\nお家にお届けします。\n届くまで、少しだけお待ちください。' : (c.k === 'meal' ? '次にお会いできるのを楽しみにしています。' : 'PayPayの受け取りリンクを、' + D.fromName + 'からLINEでお送りします。開いて「受け取る」を押すだけで、' + yen(D.prize) + '円がPayPayに入ります。');
+    $('doneText').style.whiteSpace = 'pre-line';
+    var reply = D.family ? 'おみくじ大吉だった！お年玉は「' + c.name + '」にしたよ。ありがとう！' : 'おみくじ、大吉でした！お年玉は「' + c.name + '」にしました。ありがとうございます！';
+    $('toLine').href = 'https://line.me/R/msg/text/?' + encodeURIComponent(reply);
+    if (D.demo) $('doneText').textContent += '\n\n（デモなので、どこにも送られていません。本番ではここで伊藤さんのLINEに知らせが届きます）';
+    track(c);
+    show('s-done'); confetti(90); sfx.bell();
+  }
+  $('seeAgain').addEventListener('click', function () { show('s-res'); $('slip').classList.add('show'); $('toPrize').classList.add('show'); $('toPrize').hidden = true; });
+
+  /* 2回目以降に開いたとき：続きから */
+
+  /* お届けの状況（受付→手配→発送／PayPayは受付→送付）。本番は受付に聞く。下見は「受付」まで */
+  function track(c) {
+    var steps = c.kind === 'item' ? [['chosen', '受け付けました'], ['ordered', '手配しました'], ['shipped', '発送しました']] : [['chosen', '受け付けました'], ['sent', 'PayPayのリンクを送りました']];
+    var draw = function (stage, at) {
+      var k = 0; steps.forEach(function (s, i) { if (s[0] === stage) k = i; });
+      var md = function (iso) { if (!iso) return ''; var d = new Date(iso); return (d.getMonth() + 1) + '/' + d.getDate(); };
+      $('track').innerHTML = '<div class="tl">お届けの状況</div><ol>' + steps.map(function (s, i) { return '<li class="' + (i <= k ? 'y' : '') + '"><span>' + s[1] + '</span><small>' + (i <= k ? md(at[s[0]]) : '') + '</small></li>'; }).join('') + '</ol>';
+      $('track').hidden = false;
+    };
+    if (D.demo || !D.api) { draw('chosen', { chosen: new Date().toISOString() }); return; }
+    api('s', {}).then(function (j) { if (j.ok && j.stage) draw(j.stage, j.at || {}); }).catch(function () {});
+  }
+
+  /* 運勢カード：待ち受けサイズ（1080×1920）の画像にして、長押し保存か「保存・共有」 */
+  function cardImage() {
+    var W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d'), M = '"Shippori Mincho B1", serif', G = '"Zen Kaku Gothic New", sans-serif';
+    var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#fbf6ea'); bg.addColorStop(1, '#f1e6cf'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#c8102e'; g.lineWidth = 10; g.strokeRect(46, 46, W - 92, H - 92);
+    g.strokeStyle = '#b98f3c'; g.lineWidth = 3; g.strokeRect(70, 70, W - 140, H - 140);
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#b98f3c'; g.font = '700 34px ' + G; g.fillText('2 0 2 7　お み く じ', W / 2, 190);
+    g.fillStyle = '#6b5a48'; g.font = '700 40px ' + M; g.fillText(D.no || '', W / 2, 256);
+    g.fillStyle = '#2a1c12'; g.font = '800 50px ' + M; g.fillText(D.to + '　2027年の運勢', W / 2, 350);
+    g.fillStyle = '#c8102e'; g.font = '800 250px ' + M; g.fillText(D.rank, W / 2 - 40, 640);
+    g.beginPath(); g.arc(W / 2 + 255, 560, 62, 0, 6.283); g.fillStyle = '#c8102e'; g.fill();
+    g.fillStyle = '#fff'; g.font = '800 70px ' + M; g.fillText('吉', W / 2 + 255, 585);
+    g.strokeStyle = '#e7dcc4'; g.lineWidth = 2; g.beginPath(); g.moveTo(140, 720); g.lineTo(W - 140, 720); g.stroke();
+    var y = 800, wrap = function (t, max) { var out = [], line = ''; Array.from(t).forEach(function (ch) { if (g.measureText(line + ch).width > max) { out.push(line); line = ch; } else line += ch; }); if (line) out.push(line); return out; };
+    D.items.forEach(function (it) {
+      g.textAlign = 'left';
+      g.fillStyle = '#c8102e'; g.beginPath(); if (g.roundRect) g.roundRect(140, y - 44, 190, 62, 31); else g.rect(140, y - 44, 190, 62); g.fill();
+      g.fillStyle = '#fff'; g.font = '700 32px ' + G; g.textAlign = 'center'; g.fillText(it[0], 235, y - 2);
+      g.textAlign = 'left'; g.fillStyle = '#2a1c12'; g.font = '700 38px ' + M;
+      var ls = wrap(it[1], W - 140 - 370); ls.forEach(function (l, i) { g.fillText(l, 370, y + i * 52); });
+      y += Math.max(1, ls.length) * 52 + 58;
+    });
+    g.strokeStyle = '#e7dcc4'; g.beginPath(); g.moveTo(140, y - 10); g.lineTo(W - 140, y - 10); g.stroke();
+    g.textAlign = 'center'; g.fillStyle = '#b98f3c'; g.font = '700 30px ' + G; g.fillText(D.fromLabel || '', W / 2, y + 58);
+    g.fillStyle = '#2a1c12'; g.font = '700 42px ' + M; wrap(D.note, W - 300).forEach(function (l, i) { g.fillText(l, W / 2, y + 124 + i * 58); });
+    g.fillStyle = '#b98f3c'; g.font = '500 28px ' + M; g.fillText('from ' + (D.fromEn || ''), W / 2, H - 120);
+    return c;
+  }
+  var cardBlob = null;
+  function openCard() {
+    var txt = [D.to, D.rank, D.no, D.note, D.fromLabel, '2027おみくじの運勢年吉from'].concat(D.items.map(function (x) { return x.join(''); })).join('');
+    var fonts = document.fonts ? Promise.all(['800 60px "Shippori Mincho B1"', '700 60px "Shippori Mincho B1"', '500 60px "Shippori Mincho B1"', '700 30px "Zen Kaku Gothic New"'].map(function (f) { return document.fonts.load(f, txt).catch(function () {}); })) : Promise.resolve();
+    fonts.then(function () {
+      var c = cardImage();
+      $('cardImg').src = c.toDataURL('image/png');
+      $('cardV').hidden = false;
+      c.toBlob(function (b) {
+        cardBlob = b;
+        try { var f = new File([b], 'omikuji-2027.png', { type: 'image/png' }); $('cardShare').hidden = !(navigator.canShare && navigator.canShare({ files: [f] })); } catch (e) { $('cardShare').hidden = true; }
+      }, 'image/png');
+    });
+  }
+  $('saveCard1').addEventListener('click', openCard); $('saveCard2').addEventListener('click', openCard);
+  $('cardClose').addEventListener('click', function () { $('cardV').hidden = true; });
+  $('cardShare').addEventListener('click', function () { if (!cardBlob) return; var f = new File([cardBlob], 'omikuji-2027.png', { type: 'image/png' }); navigator.share({ files: [f] }).catch(function () {}); });
+
+  if (st.choice) { finish(); }
+  else if (st.drawn) { showResult(); }
+}
+(function () {
+  if (!ENC) { APP(); return; }
+  var lock = function () { document.getElementById('lock').hidden = false; };
+  var LK = 'omikuji-2027-key-' + ENC.id, m = /[#&]k=([A-Za-z0-9_-]{40,})/.exec(location.hash), k = m ? m[1] : null;
+  try { if (k) localStorage.setItem(LK, k); else k = localStorage.getItem(LK); } catch (e) {}
+  if (!k || !window.crypto || !crypto.subtle || !window.TextDecoder) { lock(); return; }
+  var bin = function (s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var r = atob(s), u = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; };
+  crypto.subtle.importKey('raw', bin(k), 'AES-GCM', false, ['decrypt'])
+    .then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: bin(ENC.iv) }, key, bin(ENC.ct)); })
+    .then(function (buf) { D = JSON.parse(new TextDecoder().decode(buf)); APP(); })
+    .catch(function () { try { localStorage.removeItem(LK); } catch (e) {} lock(); });
+})();
+</script>
+</body>
+</html>
