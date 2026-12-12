@@ -172,13 +172,13 @@ table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;f
 @media(max-width:560px){.ask{grid-template-columns:1fr;gap:8px;padding:14px}.panel{padding:18px 14px}}
 footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-height:1.8}
 /* このボード用 */
-.players5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:18px}
+.players5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 .pl{display:flex;flex-direction:column}
 .pl .tag2{align-self:flex-start;font-size:11px;font-weight:700;border-radius:6px;padding:0 7px;margin-bottom:6px}
 .tag2.real{background:var(--navy);color:#fff}.tag2.free{background:var(--okbg);color:var(--ok)}.tag2.paid{background:var(--bluebg);color:var(--blue)}
 .pl small{flex:1}
 .pl.realpl{border-color:#c9d3df;background:#f6f8fb}
-@media(max-width:1100px){.players5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.players5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.players5{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.players5{grid-template-columns:1fr}}
 table.res{min-width:760px}
@@ -251,12 +251,12 @@ table.capt{min-width:560px}
     <p class="lead"><b>結論：1分40秒の録音だけで、本人の声で台本を読む音声ができました。</b>読み間違いは0か所。費用は<b>月200本でも月約1,000〜3,700円</b>（ElevenLabs）で、<b>無料の方法でもほぼ同じ質</b>が出ました。</p>
     <div class="kpis">
       <div class="kpi"><span>必要だった録音</span><b class="num">1分40秒</b><small>マイク＋静かな部屋。文字起こしは不要</small></div>
-      <div class="kpi"><span>読み間違い（7セリフ）</span><b class="num">0か所</b><small>文字起こしAIで台本と照合（速い版のみ2か所くずれ）</small></div>
+      <div class="kpi"><span>読み間違い（7セリフ）</span><b class="num">0か所</b><small>無料版・有料の高品質版（v4）。文字起こしAIで台本と照合</small></div>
       <div class="kpi"><span>録音データ 月200本の費用</span><b class="num">約1,000円〜</b><small>AIコールで流す音声ファイルを月200本作る場合（03）</small></div>
       <div class="kpi dark"><span>次の一歩</span><b>アポインター1名で同じ検証</b><small>本人の同意書をもらってから録音</small></div>
     </div>
     <div class="status">
-      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>声クローンの検証</b><small>4種類で作って聞き比べ（01・02）</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>声クローンの検証</b><small>無料2種類・有料3種類で聞き比べ（01・02）</small></div></div>
       <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>費用</b><small>実際に使ったクレジットで試算（03・04）</small></div></div>
       <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>かけ放題の回線</b><small>Zoom Phoneを調査（05）</small></div></div>
       <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/></svg></span><div><b>アポインターの録音・同意</b><small>これから（06）</small></div></div>
@@ -269,14 +269,15 @@ table.capt{min-width:560px}
 <section class="frame">
   <p class="flabel"><b>01</b>　聞き比べ（同じ台本・7セリフ）</p>
   <div class="panel">
-    <h2>まず「00 本物」を聞いてから、01〜04を聞いてください</h2>
-    <p class="lead">台本は「お忙しいところ、失礼いたします。わたくし、株式会社アイステーションの、伊藤と申します。」から始まるAIコール用の7セリフ（282文字）です。</p>
+    <h2>まず「00 本物」を聞いてから、01〜05を聞いてください</h2>
+    <p class="lead">台本は「お忙しいところ、失礼いたします。わたくし、株式会社アイステーションの、伊藤と申します。」から始まるAIコール用の7セリフ（282文字）です。<br><b>01・02＝無料（Macの中だけ）／03〜05＝ElevenLabsの有料プラン（Starter・月6ドル）でAPIから作成</b>。</p>
     <div class="players5">
       <div class="pl realpl"><span class="tag2 real">本物</span><b>00　伊藤の録音そのもの</b><small>お手本に使った録音の1本（同じ台本の前半を読んだもの）</small><audio controls preload="none" src="audio/00_real.m4a"></audio></div>
       <div class="pl"><span class="tag2 free">無料</span><b>01　Irodori（お手本だけ）</b><small>Macの中だけで作成。声のデータを外に出さない</small><audio controls preload="none" src="audio/01_irodori.m4a"></audio></div>
       <div class="pl"><span class="tag2 free">無料</span><b>02　Irodori（話し方も指示）</b><small>「電話で丁寧に営業」と指示を追加</small><audio controls preload="none" src="audio/02_irodori_tone.m4a"></audio></div>
-      <div class="pl"><span class="tag2 paid">ElevenLabs</span><b>03　高品質版（v4）</b><small>前もって音声ファイルを作る用</small><audio controls preload="none" src="audio/03_eleven_v4.m4a"></audio></div>
-      <div class="pl"><span class="tag2 paid">ElevenLabs</span><b>04　速い版（flash）</b><small>通話中にその場でしゃべらせる用</small><audio controls preload="none" src="audio/04_eleven_flash.m4a"></audio></div>
+      <div class="pl"><span class="tag2 paid">有料 ElevenLabs</span><b>03　高品質版（v4）</b><small>最新モデル。前もって音声ファイルを作る用</small><audio controls preload="none" src="audio/03_eleven_v4.m4a"></audio></div>
+      <div class="pl"><span class="tag2 paid">有料 ElevenLabs</span><b>04　速い版（flash）</b><small>通話中にその場でしゃべらせる用</small><audio controls preload="none" src="audio/04_eleven_flash.m4a"></audio></div>
+      <div class="pl"><span class="tag2 paid">有料 ElevenLabs</span><b>05　多言語版（multilingual v2）</b><small>声クローンでよく使われてきた定番モデル</small><audio controls preload="none" src="audio/05_eleven_v2.m4a"></audio></div>
     </div>
   </div>
 </section>
@@ -285,7 +286,7 @@ table.capt{min-width:560px}
 <section class="frame">
   <p class="flabel"><b>02</b>　結果（数字で確かめたこと）</p>
   <div class="panel">
-    <h2>読み間違いはほぼゼロ。声の高さは無料版がいちばん本物に近い</h2>
+    <h2>読み間違いゼロは「無料版」と「有料の高品質版（v4）」。声の高さは無料版がいちばん近い</h2>
     <p class="lead">耳で聞くだけでなく、<b>文字起こしAIで「台本どおりに読めたか」</b>と、<b>声の高さ</b>（本物との差）を測りました。</p>
     <div class="tbl cards">
       <table class="cmp res">
@@ -293,8 +294,9 @@ table.capt{min-width:560px}
         <tbody>
           <tr><th class="lab">01 Irodori</th><td data-label="読み間違い"><span class="v"><span class="good">0か所</span></span></td><td data-label="声の高さ（本物 126Hz）"><span class="v"><span class="num">123Hz</span>（ほぼ同じ）</span></td><td data-label="1回（7セリフ）の費用"><span class="v"><b class="num">0円</b>（Macで約4〜5分）</span></td><td data-label="ひとこと"><span class="v">声の高さがいちばん近い。作るのに少し時間がかかる</span></td></tr>
           <tr><th class="lab">02 Irodori＋指示</th><td data-label="読み間違い"><span class="v"><span class="good">0か所</span></span></td><td data-label="声の高さ（本物 126Hz）"><span class="v"><span class="num">122Hz</span>（ほぼ同じ）</span></td><td data-label="1回（7セリフ）の費用"><span class="v"><b class="num">0円</b>（Macで約4〜5分）</span></td><td data-label="ひとこと"><span class="v">「電話で丁寧に営業」と話し方を指示した版</span></td></tr>
-          <tr><th class="lab">03 ElevenLabs v4</th><td data-label="読み間違い"><span class="v"><span class="good">0か所</span></span></td><td data-label="声の高さ（本物 126Hz）"><span class="v"><span class="hi">148Hz</span>（高め）</span></td><td data-label="1回（7セリフ）の費用"><span class="v"><b class="num">113</b>クレジット（約4円）</span></td><td data-label="ひとこと"><span class="v">抑揚が大きく明るい。本物より少し高く聞こえる</span></td></tr>
-          <tr><th class="lab">04 ElevenLabs flash</th><td data-label="読み間違い"><span class="v"><span class="hi">2か所くずれ気味</span><br><small class="hint">「失礼いたします」が聞き取れず</small></span></td><td data-label="声の高さ（本物 126Hz）"><span class="v"><span class="num">117Hz</span>（ほぼ同じ）</span></td><td data-label="1回（7セリフ）の費用"><span class="v"><b class="num">56</b>クレジット（約2円）</span></td><td data-label="ひとこと"><span class="v">通話中のリアルタイム用。発音が少し粗い</span></td></tr>
+          <tr><th class="lab">03 有料 v4</th><td data-label="読み間違い"><span class="v"><span class="good">0か所</span></span></td><td data-label="声の高さ（本物 126Hz）"><span class="v"><span class="hi">148Hz</span>（高め）</span></td><td data-label="1回（7セリフ）の費用"><span class="v"><b class="num">113</b>クレジット（約4円）</span></td><td data-label="ひとこと"><span class="v">抑揚が大きく明るい。本物より少し高く聞こえる</span></td></tr>
+          <tr><th class="lab">04 有料 flash</th><td data-label="読み間違い"><span class="v"><span class="hi">2か所くずれ気味</span><br><small class="hint">「失礼いたします」が聞き取れず</small></span></td><td data-label="声の高さ（本物 126Hz）"><span class="v"><span class="num">117Hz</span>（ほぼ同じ）</span></td><td data-label="1回（7セリフ）の費用"><span class="v"><b class="num">56</b>クレジット（約2円）</span></td><td data-label="ひとこと"><span class="v">通話中のリアルタイム用。発音が少し粗い</span></td></tr>
+          <tr><th class="lab">05 有料 v2</th><td data-label="読み間違い"><span class="v"><span class="hi">4か所くずれ気味</span><br><small class="hint">「株式会社」「承知」「失礼」など</small></span></td><td data-label="声の高さ（本物 126Hz）"><span class="v"><span class="num">115Hz</span>（少し低め）</span></td><td data-label="1回（7セリフ）の費用"><span class="v"><b class="num">113</b>クレジット（約4円）</span></td><td data-label="ひとこと"><span class="v">落ち着いた声。発音のはっきりさはv4が上</span></td></tr>
         </tbody>
       </table>
     </div>
