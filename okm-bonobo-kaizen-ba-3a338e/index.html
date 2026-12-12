@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>bonobo LP 改善案 ビフォーアフター</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f3f4f6;--dot:#d7dae0;--panel:#fff;--line:#e4e7ec;--line2:#eef0f3;
+  --ink:#101828;--sub:#475467;--muted:#98a2b3;
+  --navy:#17314c;--teal:#1fa5a3;--tealbg:#e6f6f5;--blue:#2563eb;--ok:#0f9d58;--okbg:#e8f6ee;--wait:#b54708;--waitbg:#fef3e2;--off:#b42318;--offbg:#fdecea;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.num,.kpi b,.badge{font-family:Inter,"Noto Sans JP",sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+
+/* 上の帯 */
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);min-width:0}
+.crumb .logo{width:22px;height:22px;border-radius:6px;background:var(--navy);display:grid;place-items:center;flex:none}
+.crumb .logo svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
+.crumb b{color:var(--ink);font-weight:700}
+.chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.chip.ok i{background:var(--ok)}.chip.wait i{background:#f79009}
+
+.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 56px}
+.frame{margin-top:30px}
+.frame:first-child{margin-top:4px}
+.flabel{font-size:12px;color:var(--muted);font-weight:500;margin:0 0 8px 2px;letter-spacing:.02em}
+.flabel b{color:var(--sub);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:24px}
+h1{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.35;font-weight:700;letter-spacing:.01em}
+h2{margin:0;font-size:18px;font-weight:700}
+.lead{margin:6px 0 0;color:var(--sub)}
+.hint{font-size:12px;color:var(--muted)}
+
+/* 概要 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.kpi span{display:block;font-size:12px;color:var(--sub)}
+.kpi b{display:block;font-size:24px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+.kpi b .to{display:inline;font-size:15px;color:var(--muted);font-weight:600;margin:0 4px}
+.kpi small{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.kpi.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpi.dark span,.kpi.dark small{color:#c7d2df}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.st{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.st .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
+.st .ic svg{width:12px;height:12px;fill:none;stroke-width:2.6}
+.st.ok .ic{background:var(--okbg)}.st.ok .ic svg{stroke:var(--ok)}
+.st.wait .ic{background:var(--waitbg)}.st.wait .ic svg{stroke:var(--wait)}
+.st b{display:block;font-size:13px}
+.st small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:13px;font-weight:600;color:var(--navy);border:1px solid #bfd3ea;background:#eef4fb;border-radius:8px;padding:6px 12px}
+.links a svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.4}
+@media(max-width:900px){.kpis,.status{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.kpis,.status{grid-template-columns:1fr}}
+
+/* ビフォーアフターの共通部品 */
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:8px;font-family:Inter,"Noto Sans JP",sans-serif}
+.tag.b{background:#f2f4f7;color:var(--sub)}
+.tag.a{background:var(--tealbg);color:#117a78}
+.shot{display:block;text-decoration:none;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 8px 20px -14px rgba(16,24,40,.45)}
+.shot img{width:100%}
+.browser .bar{height:24px;background:#f2f4f7;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:5px;padding:0 10px;font-size:11px;color:var(--muted)}
+.browser .bar i{width:8px;height:8px;border-radius:50%;background:#d0d5dd}
+.browser .bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 01 ファーストビュー */
+.fv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:18px}
+.fv h3{margin:0 0 10px;font-size:15px}
+.pcpair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.pcpair .shot+.shot{margin-top:12px}
+.sppair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:520px}
+.phone{position:relative;border-radius:24px;background:#0b1220;padding:6px;box-shadow:0 12px 24px -14px rgba(16,24,40,.55)}
+.phone a{display:block;border-radius:18px;overflow:hidden;background:#fff}
+.note{font-size:12.5px;color:var(--sub);margin:12px 0 0;line-height:1.65}
+.note b{color:var(--ink)}
+.fvwrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;margin-top:18px;align-items:start}
+@media(max-width:1000px){.fvwrap{grid-template-columns:1fr}}
+
+/* 02 場所ごと */
+.cmp{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;padding:24px 0;border-top:1px solid var(--line2)}
+.cmp:first-of-type{border-top:0;padding-top:6px}
+.cmp .txt{position:sticky;top:64px;align-self:start}
+.cmp .n{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 12.5px Inter,sans-serif}
+.cmp h3{margin:10px 0 8px;font-size:16px;line-height:1.45}
+.cmp ul{margin:0;padding:0;list-style:none}
+.cmp li{position:relative;padding:0 0 8px 18px;font-size:13px;color:var(--sub);line-height:1.6}
+.cmp li::before{content:"";position:absolute;left:3px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.cmp li b{color:var(--ink)}
+.cmp .why{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.6;border-left:3px solid var(--line);padding-left:10px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:8px;max-width:680px;align-items:start}
+.pair .arr{align-self:center;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;}
+.pair .arr svg{width:12px;height:12px;stroke:var(--sub);fill:none;stroke-width:2.6}
+.pair .len{font-size:11.5px;color:var(--muted);margin-top:6px;font-family:Inter,"Noto Sans JP",sans-serif}
+@media(max-width:1000px){
+  .cmp{grid-template-columns:1fr;gap:14px}
+  .cmp .txt{position:static}
+  .pair{max-width:none;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:6px}
+  .pair .arr{width:16px;height:16px;position:static}
+  .pair .arr svg{width:9px;height:9px}
+}
+
+/* 03 そのほか */
+.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.oth{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.oth b{display:block;font-size:13.5px}
+.oth span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6;margin-top:2px}
+@media(max-width:900px){.others{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.others{grid-template-columns:1fr}}
+
+/* 確認事項 */
+.asks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+.ask{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ask .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 13px Inter,sans-serif}
+.ask h3{margin:2px 0 4px;font-size:15px;font-weight:700}
+.ask p{margin:0;color:var(--sub);font-size:13.5px}
+.ask .q{margin-top:8px;font-size:13.5px;color:var(--ink);background:#f9fafb;border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 8px 8px 0}
+@media(max-width:560px){.ask{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px}.panel{padding:18px 14px}}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <div class="crumb"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/></svg></span>
+    <span>OKマーケティング</span><span>/</span><b>bonobo LP 改善案</b></div>
+  <div class="chips">
+    <span class="chip ok"><i></i>文言・注意書き：審査済みのまま</span>
+    <span class="chip wait"><i></i>本番：まだ変えていない</span>
+    <span class="chip"><i></i>2026/12/12 時点</span>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+<!-- 00 概要 -->
+<section class="frame">
+  <p class="flabel"><b>00</b>　概要</p>
+  <div class="panel">
+    <h1>bonobo LP 改善案　<span style="display:inline-block">ビフォーアフター</span></h1>
+    <p class="lead">本番のLPを元に、<b>見た目・並び・幅だけ</b>を直した仮のLPです。文言と注意書きはアシロの審査済みのものを書き換えていません（重複していた箇条書きと小見出しを外しただけ）。広告・LINE・メールのリンク先（本番）は、まだ今のままです。</p>
+    <div class="kpis">
+      <div class="kpi"><span>直したところ</span><b class="num">10<small style="display:inline;font-size:14px;color:var(--sub)"> か所</small></b><small>下の02・03で1つずつ比べています</small></div>
+      <div class="kpi"><span>書き換えた文言</span><b class="num">0<small style="display:inline;font-size:14px;color:var(--sub)"> か所</small></b><small>重複の2か所を外しただけ。注意書きはすべて本番と同じ</small></div>
+      <div class="kpi"><span>スマホで見たページの長さ</span><b class="num">8,854<span class="to">→</span>8,112</b><small>約8%短く（単位：px・幅390pxのスマホで計測）</small></div>
+      <div class="kpi dark"><span>いまの状態</span><b>確認待ち</b><small>小林さんのOKが出たら、同じ直しを本番に入れます</small></div>
+    </div>
+    <div class="status">
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>仮のLP</b><small>①口コミ・②ドタキャン・③備品破損の3本とも同じ直しで公開済み</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>送信・計測は止めてある</b><small>仮のLPから申込は飛ばず、広告の計測にも数えられません</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>不具合も1つ直した</b><small>「こんなお悩み」から下で左右の余白が2倍になっていた原因</small></div></div>
+      <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/></svg></span><div><b>本番への反映</b><small>OKのあと。本番にはタブのアイコンも一緒に付けます</small></div></div>
+    </div>
+    <div class="links">
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen-ded2c9/?v=1" target="_blank" rel="noopener">仮のLP ①口コミ <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen-ded2c9/?v=2" target="_blank" rel="noopener">仮のLP ②ドタキャン <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <a href="https://hito-hue.github.io/share/okm-bonobo-lp-kaizen-ded2c9/?v=3" target="_blank" rel="noopener">仮のLP ③備品破損 <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 ファーストビュー -->
+<section class="frame">
+  <p class="flabel"><b>01</b>　開いてすぐの画面（パソコン／スマホ）</p>
+  <div class="panel">
+    <h2>パソコンでも、スマホと同じ縦1列に</h2>
+    <p class="lead">広告から来る方の多くはスマホなので、スマホの見え方を正にしました。パソコンでは中央に細い幅（520px）で出します。</p>
+    <div class="fvwrap">
+      <div>
+        <div class="pcpair">
+          <div><span class="tag b">直す前（本番）</span>
+            <a class="shot browser" href="img/before_pc_fv.jpg" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>パソコン（幅1440px）</span></div><img src="img/before_pc_fv.jpg" width="1440" height="900" alt="直す前：パソコンで開いたファーストビュー（横に広い2列）"></a>
+            <a class="shot browser" href="img/before_pc_issues.jpg" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>少し下（こんなお悩み）</span></div><img src="img/before_pc_issues.jpg" width="1440" height="900" alt="直す前：パソコンで見たお悩みの段"></a></div>
+          <div><span class="tag a">直した後（改善案）</span>
+            <a class="shot browser" href="img/after_pc_fv.jpg" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>パソコン（幅1440px）</span></div><img src="img/after_pc_fv.jpg" width="1440" height="900" alt="直した後：パソコンでも中央に縦1列"></a>
+            <a class="shot browser" href="img/after_pc_issues.jpg" target="_blank" rel="noopener"><div class="bar"><i></i><i></i><i></i><span>少し下（こんなお悩み）</span></div><img src="img/after_pc_issues.jpg" width="1440" height="900" alt="直した後：パソコンで見たお悩みの段"></a></div>
+        </div>
+        <p class="note">本番のパソコン表示は、横に広い紺の帯が続き圧が強く見えていました。また2枚目のとおり、<b>「bonoboがあると」から下の段だけ幅が一段狭くなる</b>ずれがありました（02-2の不具合と同じ原因）。</p>
+      </div>
+      <div>
+        <div class="sppair">
+          <div><span class="tag b">直す前（本番）</span><div class="phone"><a href="img/before_sp_fv.jpg" target="_blank" rel="noopener"><img src="img/before_sp_fv.jpg" width="780" height="1688" alt="直す前：スマホのファーストビュー"></a></div></div>
+          <div><span class="tag a">直した後（改善案）</span><div class="phone"><a href="img/after_sp_fv.jpg" target="_blank" rel="noopener"><img src="img/after_sp_fv.jpg" width="780" height="1688" alt="直した後：スマホのファーストビュー"></a></div></div>
+        </div>
+        <p class="note">スマホの開いてすぐの画面は、ほぼ同じです（ボタンの影を薄く・角を少し丸くしただけ）。上の黄色い帯は確認用の目印で、本番には付けません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 場所ごと -->
+<section class="frame">
+  <p class="flabel"><b>02</b>　場所ごとのビフォーアフター（スマホで見た実際の画面）</p>
+  <div class="panel">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>上から順に、直したところを並べています</h2><span class="hint">画像はタップで大きく開きます</span></div>
+
+    <div class="cmp" style="margin-top:14px">
+      <div class="txt"><span class="n">1</span><h3>見出しと動画</h3>
+        <ul>
+          <li><b>紺の太い帯の見出し</b>を、白地に紺の文字＋青緑の短い線に（全部の段で同じ）</li>
+          <li>「動画でわかる」のすぐ下にあった<b>「動画」の小見出し</b>（重複）を外した</li>
+          <li><b>動画の表紙</b>を、開いてすぐの画面と同じ写真から、動画の後半「bonoboで使えること」の場面に</li>
+        </ul>
+        <p class="why">同じ写真が2回続くと、動画だと気づかれにくいため。</p></div>
+      <div class="pair">
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_video.jpg" target="_blank" rel="noopener"><img src="img/before_sp_video.jpg" width="780" height="754" alt="直す前：動画の段"></a></div>
+        <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_video.jpg" target="_blank" rel="noopener"><img src="img/after_sp_video.jpg" width="780" height="748" alt="直した後：動画の段"></a></div>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <div class="txt"><span class="n">2</span><h3>こんなお悩み、ありませんか？</h3>
+        <ul>
+          <li>1枚目のカードの<b>「このページの事例」の札と黄色い枠</b>を外した（並び順で1枚目に出るので、札がなくても伝わる）</li>
+          <li>下の<b>「たとえば、こんなとき」の箇条書き</b>を外した（すぐ下の「bonoboがあると」①とまったく同じ内容だった）</li>
+          <li><b>不具合の修正：</b>この段のHTMLが閉じておらず、ここから下の段が全部この中に入っていた。後半の左右の余白が2倍になっていた原因</li>
+        </ul></div>
+      <div class="pair">
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_issues.jpg" target="_blank" rel="noopener"><img src="img/before_sp_issues.jpg" width="780" height="1372" alt="直す前：こんなお悩みの段"></a></div>
+        <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_issues.jpg" target="_blank" rel="noopener"><img src="img/after_sp_issues.jpg" width="780" height="934" alt="直した後：こんなお悩みの段"></a></div>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <div class="txt"><span class="n">3</span><h3>bonobo があると</h3>
+        <ul>
+          <li><b>大きな写真3枚</b>を、小さな写真＋見出しの横並びに。①→②→③の流れが1画面半で見えるように</li>
+          <li>中の文言（使えること・補償されるもの・注意書き）はそのまま</li>
+        </ul>
+        <p class="why">写真が大きく、スクロールしても流れがつかみにくかったため。</p></div>
+      <div class="pair">
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_flow.jpg" target="_blank" rel="noopener"><img src="img/before_sp_flow.jpg" width="780" height="3134" alt="直す前：bonoboがあるとの段（大きな写真3枚）"></a></div>
+        <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_flow.jpg" target="_blank" rel="noopener"><img src="img/after_sp_flow.jpg" width="780" height="2506" alt="直した後：小さな写真の横並び"></a></div>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <div class="txt"><span class="n">4</span><h3>弁護士に頼むと、費用は？</h3>
+        <ul>
+          <li>合計の<b>赤い大きな数字（693,000円）</b>を紺に</li>
+          <li>表の<b>紺の見出し</b>を薄いグレーに、枠を細い線に</li>
+        </ul>
+        <p class="why">赤が強く「怖い・押し売り」に見えやすかったため。金額と注意書きは同じ。</p></div>
+      <div class="pair">
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_estimate.jpg" target="_blank" rel="noopener"><img src="img/before_sp_estimate.jpg" width="780" height="1800" alt="直す前：費用の表（赤い合計）"></a></div>
+        <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_estimate.jpg" target="_blank" rel="noopener"><img src="img/after_sp_estimate.jpg" width="780" height="1716" alt="直した後：費用の表（紺の合計）"></a></div>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <div class="txt"><span class="n">5</span><h3>bonobo（ボノボ）とは・比較表</h3>
+        <ul>
+          <li><b>比較表がスマホ1画面に収まる</b>ように（本番は横にスワイプしないと「顧問弁護士」「一般的な法務サービス」が見えなかった）</li>
+          <li>「→横にスワイプで比較」の案内は不要になったので外した</li>
+          <li>左右の余白が2倍になっていたのが直り、文字が1行に多く入るように（2の不具合の修正の効果）</li>
+        </ul></div>
+      <div class="pair">
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_features.jpg" target="_blank" rel="noopener"><img src="img/before_sp_features.jpg" width="780" height="2440" alt="直す前：比較表（横スワイプ）"></a></div>
+        <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_features.jpg" target="_blank" rel="noopener"><img src="img/after_sp_features.jpg" width="780" height="2196" alt="直した後：比較表が1画面に"></a></div>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <div class="txt"><span class="n">6</span><h3>保険金をお支払いした事例</h3>
+        <ul>
+          <li>ここでも<b>「このページの事例」の札と枠</b>を外した</li>
+          <li><b>赤い「0円」</b>を青緑に。赤・橙のタグも落ち着いた色に</li>
+        </ul></div>
+      <div class="pair">
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_cases.jpg" target="_blank" rel="noopener"><img src="img/before_sp_cases.jpg" width="780" height="1670" alt="直す前：事例カード"></a></div>
+        <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_cases.jpg" target="_blank" rel="noopener"><img src="img/after_sp_cases.jpg" width="780" height="1610" alt="直した後：事例カード"></a></div>
+      </div>
+    </div>
+
+    <div class="cmp">
+      <div class="txt"><span class="n">7</span><h3>料金</h3>
+        <ul>
+          <li><b>紺の箱＋黄色の大きな金額</b>を、白地に左の青緑の線＋紺の金額に</li>
+          <li>しめの段（法務＋保険で、お店を守ります。）とボタンはそのまま</li>
+        </ul>
+        <p class="why">紺の箱が続くと「売り込み」感が強く見えたため。金額・注意書きは同じ。</p></div>
+      <div class="pair">
+        <div><span class="tag b">直す前</span><a class="shot" href="img/before_sp_price.jpg" target="_blank" rel="noopener"><img src="img/before_sp_price.jpg" width="780" height="2266" alt="直す前：料金（紺の箱）"></a></div>
+        <span class="arr"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
+        <div><span class="tag a">直した後</span><a class="shot" href="img/after_sp_price.jpg" target="_blank" rel="noopener"><img src="img/after_sp_price.jpg" width="780" height="2242" alt="直した後：料金（白地）"></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 そのほか -->
+<section class="frame">
+  <p class="flabel"><b>03</b>　そのほかの細かい直し</p>
+  <div class="panel">
+    <h2>画像では分かりにくい直し</h2>
+    <div class="others">
+      <div class="oth"><b>8　ボタン</b><span>影を薄く・角を少し丸く。文言・押した先は同じ</span></div>
+      <div class="oth"><b>9　注意書きの文字</b><span>段ごとにばらばらだった大きさ・色をそろえて読みやすく（内容は同じ）</span></div>
+      <div class="oth"><b>10　見出しの改行</b><span>「る。」など1〜2文字だけ次の行に落ちないよう、句読点の位置で改行</span></div>
+      <div class="oth"><b>タブのアイコン</b><span>ブラウザのタブに出るbonoboのアイコンを追加（本番には今は無い）</span></div>
+      <div class="oth"><b>確認用の黄色い帯</b><span>仮のLPの一番上だけに付けた目印。本番には付けません</span></div>
+      <div class="oth"><b>フォーム</b><span>項目・必須（資料DLの電話番号も）は本番と同じ。仮のLPでは送信されません</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 確認事項 -->
+<section class="frame">
+  <p class="flabel"><b>04</b>　確認事項</p>
+  <div class="panel">
+    <h2>本番に入れる前に決めたいこと</h2>
+    <div class="asks">
+      <div class="ask"><span class="n">1</span><div><h3>この見た目で本番に入れてよいか</h3>
+        <p>OKなら、本番のLP（Meta広告・OTOMO LINE・メールDMの9本のリンク先）に同じ直しを入れます。リンクのURLは変わりません。</p>
+        <p class="q">この改善案の見た目で、本番に反映してよいでしょうか？　直したい点があれば番号（1〜10）で教えてください。</p></div></div>
+      <div class="ask"><span class="n">2</span><div><h3>アシロへの再確認が要るか</h3>
+        <p>文言・注意書きは変えていませんが、色・並び・写真の大きさは変わっています。保険の広告物として、見た目の変更でも出し直しが必要かどうかが分かりません。</p>
+        <p class="q">見た目だけの変更でも、アシロ（保険会社）の審査に出し直す必要はありますか？</p></div></div>
+      <div class="ask"><span class="n">3</span><div><h3>切り替えた日を記録して、前後で比べる</h3>
+        <p>配信中のため、切り替えた日を記録し、LPを見た人のうち申込・資料DLまで進んだ割合を、切り替えの前と後で比べます。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>画面は2026/12/12に撮影（スマホ＝幅390px・パソコン＝幅1440px／LP①口コミ版）。②ドタキャン・③備品破損も直しは同じです。</footer>
+</main>
+</body>
+</html>
