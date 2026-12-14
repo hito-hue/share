@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AIコール事業ボード｜OKマーケティング（小林さん×伊藤）</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f3f4f6;--dot:#d7dae0;--panel:#fff;--line:#e4e7ec;--line2:#eef0f3;
+  --ink:#101828;--sub:#475467;--muted:#98a2b3;
+  --navy:#17314c;--blue:#2563eb;--bluebg:#eef4ff;--ok:#0f9d58;--okbg:#e8f6ee;--wait:#b54708;--waitbg:#fef3e2;--off:#b42318;--offbg:#fdecea;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.num,.kpi b,.badge,.n{font-family:Inter,"Noto Sans JP",sans-serif}
+a{color:var(--blue)}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);min-width:0;flex-wrap:wrap}
+.crumb .logo{width:22px;height:22px;border-radius:6px;background:var(--navy);display:grid;place-items:center;flex:none}
+.crumb .logo svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
+.crumb b{color:var(--ink);font-weight:700}
+.chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.chip.ok i{background:var(--ok)}.chip.wait i{background:#f79009}.chip.off i{background:var(--off)}.chip.blue i{background:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 56px}
+.frame{margin-top:30px}
+.frame:first-child{margin-top:4px}
+.flabel{font-size:12px;color:var(--muted);font-weight:500;margin:0 0 8px 2px;letter-spacing:.02em}
+.flabel b{color:var(--sub);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:24px}
+h1{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.4;font-weight:700}
+h2{margin:0;font-size:18px;font-weight:700}
+.lead{margin:8px 0 0;color:var(--sub)}
+.lead b{color:var(--ink)}
+.hint{font-size:12px;color:var(--muted)}
+/* 概要 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.kpi span{display:block;font-size:12px;color:var(--sub)}
+.kpi b{display:block;font-size:24px;font-weight:700;margin-top:2px}
+.kpi small{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.kpi.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpi.dark span,.kpi.dark small{color:#c7d2df}
+.kpi.dark b{font-size:19px;line-height:1.4}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.st{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.st .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
+.st .ic svg{width:12px;height:12px;fill:none;stroke-width:2.6}
+.st.ok .ic{background:var(--okbg)}.st.ok .ic svg{stroke:var(--ok)}
+.st.wait .ic{background:var(--waitbg)}.st.wait .ic svg{stroke:var(--wait)}
+.st b{display:block;font-size:13px}
+.st small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+.ask-bg{margin-top:18px;border-left:3px solid var(--navy);background:#f9fafb;border-radius:0 10px 10px 0;padding:12px 16px;font-size:13px;color:var(--sub)}
+.ask-bg b{color:var(--ink)}
+@media(max-width:900px){.kpis,.status{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.kpis,.status{grid-template-columns:1fr}}
+/* しくみ */
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-top:18px}
+.fs{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.fs:not(:last-child)::after{content:"";position:absolute;top:50%;right:-25px;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--line);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 6px;border-radius:6px;background:var(--navy);color:#fff;font-size:11px;font-weight:700}
+.fs h3{margin:8px 0 2px;font-size:15px}
+.fs p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.6}
+.who{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 7px}
+.who.ai{background:var(--bluebg);color:var(--blue)}.who.hu{background:#f2f4f7;color:var(--sub)}
+@media(max-width:900px){.flow4{grid-template-columns:1fr 1fr;gap:16px}.fs::after{display:none}}
+@media(max-width:480px){.flow4{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.opt.rec{border-color:#bcd0fb;background:#f7f9ff;box-shadow:inset 0 3px 0 var(--blue)}
+.opt h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.opt .path{margin:6px 0 10px;font-size:12.5px;color:var(--sub)}
+.opt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.opt dt{color:var(--sub);white-space:nowrap}
+.opt dd{margin:0}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 7px}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.wait{background:var(--waitbg);color:var(--wait)}.pill.off{background:var(--offbg);color:var(--off)}.pill.blue{background:var(--blue);color:#fff}
+.mk{font-weight:700;margin-right:3px}.mk.g{color:var(--ok)}.mk.b{color:var(--blue)}.mk.y{color:var(--wait)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+/* 実例 */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.case{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.case.wide{grid-column:1/-1}
+.case .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.case .n{width:26px;height:26px;border-radius:7px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.case h3{margin:0;font-size:15px}
+.case .date{font-size:12px;color:var(--muted)}
+.case p{margin:8px 0 0;font-size:13px;color:var(--sub)}
+.case p b{color:var(--ink)}
+.case ul{margin:8px 0 0;padding-left:1.2em;font-size:13px;color:var(--sub)}
+.case li{margin:2px 0}
+.case li b{color:var(--ink)}
+.players{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.pl{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fcfcfd}
+.pl b{display:block;font-size:13px}
+.pl small{display:block;font-size:11.5px;color:var(--sub);line-height:1.5;margin-bottom:6px}
+.pl audio{width:100%;height:34px}
+@media(max-width:1000px){.players{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.cases{grid-template-columns:1fr}}
+@media(max-width:480px){.players{grid-template-columns:1fr}}
+.callout{margin-top:16px;border:1px solid #c7dafc;background:#f2f7ff;border-radius:12px;padding:14px 18px}
+.callout b.t{display:block;font-size:14px;margin-bottom:4px}
+.callout ul{margin:0;padding-left:1.2em;font-size:13px;color:var(--sub)}
+.callout li{margin:3px 0}
+.callout li b{color:var(--ink)}
+/* 比較表 */
+.tbl{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-size:12.8px;line-height:1.6}
+.cmp th,.cmp td{padding:11px 12px;vertical-align:top;border-bottom:1px solid var(--line2);text-align:left}
+.cmp thead th{background:#f9fafb;border-bottom:1px solid var(--line)}
+.cmp thead th b{display:block;font-size:14px}
+.cmp thead th small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.cmp tbody th{font-size:12.5px;color:var(--sub);white-space:nowrap;font-weight:700}
+.cmp .lab{position:sticky;left:0;background:#fff;z-index:1;width:110px;box-shadow:1px 0 0 var(--line2)}
+.cmp thead .lab{background:#f9fafb}
+.cmp .rec{background:#f4f7ff}
+.cmp thead th.rec{background:#e9effd;box-shadow:inset 0 3px 0 var(--blue)}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp .tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;background:#f2f4f7;color:var(--sub)}
+.cmp th.rec .tag{background:var(--blue);color:#fff}
+/* 費用 */
+.costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.cost{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cost.rec{border-color:#bcd0fb;background:#f7f9ff;box-shadow:inset 0 3px 0 var(--blue)}
+.cost h3{margin:0;font-size:14px}
+.cost .cond{font-size:12px;color:var(--muted);margin-top:2px}
+.cost .big{font-size:26px;font-weight:700;margin:8px 0 4px;font-family:Inter,"Noto Sans JP",sans-serif}
+.cost .big small{font-size:13px;color:var(--sub);font-weight:500}
+.cost p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.6}
+@media(max-width:900px){.costs{grid-template-columns:1fr}}
+/* 手順 */
+.steps2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:16px}
+.todo{list-style:none;margin:0;padding:0;counter-reset:t}
+.todo li{position:relative;padding:0 0 14px 36px;counter-increment:t}
+.todo li::before{content:counter(t);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:#eef2f6;color:var(--navy);font:700 12px/24px Inter,sans-serif;text-align:center}
+.todo li:not(:last-child)::after{content:"";position:absolute;left:11.5px;top:28px;bottom:2px;width:1px;background:var(--line)}
+.todo b{display:block;font-size:13.5px}
+.todo b em{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.todo span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.box h3{margin:0 0 6px;font-size:14px}
+.box ul{margin:0;padding-left:1.2em;font-size:12.5px;color:var(--sub)}
+.box li{margin:3px 0}
+@media(max-width:900px){.steps2{grid-template-columns:1fr}}
+/* 注意点 */
+.warns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.warn{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.warn h3{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.warn ul{margin:0;padding-left:1.2em;font-size:12.5px;color:var(--sub)}
+.warn li{margin:3px 0}
+@media(max-width:900px){.warns{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.warns{grid-template-columns:1fr}}
+/* 確認事項 */
+.asks{display:grid;gap:12px;margin-top:16px}
+.ask{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ask .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.ask h3{margin:2px 0 4px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ask p{margin:0;color:var(--sub);font-size:13.5px}
+.ask .q{margin-top:8px;font-size:13.5px;color:var(--ink);background:#f9fafb;border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 8px 8px 0}
+.to{font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--sub)}
+@media(max-width:560px){.ask{grid-template-columns:1fr;gap:8px;padding:14px}.panel{padding:18px 14px}}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-height:1.8}
+
+.st.off .ic{background:var(--offbg)}.st.off .ic svg{stroke:var(--off)}
+.f8 .fs:nth-child(4n)::after{display:none}
+.f8{row-gap:16px}
+.src{margin:0;padding-left:1.2em;font-size:12.5px;color:var(--sub)}
+.src li{margin:4px 0}.src a{margin-left:8px;word-break:break-all}
+.cmp td small.hint{font-size:11px}
+/* 画面写真 */
+.shots{display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.shot{margin:0;border:1px solid var(--line);border-radius:12px;background:#f9fafb;padding:10px}
+.shot img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line2)}
+.shot figcaption{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
+.shot figcaption b{display:block;color:var(--ink);font-size:13px}
+@media(max-width:700px){.shots{grid-template-columns:1fr}.shots .shot:first-child img{max-width:300px;margin:0 auto}}
+/* 商流図 */
+.deal{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1.1fr) 150px minmax(0,1fr);gap:10px;align-items:center;margin-top:18px}
+.dbox{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd;min-height:116px}
+.dbox.main{border-color:#bcd0fb;background:#f7f9ff;box-shadow:inset 0 3px 0 var(--blue)}
+.dbox.me{border-color:#cfd8e3;background:#f6f8fb;box-shadow:inset 0 3px 0 var(--navy)}
+.dk{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 7px;background:#f2f4f7;color:var(--sub)}
+.dbox.main .dk{background:var(--blue);color:#fff}.dbox.me .dk{background:var(--navy);color:#fff}
+.dbox b{display:block;font-size:15px;margin-top:6px}
+.dbox small{display:block;font-size:12px;color:var(--sub);line-height:1.55;margin-top:2px}
+.darr{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--sub);text-align:center;line-height:1.45}
+.darr span{border:1px dashed #c9d1dc;border-radius:8px;padding:4px 6px;background:#fff}
+.dsub{margin:10px auto 0;max-width:560px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--sub);background:#fff;text-align:center}
+.dsub .dk{margin-right:8px}
+.ul{margin:8px 0 0;padding-left:1.2em;font-size:13px;color:var(--sub)}
+.ul li{margin:3px 0}.ul li b{color:var(--ink)}
+@media(max-width:900px){.deal{grid-template-columns:1fr}.darr{flex-direction:row;justify-content:center;flex-wrap:wrap}.dbox{min-height:0}}
+.todo b .pill{display:inline-block;vertical-align:1px}
+.todo span b{display:inline;font-size:inherit}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <div class="crumb"><span class="logo"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg></span>
+    <span>OKマーケティング</span><span>/</span><b>AIコール事業（小林さん×伊藤）</b></div>
+  <div class="chips">
+    <span class="chip ok"><i></i>本物の電話まで動作確認（12/13）</span>
+    <span class="chip wait"><i></i>名義・回線はこれから</span>
+    <span class="chip"><i></i>2026年12月14日時点</span>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+<!-- 00 概要 -->
+<section class="frame">
+  <p class="flabel"><b>00</b>　概要</p>
+  <div class="panel">
+    <h1>AIコールを「OKMの商品」にして、小林さんと一緒に売りたい</h1>
+    <p class="lead">12/11のMTGで小林さんが話していた「AIコール会社は通話料で利益を取っている」から始めた件です。12/12〜13で伊藤が仕組みを作り、<b>伊藤の声のAIが本物の電話をかけ、相手の返事を聞き分けて話を進める</b>ところまで動きました。売るには会社の名義（電話番号・回線の契約）と営業の入口が必要なので、<b>名義と営業はOKM、仕組みと運用は伊藤</b>で組む形を提案します。</p>
+    <div class="kpis">
+      <div class="kpi"><span>進み具合</span><b class="num">5段階中 2</b><small>0円デモ（12/12）→本物の電話（12/13）まで完了</small></div>
+      <div class="kpi"><span>売り方の目安</span><b class="num">1コール20円</b><small>基本料0円。今のAIコール各社と同じ水準（税別）</small></div>
+      <div class="kpi"><span>原価の目安</span><b class="num">1コール約1〜4円</b><small>つながった通話だけ・国内回線の場合。見積もりで確定</small></div>
+      <div class="kpi dark"><span>1社が月1万コールかけた場合</span><b>粗利 約16万円／月</b><small>10社で約160万円／月。運用の伴走費は別</small></div>
+    </div>
+    <div class="status">
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>会話の頭脳</b><small>26パーツ・返事を13種類に判定。料金の質問が出たら人が巻き取る</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>本物の電話</b><small>12/13 伊藤のスマホへ発信し会話に成功（お試し枠・0円）</small></div></div>
+      <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/></svg></span><div><b>名義と回線</b><small>電話番号・国内回線をOKM名義で見積もり・契約したい（06-3）</small></div></div>
+      <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/></svg></span><div><b>進め方の整理</b><small>アイステ側とのすみ分け・お金の分け方（06-2・6）</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 進捗 -->
+<section class="frame">
+  <p class="flabel"><b>01</b>　ここまでの進捗（12/11〜12/14）</p>
+  <div class="panel">
+    <h2>MTGの翌日に仕組みを作り、2日目に本物の電話がつながった</h2>
+    <div class="steps2">
+      <ol class="todo">
+        <li><b>12/11　MTGで小林さん案<em>きっかけ</em></b><span>「AIコール会社は1分16円前後の通話料で利益を取っている。Zoom Phoneのかけ放題につなげば差額が利益になる」</span></li>
+        <li><b>12/12　Zoom Phoneを調査<span class="pill off" style="margin-left:6px">使えない</span></b><span>規約で自動発信・大量発信が禁止。AIから発信させる方法（API）もない。→ <b>自動発信OKの従量の回線＋録音分岐型</b>で作る方針に</span></li>
+        <li><b>12/12　0円デモ（電話ごっこ）を作成<span class="pill ok" style="margin-left:6px">済み</span></b><span>伊藤の声クローン（無料）で録音パーツ26本。相手の返事を聞き取り、次に流すパーツを選ぶ</span></li>
+        <li><b>12/12　今のAIコール各社と同じ機能を追加<span class="pill ok" style="margin-left:6px">済み</span></b><span>受付突破→担当者が出たら転送／考え中・不在・お断り・よくある質問／資料送付の振り分け／かけないでリスト／管理画面（架電リスト・結果の集計・費用の試算）</span></li>
+        <li><b>12/13　本物の電話につないだ<span class="pill ok" style="margin-left:6px">済み</span></b><span>お試しの電話回線（0円）で伊藤のスマホに発信→会話が成立。電話向けに声を聞きやすく整え、「いないです」「俺です」などの聞き分けも強化</span></li>
+        <li><b>12/14　OKMで進める形に整理<em>いまここ</em></b><span>このボード。名義・営業・お金の分け方を小林さんと決めたい</span></li>
+      </ol>
+      <div class="box">
+        <h3>できていること（伊藤の手元）</h3>
+        <ul>
+          <li><b>声</b>：台本から声を作れるので、トークを変えても録り直し0回</li>
+          <li><b>会話の分岐</b>：返事を13種類に判定。「大丈夫です」のように場面で意味が変わる言葉も判定</li>
+          <li><b>人への引き継ぎ</b>：料金の質問・担当者が出たときに、担当者の画面に合図</li>
+          <li><b>管理画面</b>：架電リストの読み込み→発信→結果の集計→1アポあたりの費用</li>
+          <li><b>本物の電話</b>：サーバーから発信し、会話を画面にリアルタイム表示</li>
+        </ul>
+        <h3 style="margin-top:14px">まだのこと（回線の契約が要る）</h3>
+        <ul>
+          <li>同時にたくさんかける（同時発信）</li>
+          <li>03・06などの地域の固定番号で発信</li>
+          <li>担当者のスマホ・PCへの転送（お試し枠では不可）</li>
+          <li>お客様ごとに分かれた管理画面</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 画面 -->
+<section class="frame">
+  <p class="flabel"><b>02</b>　実物の画面（0円デモ）</p>
+  <div class="panel">
+    <h2>相手の返事を聞き分け、「料金の質問」で担当者に巻き取りの合図が出る</h2>
+    <p class="lead">担当者に直接かけて「はい、私ですが」→「どんなサービスですか」→「料金はいくらくらいですか」と答えたところです。電話を受ける側と、担当者に見える裏側です（画像を押すと大きく見られます）。</p>
+    <div class="shots">
+      <figure class="shot"><a href="img/demo-phone.jpg" target="_blank" rel="noopener"><img src="img/demo-phone.jpg" alt="電話を受ける側の画面" loading="lazy"></a><figcaption><b>電話を受ける側</b>答えはマイクで話すか、ボタンで選ぶ</figcaption></figure>
+      <figure class="shot"><a href="img/demo-backside.jpg" target="_blank" rel="noopener"><img src="img/demo-backside.jpg" alt="担当者に見える裏側の画面" loading="lazy"></a><figcaption><b>担当者に見える裏側</b>いまどこを話しているか・どの言葉で判定したか・巻き取りの合図</figcaption></figure>
+    </div>
+    <p class="hint" style="margin-top:10px">デモはブラウザの中だけで動き、声と会話は外に保存しません。冒頭の名乗りは、OKMで進める場合「株式会社OKマーケティングの〜」に差し替えます。</p>
+  </div>
+</section>
+
+<!-- 03 組み方 -->
+<section class="frame">
+  <p class="flabel"><b>03</b>　OKMでの組み方（案）</p>
+  <div class="panel">
+    <h2>名義と営業はOKM、仕組みと運用は伊藤</h2>
+    <div class="deal">
+      <div class="dbox"><span class="dk">お客様</span><b>電話営業をしたい会社</b><small>アポがほしい・人手が足りない・AIコールで失敗した会社</small></div>
+      <div class="darr"><span>AIコール＋運用の伴走 →</span><span>← 1コール20円（前払い）＋伴走費</span></div>
+      <div class="dbox main"><span class="dk">OKM（小林さん）</span><b>名義・契約・請求・営業</b><small>お客様と契約し、回線・電話番号もOKM名義で契約</small></div>
+      <div class="darr"><span>← 仕組みの提供・運用</span><span>業務委託（分け方は相談）→</span></div>
+      <div class="dbox me"><span class="dk">伊藤</span><b>仕組み・声・台本・運用</b><small>サーバー・管理画面・声クローン・トーク改善</small></div>
+    </div>
+    <div class="dsub"><span class="dk">回線会社</span>OKMが回線・電話番号を仕入れる（原価 1コール約1〜4円）。国内の法人向け回線2〜3社から選ぶ</div>
+    <div class="two">
+      <div class="opt rec">
+        <h3>OKM（小林さん）にお願いしたいこと</h3>
+        <ul class="ul">
+          <li><b>名義</b>：お客様との契約・請求・回線と電話番号の契約</li>
+          <li><b>営業</b>：紹介先・代理店のつながりから最初の1社をつくる</li>
+          <li><b>届出</b>：電気通信事業の届出が要る場合はOKM名義で（要否は伊藤が確認）</li>
+        </ul>
+      </div>
+      <div class="opt">
+        <h3>伊藤がやること</h3>
+        <ul class="ul">
+          <li><b>仕組み</b>：発信・聞き取り・分岐・管理画面・サーバーの開発と保守</li>
+          <li><b>声と台本</b>：お客様ごとの台本を作り、声を作り置き（録り直しなし）</li>
+          <li><b>運用の伴走</b>：トーク改善・毎月のアポ率と費用の報告</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <b class="t">OKMで組みたい理由</b>
+      <ul>
+        <li><b>法人名義が必要</b>：日本の電話番号や法人向け回線は、会社の登記簿などの書類で契約するのが基本</li>
+        <li><b>契約の型がすでにある</b>：もぐ雄の件で「OKM×伊藤」の業務委託の形ができている</li>
+        <li><b>最初の1社が早い</b>：小林さんの営業のつながりで、試験運用の相手を見つけやすい</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 お金 -->
+<section class="frame">
+  <p class="flabel"><b>04</b>　お金の目安（試算）</p>
+  <div class="panel">
+    <h2>売値は各社と同じ「基本料0円・1コール20円」。原価は国内回線で1〜4円</h2>
+    <p class="hint">原価は「つながった通話だけ課金・つながる率 約35%・平均40秒・1分あたり約5円」で約1.2円。予備をみて4円で計算。回線会社の見積もりで確定します。</p>
+    <div class="costs">
+      <div class="cost rec"><h3>1社あたり</h3><div class="cond">月1万コール × 20円</div><div class="big">粗利 約16万円<small>／月</small></div><p>売上20万円−原価4万円。アポ率0.5%なら50件＝お客様のアポ単価 約4,000円。</p></div>
+      <div class="cost"><h3>10社に広げた場合</h3><div class="cond">同じ条件で10社</div><div class="big">約160万円<small>／月</small></div><p>ここに運用の伴走費（月額）が別でのる。同時発信のサーバー代・番号代は別。</p></div>
+      <div class="cost"><h3>試験運用までの費用</h3><div class="cond">STEP3まで</div><div class="big">0円<small>〜数千円</small></div><p>見積もり・届出の確認は0円。試験運用の回線代は、使う前に金額を出して相談します。</p></div>
+    </div>
+    <div class="callout" style="border-color:#f6d7a8;background:#fffaf2">
+      <b class="t">注意：今のお試し回線のままでは利益が薄い</b>
+      <ul>
+        <li>海外の回線（Twilio）は固定電話あて1分約11.6円・携帯あて約28.7円 → 20円で売ると利益がほぼ残らない</li>
+        <li>だから<b>国内の法人向け回線の見積もり（STEP3）</b>が、事業として成り立つかの分かれ目</li>
+        <li>携帯あては仕入れが高いので、会社の代表番号にかける<b>法人向けの商品</b>にする</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 進め方 -->
+<section class="frame">
+  <p class="flabel"><b>05</b>　これからの進め方（日付は目安）</p>
+  <div class="panel">
+    <h2>12月中に回線の見積もり、1月に1社で試験、2月から販売</h2>
+    <div class="steps2">
+      <ol class="todo">
+        <li><b>STEP1　0円デモ<span class="pill ok" style="margin-left:6px">済み 12/12</span></b><span>会話・分岐・管理画面・費用の試算</span></li>
+        <li><b>STEP2　本物の電話<span class="pill ok" style="margin-left:6px">済み 12/13</span></b><span>お試し枠（0円・2027年1月12日まで）で伊藤のスマホへ。小林さんのスマホも登録すれば体験できます（06-5）</span></li>
+        <li><b>STEP3　OKM名義で回線の見積もり＋届出の確認<em>12月中（目安12/26）・0円</em></b><span>国内の法人向け回線2〜3社に「自動発信OKか・固定あての単価」を問い合わせ。電気通信事業の届出が要るか総合通信局に確認</span></li>
+        <li><b>STEP4　1社で試験運用<em>1月中</em></b><span>同意をもらった1社で数百コール。アポ率・空アポ率・原価を実測し、台本を直す</span></li>
+        <li><b>STEP5　販売開始<em>2月〜</em></b><span>基本料0円・1コール20円＋運用の伴走費で、OKMの商品として販売</span></li>
+      </ol>
+      <div class="box">
+        <h3>試験運用までに決めること</h3>
+        <ul>
+          <li><b>AIだと名乗るか</b>：今のデモは冒頭で名乗る形。クレーム面では名乗るほうが安全、アポ率は下がるかも</li>
+          <li><b>電話勧誘のルール</b>：冒頭で会社名・名前・用件を伝える。断られたら二度とかけない（法人あても同じく守る）</li>
+          <li><b>かけないでリスト</b>：全お客様で共通にする</li>
+          <li><b>迷惑電話にしない</b>：かける時間帯・同じ番号への回数の上限を最初から入れる</li>
+          <li><b>リストの出どころ</b>：お客様が用意するリストの責任範囲を契約で決める</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 確認事項 -->
+<section class="frame">
+  <p class="flabel"><b>06</b>　確認事項</p>
+  <div class="panel">
+    <h2>小林さんに決めていただきたいこと</h2>
+    <div class="asks">
+      <div class="ask"><span class="n">1</span><div><h3>OKMの事業として進めてよいか <span class="to">小林さん</span></h3><p>名義・お客様との契約・請求はOKM、伊藤は業務委託で仕組みと運用を担当する形（03）で進めたいです。</p></div></div>
+      <div class="ask"><span class="n">2</span><div><h3>アイステ側とのすみ分け <span class="to">小林さん</span></h3><p>今のAIコールの取り扱いや、伊藤とアイステの業務委託契約の決まりとぶつからないか。小林さんの判断で進め方を決めたいです。</p></div></div>
+      <div class="ask"><span class="n">3</span><div><h3>OKM名義で回線の見積もりを取ってよいか <span class="to">小林さん</span></h3><p>問い合わせは伊藤が「OKM担当」として行います。契約の段階で、登記簿などOKMの書類が必要になります。</p></div></div>
+      <div class="ask"><span class="n">4</span><div><h3>最初に試す1社 <span class="to">小林さん</span></h3><p>狙い目は「AIコールで失敗した会社」「電話営業の経験が少ない会社」です。</p><p class="q">心当たりの会社名だけいただければ、その会社向けの台本で準備します。</p></div></div>
+      <div class="ask"><span class="n">5</span><div><h3>小林さんのスマホで体験するか <span class="to">小林さん</span></h3><p>携帯番号を登録すると、伊藤の声のAIから本物の電話がかかります（0円）。登録のときにSMSで確認コードが届くので、その数字だけ教えてください。</p></div></div>
+      <div class="ask"><span class="n">6</span><div><h3>お金の分け方 <span class="to">小林さん・伊藤</span></h3><p>通話料の粗利と伴走費をOKMと伊藤でどう分けるか。叩き台は伊藤から別でお持ちします。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>作成：伊藤｜2026年12月14日｜金額は各社の公開料金とMTGでの話をもとにした概算（税別）。回線の原価は見積もりで確定します<br>このページは検索エンジンに表示されない設定です</footer>
+</main>
+
+</body>
+</html>
