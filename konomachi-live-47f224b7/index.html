@@ -88,6 +88,16 @@ td.nm{white-space:normal;font-weight:600;min-width:180px}
 .hl .n{text-align:right;color:var(--sub)}
 .three{grid-template-columns:repeat(4,1fr)}
 .empty{color:var(--mute);font-size:13px;padding:18px 0;text-align:center}
+.wlink{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;background:#eef4ff;color:#2563eb;font-weight:600;text-decoration:none;font-size:12px}
+.wd{font-size:11px;margin-left:4px}.wd.g{color:#0d9488}.wd.b{color:#dc2626}
+.kpi.main .wd.g,.kpi.main .wd.b{color:#e0f2fe}
+table.cases th,table.cases td{text-align:left}
+tr.rep td{background:#f3f8ff}
+tr.dup td{color:var(--mute);background:#fafafa}
+.duptag{font-size:11px;color:#b45309;margin-top:2px}
+td .sub{font-size:11px;color:var(--mute);font-weight:500}
+table.cases td{white-space:nowrap}
+details.fold summary{cursor:pointer;font-weight:600;font-size:13px}
 .recent{list-style:none;margin:0;padding:0}
 .recent li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #f0f2f7;font-size:13px}
 .recent li:last-child{border-bottom:none}
@@ -206,6 +216,9 @@ const PLAT = { facebook: 'Facebook', instagram: 'Instagram', whatsapp: 'WhatsApp
 //   ※実質だれでも見られる。暗号化を残すのは、公開リポジトリに数字をそのまま置かない（検索に出さない）ためだけ
 // ・前の「#k=…」「?k=…」付きのリンクもそのまま開ける（URLの鍵は使わず、アドレス欄からは消す）
 const EMBED_KEY = '8-CbrAdadV4oPXBciGfiXFVsI33c5u7Kc215iCVgo94';
+// 週次報告モード（2026-12-14 田中さん「毎週火曜の広島ガス様との定例用に、今週のCV・CPA・案件詳細を見られるURLを」）
+// 開き方：このページのURLの末尾に ?view=week（予算・自動停止ラインなど社内向けの欄は出さない）
+const WEEK_VIEW = /(^|[?&#])view=week\b|#week\b/.test(location.search + location.hash);
 function keyFromHash() {
   const k = /^[A-Za-z0-9_-]{20,}$/.test(EMBED_KEY) ? EMBED_KEY : null;
   if (!k) return null;
@@ -214,7 +227,7 @@ function keyFromHash() {
 }
 function rememberKey() {
   if (/k=/.test(location.search + location.hash)) {
-    try { history.replaceState(null, '', location.pathname); } catch {}
+    try { history.replaceState(null, '', location.pathname + (WEEK_VIEW ? '?view=week' : '')); } catch {}
   }
 }
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -472,7 +485,70 @@ function areasHtml(D) {
   <div class="area-note">${multiKind(D) ? '予算はフォーム版とLP版で分けています（上の「フォーム版とLP版の比較」）。同じ形の中では、Metaが成果の出やすいエリアへ自動で振り分けます。' : A.length > 1 ? '予算（1日' + yen(D.dailyBudget) + '）はキャンペーン全体で、Metaが成果の出やすいエリアへ自動で振り分けます。' : '東北を追加すると、ここに関東と並べて表示します。'}受付件数＝受付サーバーに届いた申込（テストは除く）。</div></div>`;
 }
 
+const WEEKDAY = '日月火水木金土';
+const wmd = (ymd) => `${+ymd.slice(5, 7)}/${+ymd.slice(8)}(${WEEKDAY[new Date(ymd + 'T00:00:00Z').getUTCDay()]})`;
+const diff = (a, b, f, good) => { if (a == null || b == null || a === b) return ''; const up = a > b; return `<span class="wd ${up === good ? 'g' : 'b'}">${up ? '▲' : '▼'}${f(Math.abs(a - b))}</span>`; };
+function weekKpis(w, p) {
+  return `<div class="grid kpis">
+    ${kpi('広告費', yen(w.spend), '', p ? `前週 ${yen(p.spend)} ${diff(w.spend, p.spend, yen, true)}` : '', true)}
+    ${kpi('CV（お申込み）', int(w.cv), '件', `${w.lp ? `フォーム ${w.form}件・LP ${w.lp}件　` : ''}${p ? `前週 ${int(p.cv)}件 ${diff(w.cv, p.cv, int, true)}` : ''}`)}
+    ${kpi('CPA', yen(w.cpa), '', p ? `前週 ${yen(p.cpa)} ${diff(w.cpa, p.cpa, yen, false)}` : '')}
+    ${kpi('表示回数', int(w.imp), '回', p ? `前週 ${int(p.imp)}回` : '')}
+    ${kpi('クリック率', pct(w.ctr), '', `クリック ${int(w.clicks)}回`)}
+    ${kpi('クリック単価', yen(w.cpc), '', '')}
+  </div>`;
+}
+function weekAds(D, w) {
+  if (!w.ads.length) return '<div class="card"><div class="empty">この週の配信はありません</div></div>';
+  return `<div class="card tbl"><table><thead><tr><th>広告</th><th>広告費</th><th>表示</th><th>クリック率</th><th>CV</th><th>CPA</th></tr></thead>
+    <tbody>${w.ads.map((a) => `<tr><td class="nm">${kindTag(D, a.kind)}${esc(a.name)}</td><td class="num">${yen(a.spend)}</td><td class="num">${int(a.imp)}</td><td class="num">${pct(a.ctr)}</td><td class="num"><b>${int(a.cv)}件</b></td><td class="num">${yen(a.cpa)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function weekCases(w) {
+  if (!w.cases.length) return '<div class="card"><div class="empty">この週のお申込みはありません</div></div>';
+  return `<div class="card tbl"><table class="cases"><thead><tr><th>#</th><th>受付日時</th><th>形</th><th>建物の場所</th><th>建物の状態</th><th>今の電力会社</th><th>電話の希望時間帯</th><th>広告</th></tr></thead>
+    <tbody>${w.cases.slice().reverse().map((c, i) => `<tr class="${c.dup ? 'dup' : ''}"><td class="num">${w.cases.length - i}</td><td class="num">${esc(c.at)}</td><td><span class="atag ${c.kind === 'LP版' ? 'lp' : ''}">${esc(c.kind)}</span></td><td>${esc(c.area || '—')}</td><td>${esc(c.state || (c.kind === 'LP版' ? '（LPでは聞いていない）' : '—'))}</td><td>${esc(c.now || '—')}</td><td>${esc(c.time || (c.kind === 'LP版' ? '（LPでは聞いていない）' : '—'))}</td><td class="nm">${esc(c.ad)}${c.dup ? '<div class="duptag">重複（同じ電話番号の2回目以降・CVに数えない）</div>' : ''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function renderWeek(D) {
+  const ws = D.weekly.weeks, done = ws.filter((w) => w.done), cur = ws.find((w) => !w.done);
+  const rep = done[done.length - 1], prev = done[done.length - 2];
+  const range = (w) => `${wmd(w.since)}〜${wmd(w.until)}`;
+  const tot = ws.reduce((o, w) => ({ spend: o.spend + w.spend, cv: o.cv + w.cv }), { spend: 0, cv: 0 });
+  $app.innerHTML = `
+  <header>
+    <div>
+      <div class="eyebrow">WEEKLY REPORT</div>
+      <h1>このまち電気 WEB施策 週次報告</h1>
+      <div class="camp">Meta広告（空き家訴求）・毎週火曜の定例用（週は火曜〜月曜・数字は昨日締め）</div>
+    </div>
+    <div class="meta"><span>最終更新 <b class="num">${esc(D.generated_at)}</b></span><span>・10分ごとに自動更新</span></div>
+  </header>
+  ${rep ? `<div class="sec"><h2>報告週　${range(rep)}</h2><span>丸1週間そろった最新の週</span></div>
+  ${weekKpis(rep, prev)}
+  <div class="sec"><h2>広告ごとの成績（${range(rep)}）</h2><span>CV＝その広告から届いたお申込み</span></div>
+  ${weekAds(D, rep)}
+  <div class="sec"><h2>案件の詳細（${range(rep)}）</h2><span>${rep.cases.length}件・新しい順${rep.dups ? `（うち重複${rep.dups}件）` : ''}・お名前や電話番号は表示しません</span></div>
+  ${weekCases(rep)}` : '<div class="notice">まだ丸1週間そろった週がありません。下の「今週の速報」をご覧ください。</div>'}
+
+  <div class="sec"><h2>週ごとの推移</h2><span>配信開始から（通算 広告費 ${yen(tot.spend)}・CV ${int(tot.cv)}件・CPA ${yen(tot.cv ? tot.spend / tot.cv : null)}）</span></div>
+  <div class="card tbl"><table><thead><tr><th>週（火〜月）</th><th>広告費</th><th>CV</th><th>CPA</th><th>表示</th><th>クリック率</th></tr></thead>
+    <tbody>${ws.slice().reverse().map((w) => `<tr class="${w === rep ? 'rep' : ''}"><td class="nm">${range(w)}${w.done ? '' : ' <span class="atag">速報</span>'}${w === rep ? ' <span class="atag lp">報告週</span>' : ''}</td><td class="num">${yen(w.spend)}</td><td class="num"><b>${int(w.cv)}件</b>${w.lp ? `<div class="sub">フォーム${w.form}・LP${w.lp}</div>` : ''}</td><td class="num">${yen(w.cpa)}</td><td class="num">${int(w.imp)}</td><td class="num">${pct(w.ctr)}</td></tr>`).join('')}</tbody></table></div>
+
+  ${cur ? `<div class="sec"><h2>今週の速報　${range(cur)}</h2><span>週の途中の数字（今日の分は途中）</span></div>
+  ${weekKpis(cur, null)}
+  <details class="card fold" data-k="cur"><summary>今週の広告ごと・案件の詳細を開く（${cur.cases.length}件）</summary>
+    <div style="margin-top:10px">${weekAds(D, cur)}</div><div style="margin-top:10px">${weekCases(cur)}</div></details>` : ''}
+  <div class="card" style="margin-top:14px;font-size:12.5px;line-height:1.8;color:var(--sub)">
+    ・CV＝受付に届いたお申込み（インスタントフォーム＋LP・テストと同じ電話番号の重複は除く）。CPA＝広告費÷CV（手数料は含みません）。<br>
+    ・Metaの数字は15分ほど遅れて反映されます。架電後の進み具合（通電・有効・開通など）はこのページには入っていません。
+  </div>
+  <div class="card homeadd"><a href="./">← いつものライブダッシュボードへ</a></div>
+  <footer>このページは関係者向けです。リンクを社外に転送しないでください。</footer>`;
+  $app.querySelectorAll('[data-k]').forEach((el) => { const k = keepW[el.dataset.k]; if (k?.open) el.open = true; });
+  $app.hidden = false; $gate.hidden = true;
+}
+let keepW = {};
 function render(D) {
+  if (WEEK_VIEW && D.weekly) { keepW = {}; $app.querySelectorAll('[data-k]').forEach((el) => { keepW[el.dataset.k] = { open: el.open }; }); return renderWeek(D); }
   const T = D.kpi.today, Y = D.kpi.yesterday, M = D.kpi.month;
   const started = D.today >= D.start;
   const st = D.status === 'ACTIVE' ? (started ? ['live', '配信中'] : ['wait', `${+D.start.slice(5, 7)}/${+D.start.slice(8)} 0時から配信`]) : D.status === 'PAUSED' ? ['stop', '停止中'] : ['wait', STATUS[D.status] || D.status];
@@ -495,7 +571,7 @@ function render(D) {
       <h1>${esc(D.title)}</h1>
       <div class="camp">${esc(D.campaign)}</div>
     </div>
-    <div class="meta"><span class="pill ${st[0]}"><i></i>${st[1]}</span><span>最終更新 <b class="num">${esc(D.generated_at)}</b></span><span>・10分ごとに自動更新</span></div>
+    <div class="meta"><span class="pill ${st[0]}"><i></i>${st[1]}</span><span>最終更新 <b class="num">${esc(D.generated_at)}</b></span><span>・10分ごとに自動更新</span>${D.weekly ? '<a class="wlink" href="?view=week">📅 週次報告（火曜定例用）</a>' : ''}</div>
   </header>
   ${started ? '' : `<div class="notice">配信開始前です。${+D.start.slice(5, 7)}月${+D.start.slice(8)}日0時から数字が入り始めます（Metaの数字は15分ほど遅れて反映されます）。</div>`}
   <div class="grid kpis">
