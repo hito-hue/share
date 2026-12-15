@@ -109,6 +109,7 @@ h2{margin:0;font-size:18px;font-weight:700}
 @media(max-width:1000px){.players{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.cases{grid-template-columns:1fr}}
 @media(max-width:480px){.players{grid-template-columns:1fr}}
+.flowd{display:flex;align-items:stretch;gap:8px;margin-top:14px;flex-wrap:wrap}.flowd .bx{flex:1 1 160px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fcfcfd}.flowd .bx b{display:block;font-size:13px}.flowd .bx span{display:block;font-size:12px;color:var(--sub);line-height:1.5}.flowd .bx.me{border-color:#c7dafc;background:#f2f7ff}.flowd .ar{align-self:center;color:var(--muted);font-weight:700}@media(max-width:900px){.flowd .ar{display:none}}
 .callout{margin-top:16px;border:1px solid #c7dafc;background:#f2f7ff;border-radius:12px;padding:14px 18px}
 .callout b.t{display:block;font-size:14px;margin-bottom:4px}
 .callout ul{margin:0;padding-left:1.2em;font-size:13px;color:var(--sub)}
@@ -130,7 +131,7 @@ table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;f
 .cmp .tag{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;background:#f2f4f7;color:var(--sub)}
 .cmp th.rec .tag{background:var(--blue);color:#fff}
 /* 費用 */
-.costs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.costs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}@media(max-width:1200px){.costs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cost{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .cost.rec{border-color:#bcd0fb;background:#f7f9ff;box-shadow:inset 0 3px 0 var(--blue)}
 .cost h3{margin:0;font-size:14px}
@@ -225,8 +226,8 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-
   <div class="crumb"><span class="logo"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" stroke-linejoin="round"/></svg></span>
     <span>OKマーケティング</span><span>/</span><b>AIコールの進め方（選択肢）</b></div>
   <div class="chips">
-    <span class="chip ok"><i></i>携帯あて＝SMSの流れはデモに追加済み</span>
-    <span class="chip blue"><i></i>まずパターン1で進めます</span>
+    <span class="chip ok"><i></i>Comdeskにつなぐ画面は作成済み</span>
+    <span class="chip blue"><i></i>かけ方D（携帯回線のコールシステム）で組みます</span>
     <span class="chip wait"><i></i>いただきたいもの 4つ</span>
     <span class="chip"><i></i>2026年12月15日時点</span>
   </div>
@@ -238,18 +239,18 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-
 <section class="frame">
   <p class="flabel"><b>00</b>　概要</p>
   <div class="panel">
-    <h1>AIコールは、まず「パターン1（すぐ・小さく試す）」で進めます</h1>
-    <p class="lead">12/15のお電話で出た「かけ放題の携帯からかけて、SMSで資料を送り、担当者が追いかける」案も入れて、<b>①何に使うか　②どの回線でかけるか　③どの名前で名乗るか</b>の3つに分けて比べました。<b>まずはパターン1（OKMのリード獲得 × AIが最初の電話→SMS→担当者が携帯で追いかけ × OKM名義）で小さく試し</b>、数字を見てからパターン2・3に広げるかを決める進め方にします。別のパターンがよければ、いつでも切り替えられます。</p>
+    <h1>AIコールは「D：携帯回線のコールシステム（Comdesk Lead）」で組みます</h1>
+    <p class="lead">12/15のお電話で出た「かけ放題の携帯からかけて、SMSで資料を送り、担当者が追いかける」案も入れて、<b>①何に使うか　②どの回線でかけるか　③どの名前で名乗るか</b>の3つに分けて比べました。比べた結果、<b>Dの「携帯の番号（080・090）で発信できて、かけ放題で定額・全件録音のコールシステム」にAIをつなぐ形で組みます</b>。AIの電話そのものが080・090から届くので出てもらいやすく、録音と文字起こしも全件残ります。AIをつなぐ画面はもう作ってあり、あとは1週間の無料トライアルで「AIの声で話してよいか」を確かめるだけです。だめならA（役割分担）にすぐ戻せます。</p>
     <div class="kpis">
-      <div class="kpi"><span>進め方</span><b class="num">パターン1</b><small>使い道① × かけ方A × OKM名義（04）</small></div>
-      <div class="kpi"><span>すぐ始められる形</span><b class="num">あり</b><small>AIが最初の電話→SMS→担当者が携帯で追いかけ（02-A）</small></div>
-      <div class="kpi"><span>携帯のかけ放題でAIが自動発信</span><b class="num">規約で注意</b><small>キャリアが「機械的な発信」を対象外にしている（02-E）</small></div>
-      <div class="kpi dark"><span>小林さんにいただきたいもの</span><b>4つ</b><small>名乗りのOK・リスト・送る資料・追いかけの担当者（05）</small></div>
+      <div class="kpi"><span>進め方</span><b class="num">D × OKM名義</b><small>使い道①リード獲得 × かけ方D（02・06）</small></div>
+      <div class="kpi"><span>相手に見える番号</span><b class="num">080・090</b><small>携帯回線のかけ放題で定額（月6,000円〜／1人）</small></div>
+      <div class="kpi"><span>まず確かめること</span><b class="num">AIで話してよいか</b><small>1週間の無料トライアルで確認（06）</small></div>
+      <div class="kpi dark"><span>小林さんにいただきたいもの</span><b>4つ</b><small>トライアル申込と名乗りのOK・リスト・送る資料・見守る担当者（05）</small></div>
     </div>
     <div class="status">
       <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>SMSの流れ</b><small>携帯あてなら「SMSで資料を送ってよいか」をAIが聞く（12/15 追加）</small></div></div>
-      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>追いかけボタン</b><small>OKだった相手に、担当者のスマホから「SMSを送る」「電話する」</small></div></div>
-      <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/></svg></span><div><b>AIの電話の回線</b><small>試験は今の回線を有料に切り替えて使う（伊藤が準備）</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>Comdeskにつなぐ画面</b><small>相手が出たらAIが話し、料金の質問などでは担当者がボタン1つで代わる（12/15 作成）</small></div></div>
+      <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/></svg></span><div><b>無料トライアルの申し込み</b><small>OKM名義で資料請求→1週間のトライアル（05-1）</small></div></div>
       <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/></svg></span><div><b>リスト・資料・名乗り</b><small>小林さんからいただくもの（05）</small></div></div>
     </div>
   </div>
@@ -282,59 +283,59 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-
     <p class="lead">1コールの費用は「つながるのは3本に1本ちょっと・1回40秒ほど」で計算した目安です（税別）。表は横にスクロールできます。</p>
     <div class="tbl"><table class="cmp">
       <thead><tr><th class="lab"></th>
-        <th class="rec"><b>A 役割分担</b><small>AI＋担当者の携帯</small><span class="tag">おすすめ</span></th>
+        <th><b>A 役割分担</b><small>AI＋担当者の携帯</small><span class="tag" style="background:#98a2b3">だめなときの代わり</span></th>
         <th><b>B 国内の法人回線</b><small>AIが全部かける（従量）</small></th>
         <th><b>C かけ放題付きのコールシステム</b><small>自動発信が定額</small></th>
-        <th><b>D 携帯回線のコールシステム</b><small>人がかける＋自動録音</small></th>
+        <th class="rec"><b>D 携帯回線のコールシステム</b><small>AIをつないで発信＋自動録音</small><span class="tag">これで組む</span></th>
         <th><b>E 携帯のかけ放題でAIが自動発信</b><small>12/15の案そのまま</small></th></tr></thead>
       <tbody>
         <tr><th class="lab">しくみ</th>
-          <td class="rec">AIが最初の電話→OKならSMSで資料→担当者が携帯のかけ放題で追いかける</td>
+          <td>AIが最初の電話→OKならSMSで資料→担当者が携帯のかけ放題で追いかける</td>
           <td>AIが国内の法人向け回線で、最初から最後までかける</td>
           <td>自動発信・一斉架電の機能があるコールシステムに、AIの声をつなぐ（例：AmeyoJ）</td>
-          <td>携帯の番号で発信できるコールシステム（例：Comdesk Lead）。かけるのは人</td>
+          <td class="rec">携帯の番号で発信できるコールシステム（Comdesk Lead）のMacアプリに、AIの画面をつなぐ。発信は自動（オートコール）、話すのはAI、途中で担当者に代われる</td>
           <td>かけ放題の携帯をパソコンにつなぎ、AIが自動でかける</td></tr>
         <tr><th class="lab">相手に見える番号</th>
-          <td class="rec">AI：03・050など／担当者：080・090</td>
+          <td>AI：03・050など／担当者：080・090</td>
           <td>03・050など</td>
           <td>要確認</td>
-          <td>070・080・090</td>
+          <td class="rec">070・080・090</td>
           <td>080・090（出てもらいやすい）</td></tr>
         <tr><th class="lab">費用の目安</th>
-          <td class="rec">AIの電話：今の回線で1コール約4〜10円（国内回線に替えると約1〜4円）／SMS：1通約3円／担当者の電話：0円</td>
+          <td>AIの電話：今の回線で1コール約4〜10円（国内回線に替えると約1〜4円）／SMS：1通約3円／担当者の電話：0円</td>
           <td>1コール約1〜4円（固定あて1分約3円・携帯あて1分約12円）</td>
           <td>月1万円〜＋初期30万円（携帯あても定額）</td>
-          <td>月6,000円〜／1人（記事の情報・要確認）</td>
+          <td class="rec">月6,000円〜／1人（公式）。携帯回線はかけ放題で定額。1年契約・初期費用は見積もり</td>
           <td>通話料0円（端末代 月3,000円ほど）</td></tr>
         <tr><th class="lab">録音</th>
-          <td class="rec">AIの電話は全件自動で記録／担当者の電話はスマホにつける録音機（PLAUDなど）</td>
+          <td>AIの電話は全件自動で記録／担当者の電話はスマホにつける録音機（PLAUDなど）</td>
           <td>全件自動で記録</td>
           <td>全件録音の機能あり</td>
-          <td>全件自動で録音</td>
+          <td class="rec">全件自動で録音＋文字起こし（代理店の記録の決まりにも使える）</td>
           <td>別の録音機が必要</td></tr>
         <tr><th class="lab">規約</th>
-          <td class="rec"><span class="mk g">○</span>担当者が人の手でかけるので問題なし</td>
+          <td><span class="mk g">○</span>担当者が人の手でかけるので問題なし</td>
           <td><span class="mk y">△</span>自動発信してよいかを申込時に確認</td>
           <td><span class="mk g">○</span>自動発信が商品の機能。AIの声をつなげるかは確認</td>
-          <td><span class="mk y">△</span>人がかける前提。AIに話させてよいかは確認</td>
+          <td class="rec"><span class="mk y">△</span>規約に自動音声の禁止は書かれていないが、人が話す前提の商品。AIの声で話してよいかをトライアルで確認</td>
           <td><span class="mk" style="color:var(--off)">×</span>ドコモは「機械的な発信で、短い時間に長い・多数の通話を続けるもの」をかけ放題の対象外と明記（auも同様）。見つかると通常料金や停止のおそれ</td></tr>
         <tr><th class="lab">始めるまで</th>
-          <td class="rec">今すぐ（デモで動作済み）</td>
+          <td>今すぐ（デモで動作済み）</td>
           <td>申込〜数週間（会社の書類が必要）</td>
           <td>問い合わせ〜導入</td>
-          <td>問い合わせ〜導入</td>
+          <td class="rec">資料請求→1週間の無料トライアル（AIをつなぐ画面は作成済み）</td>
           <td>キャリアから書面でOKが出れば</td></tr>
         <tr><th class="lab">向いている使い道</th>
-          <td class="rec">①リード獲得</td>
+          <td>①リード獲得</td>
           <td>②商品として売る</td>
           <td>大量にかけるとき（①・②）</td>
-          <td>担当者の追いかけを本格化するとき</td>
+          <td class="rec">①リード獲得（080・090で出てもらえる）</td>
           <td>―</td></tr>
       </tbody>
     </table></div>
     <div class="callout"><b class="t">ポイント</b><ul>
       <li>携帯の強みは通話料の安さより<b>「080・090から電話すると出てもらえる」こと</b>。国内の法人回線なら携帯あてでも1コール約3〜4円なので、AIの電話を携帯のかけ放題に頼らなくても利益は残ります。</li>
-      <li>だから<b>「AIは法人回線、携帯のかけ放題は担当者が人の手で」</b>と分けるAが、規約の心配なく両方の良いところを取れる形です。</li>
+      <li>Dは、<b>携帯のかけ放題をコールシステムの会社が正式に商品にしているもの</b>なので、Eのように自分の携帯で隠れて自動発信するより安全です。AIの声で話してよいかだけをトライアルで確かめ、だめならA（AIは法人回線・携帯は担当者が人の手で）に切り替えます。</li>
     </ul></div>
   </div>
 </section>
@@ -357,9 +358,10 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-
 <section class="frame">
   <p class="flabel"><b>04</b>　そのまま選べる組み合わせ</p>
   <div class="panel">
-    <h2>3パターンから選んでいただくのが早いです</h2>
+    <h2>今回は「① × D × OKM名義」で組みます</h2>
     <div class="costs">
-      <div class="cost rec"><h3>パターン1　すぐ・小さく試す <span class="pill blue">おすすめ</span></h3><p class="cond">① リード獲得 × A 役割分担 × OKM名義</p><div class="big">今週から<small>　費用は数千円〜</small></div><p>OKMのリストに数百コール→OKの人にSMS→担当者が追いかけ。アポ率・費用を実測して、固定の業務委託の材料にする。</p></div>
+      <div class="cost rec"><h3>今回の形　携帯回線でAIがかける <span class="pill blue">これで組む</span></h3><p class="cond">① リード獲得 × D 携帯回線のコールシステム × OKM名義</p><div class="big">1月〜<small>　トライアル1週間は無料</small></div><p>トライアルでAIの声で話してよいかを確認→OKMのリスト100〜300件で試験→数字を見て本契約（1人 月6,000円〜）。</p></div>
+      <div class="cost"><h3>パターン1　すぐ・小さく試す（Dがだめなとき）</h3><p class="cond">① リード獲得 × A 役割分担 × OKM名義</p><div class="big">今週から<small>　費用は数千円〜</small></div><p>OKMのリストに数百コール→OKの人にSMS→担当者が追いかけ。アポ率・費用を実測して、固定の業務委託の材料にする。</p></div>
       <div class="cost"><h3>パターン2　商品にして売る</h3><p class="cond">② 商品として売る × B 国内の法人回線 × OKM名義</p><div class="big">2月〜<small>　1月に1社で試験</small></div><p>OKM名義で回線を契約し、基本料0円・1コール20円＋伴走費で販売。パターン1の実績を営業材料にする。</p></div>
       <div class="cost"><h3>パターン3　定額で大量にかける</h3><p class="cond">① か ② × C かけ放題付きのコールシステム</p><div class="big">初期30万円〜<small>　月1万円〜</small></div><p>携帯あても定額で自動発信。かける量が多くなってから検討する形。</p></div>
     </div>
@@ -368,15 +370,42 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-
 
 <!-- 05 決めていただきたいこと -->
 <section class="frame">
-  <p class="flabel"><b>05</b>　パターン1を始めるのにいただきたいもの</p>
+  <p class="flabel"><b>05</b>　Dで始めるのにいただきたいもの</p>
   <div class="panel">
     <h2>この4つがそろえば、すぐ試験を始められます</h2>
     <div class="asks">
-      <div class="ask"><span class="n">1</span><div><h3>OKMの名前で名乗ってよいか <span class="to">小林さん</span></h3><p>AIの冒頭を「株式会社OKマーケティングの伊藤です」にします。台本は事前にお見せし、会話は全件記録、「もうかけないで」と言われた番号には二度とかけません。</p><p class="q">AIがかける日本の電話番号をOKM名義で取るため、登記簿（履歴事項全部証明書）の写しを1部いただきたいです</p></div></div>
+      <div class="ask"><span class="n">1</span><div><h3>OKMの名前で名乗り、トライアルを申し込んでよいか <span class="to">小林さん</span></h3><p>Comdesk Leadの資料請求・1週間の無料トライアルをOKM名義で申し込みます（入力は伊藤が行います）。AIの冒頭は「株式会社OKマーケティングの伊藤です」にします。台本は事前にお見せし、会話は全件記録、「もうかけないで」と言われた番号には二度とかけません。</p><p class="q">申し込みに会社名・住所・担当者の連絡先が要ります。本契約（1年）の前に、費用と結果を必ずご相談します</p></div></div>
       <div class="ask"><span class="n">2</span><div><h3>最初にかけるリスト <span class="to">小林さん</span></h3><p>OKMにある携帯のリスト（会社名か名前・電話番号）を、まず100〜300件ほど。CSVかスプレッドシートでいただければ、そのまま読み込めます。</p></div></div>
       <div class="ask"><span class="n">3</span><div><h3>何をご案内して、何を送るか <span class="to">小林さん</span></h3><p>案内する商材と、SMSで送る資料・LP・動画のリンク。これに合わせて台本と声を作ります（録り直し不要）。</p></div></div>
-      <div class="ask"><span class="n">4</span><div><h3>追いかけの担当の方 <span class="to">小林さん</span></h3><p>SMSでOKをもらった相手に電話する方。その方のスマホで「SMSを送る」「電話する」ボタンが使えるようにします。</p><p class="q">お金の分け方は、試験の数字が出てから伊藤から叩き台をお持ちします</p></div></div>
+      <div class="ask"><span class="n">4</span><div><h3>AIのそばで見守る担当の方 <span class="to">小林さん</span></h3><p>AIの電話をイヤホンで聞き、料金の質問などが出たらボタン1つで代わって話す方。SMSでOKをもらった相手への追いかけもお願いします。</p><p class="q">お金の分け方は、試験の数字が出てから伊藤から叩き台をお持ちします</p></div></div>
     </div>
+  </div>
+</section>
+
+<!-- 06 Dで組んだ形 -->
+<section class="frame">
+  <p class="flabel"><b>06</b>　Dで組んだ形（つなぎ方）</p>
+  <div class="panel">
+    <h2>Comdesk Leadの電話に、AIをつなぎます</h2>
+    <p class="lead">Comdesk Leadは、携帯の番号で発信できて、携帯回線のかけ放題が使え、全件を自動で録音・文字起こしするコールシステムです。ただし<b>AIが自動で会話する機能は無い</b>ので、Comdeskのパソコン用アプリの音声を、伊藤が作ったAIの画面につなぎます。</p>
+    <div class="flowd">
+      <div class="bx"><b>相手の電話</b><span>080・090から着信するので出てもらいやすい</span></div><div class="ar">⇄</div>
+      <div class="bx"><b>Comdesk Lead（パソコンのアプリ）</b><span>携帯回線のかけ放題で発信・次の番号へ自動で発信・全件録音と文字起こし</span></div><div class="ar">⇄</div>
+      <div class="bx"><b>パソコンの中の見えない線</b><span>無料のソフトで、通話の音をAIへ、AIの声をComdeskへ</span></div><div class="ar">⇄</div>
+      <div class="bx me"><b>AIの画面（作成済み）</b><span>相手が出たら話し始める・返事で次のセリフを選ぶ・担当者がボタン1つで代わる・結果を記録</span></div>
+    </div>
+    <div class="status" style="margin-top:16px">
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>相手が出たら話す</b><small>呼び出し音や留守電では話し出さない</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>録音のお知らせ</b><small>Comdeskの規約どおり、最初に「この通話は録音させていただいております」</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>担当者に代わる</b><small>料金の質問などで合図→そのまま人が話す</small></div></div>
+      <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/></svg></span><div><b>トライアルで確認</b><small>AIの声で話してよいか・アプリの音声設定・通話の開始/終了の通知</small></div></div>
+    </div>
+    <div class="callout"><b class="t">進める順番</b><ul>
+      <li><b>1.</b> OKM名義で資料請求・1週間の無料トライアルを申し込む（05-1のOKが出たら伊藤が入力）</li>
+      <li><b>2.</b> トライアルで「AIの声で話してよいか」を確認し、AIの画面とつないで社内の番号に試しにかける</li>
+      <li><b>3.</b> OKMのリスト100〜300件で試験→つながった率・SMSのOK率・アポ数を出す</li>
+      <li><b>4.</b> 数字を見て本契約（1人 月6,000円〜・1年契約・初期費用は見積もり）。AIの声がだめと言われたら、A（役割分担）に切り替える</li>
+    </ul></div>
   </div>
 </section>
 
