@@ -70,6 +70,12 @@ h3{font-size:17px;color:var(--navy);margin:26px 0 8px}
 .uk2 ul{padding-left:1.2em}
 .uk2 code{white-space:nowrap;word-break:keep-all}
 @media (max-width:760px){.uk2{grid-template-columns:1fr}}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:10px 0 4px}
+.dl a{display:inline-flex;align-items:center;gap:10px;background:var(--g);color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;padding:12px 22px;border-radius:12px;box-shadow:0 4px 14px rgba(6,199,85,.28);transition:background .15s,transform .15s}
+.dl a:hover{background:var(--gd);transform:translateY(-1px)}
+.dl a:focus-visible{outline:3px solid #9fe3bd;outline-offset:2px}
+.dl small{font-size:12.5px;color:var(--sub)}
+@media (max-width:520px){.dl a{width:100%;justify-content:center;white-space:nowrap;font-size:15px;padding:13px 14px}}
 /* できること */
 .cando{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 18px}
 .cando div{border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;background:#fff}
@@ -179,10 +185,10 @@ footer{max-width:1180px;margin:0 auto;padding:26px 22px 60px;color:var(--sub);fo
   <p class="lead">アイ・ステーションで動いている「議事録BOT」を、別の会社で立ち上げるための手順書です。会社で用意するもの、設置の手順、動作確認、運用の注意点、そして裏側のしくみをまとめました。チェックを入れると、上の「準備」の進み具合が増えていきます（このブラウザに保存されます）。</p>
   <div class="flow3">
     <div><b>STEP 1〜5</b><span>会社で用意する</span><em>LINE公式・サーバー・パソコン など</em></div>
-    <div><b>STEP 6〜7</b><span>技術担当が設置</span><em>伊藤からプログラムを受け取り、置いてLINEとつなぐ</em></div>
+    <div><b>STEP 6〜7</b><span>技術担当が設置</span><em>プログラムをダウンロードして置き、LINEとつなぐ</em></div>
     <div><b>STEP 8〜9</b><span>確認して運用開始</span><em>テスト用グループで試してから本番へ</em></div>
   </div>
-  <p class="meta">目安の期間：準備（契約・アカウント作成）1〜3日 ／ 設置 半日〜1日 ／ 確認 1日（翌朝の自動の議事録まで見るため）　·　2026年11月26日 版（12月16日 更新：STEP 6 に「プログラム一式の受け取り方」を追加）</p>
+  <p class="meta">目安の期間：準備（契約・アカウント作成）1〜3日 ／ 設置 半日〜1日 ／ 確認 1日（翌朝の自動の議事録まで見るため）　·　2026年11月26日 版（12月16日 更新：STEP 6 からプログラム一式をダウンロードできるようにしました）</p>
 </div></header>
 
 <div class="wrap">
@@ -262,7 +268,7 @@ footer{max-width:1180px;margin:0 auto;padding:26px 22px 60px;color:var(--sub);fo
     <li><b>最初に入れるグループ</b>：まずテスト用のグループで試し、その後に本番のグループへ。</li>
     <li><b>LINEのプラン変更・メンバー追加を誰がするか</b>：アカウントの管理者を決めておきます。</li>
   </ul></div>
-  <div class="box note"><b class="h">作業用のパソコンは、Mac・Windows どちらでも使えます</b>プログラムがパソコンの種類を見分けて、自動で合う部品を使います。手順は「4. 手順」で Mac／Windows を選ぶと切り替わります。<ul><li><b>Mac（M1以降）</b>：録音の文字起こしが速い（30分の録音で約2分）</li><li><b>Windows</b>：録音の文字起こしの速さはパソコンの性能しだい（NVIDIAのグラフィック〈GPU〉付きなら速い。無い場合、1時間の録音で数十分かかることがあります）</li><li>グループのトークの議事録づくりは、どちらでも同じです</li></ul><span style="font-size:13px;color:var(--sub)">※Windows版は2026年11月に追加しました。最初の設置のときに、伊藤も一緒に動作を確かめます。</span></div>
+  <div class="box note"><b class="h">作業用のパソコンは、Mac・Windows どちらでも使えます</b>プログラムがパソコンの種類を見分けて、自動で合う部品を使います。手順は「4. 手順」で Mac／Windows を選ぶと切り替わります。<ul><li><b>Mac（M1以降）</b>：録音の文字起こしが速い（30分の録音で約2分）</li><li><b>Windows</b>：録音の文字起こしの速さはパソコンの性能しだい（NVIDIAのグラフィック〈GPU〉付きなら速い。無い場合、1時間の録音で数十分かかることがあります）</li><li>グループのトークの議事録づくりは、どちらでも同じです</li></ul><span style="font-size:13px;color:var(--sub)">※Windows版は2026年11月に追加しました。Windowsの実機での設置例はまだ少ないため、うまくいかないときは伊藤までご連絡ください。</span></div>
   <p style="font-size:13.5px;color:var(--sub)">※作業用のパソコンを用意できない場合は、文字起こしとAIを有料のAPI（使った分だけの従量課金）で動かす形に作り変える必要があります。その場合はプログラムを作り変える必要があるため、先に伊藤（Teams）へご連絡ください。費用は2026年11月時点の目安です。</p>
 </section>
 
@@ -309,28 +315,19 @@ footer{max-width:1180px;margin:0 auto;padding:26px 22px 60px;color:var(--sub);fo
     <li><label><input type="checkbox" data-k="s5c"><span>Gmailのアドレスとアプリパスワードを技術担当へ安全に渡す</span></label></li>
   </ul></div></div>
 
-  <div class="step" id="uketori"><div class="shead"><div class="snum"><small>STEP</small>6</div><b>プログラムを受け取って設置する</b><div class="r"><span class="who w1">会社</span><span class="who w2">技術担当</span><span class="time">半日〜1日</span></div></div>
+  <div class="step" id="uketori"><div class="shead"><div class="snum"><small>STEP</small>6</div><b>プログラムをダウンロードして設置する</b><div class="r"><span class="who w1">会社</span><span class="who w2">技術担当</span><span class="time">半日〜1日</span></div></div>
   <div class="sbody">
-  <div class="box note uk"><b class="h">📦 プログラム一式の受け取り方（「伊藤に相談」の中身）</b>
-    <p>議事録BOTのプログラムはインターネットに公開していないため、どこかからダウンロードすることはできません。<b>伊藤から直接お渡しします。</b>次の流れで受け取ってから、下のチェック項目に進んでください。</p>
-    <ol>
-      <li><b>Teamsで伊藤（伊藤 大峻）に「議事録BOTのプログラムがほしい」と連絡する</b>。そのとき、次の4つを書いてください。
-        <ul>
-          <li>導入する会社の名前</li>
-          <li>設置をする技術担当の方のお名前とメールアドレス</li>
-          <li>作業用のパソコンは Mac か Windows か（STEP 4 で決めたもの）</li>
-          <li>設置をする予定日（Windowsの場合は、最初の設置のときに伊藤も一緒に動作を確かめるため）</li>
-        </ul></li>
-      <li><b>伊藤が、プログラム一式を1つのZIPファイルにして、技術担当の方へ直接送ります。</b></li>
-      <li><b>技術担当の方がZIPファイルを開き、下のチェック項目の2つ目から進めます。</b></li>
-    </ol>
+  <div class="box note uk"><b class="h">📦 プログラム一式のダウンロード</b>
+    <p>議事録BOTのプログラムは、ここからダウンロードできます。<b>伊藤への連絡は要りません。</b>技術担当の方がダウンロードして、そのまま設置に進めます。</p>
+    <div class="dl"><a href="https://drive.google.com/uc?export=download&amp;id=1fKcpk6xtzDFMErxp2Scz9OEDX8VUuCSS" rel="noopener">⬇ プログラム一式をダウンロード</a><small>gijiroku-bot.zip（約80KB）・2026年12月16日 版</small></div>
+    <p>ZIPを開くと <code>gijiroku-bot</code> フォルダができます。中の <b>README.md（設置の説明書）</b>に、STEP 6〜7 で打つコマンドを上から順に全部書いてあります。</p>
     <div class="uk2">
-      <div><b>✅ 受け取るもの</b>（アイ・ステーションで今動いているのと同じプログラム）
+      <div><b>✅ 中に入っているもの</b>（アイ・ステーションで今動いているのと同じプログラム）
         <ul>
           <li><code>server</code>：サーバーに置く「受付のプログラム」（LINEの会話を受け取り、議事録のページを表示する）</li>
           <li><code>worker</code>：作業用のパソコンに置く「作業係のプログラム」（文字起こしとAIで議事録を作る）</li>
-          <li><code>deploy</code>：設置用のファイル（サーバーで常に動かす設定・HTTPSの設定・Windowsの自動設置スクリプト）</li>
-          <li>設定ファイルのひな形（<code>.env.example</code>）と、設置の説明書</li>
+          <li><code>deploy</code>：設置用のファイル（サーバーで常に動かす設定・HTTPSの設定・Mac／Windowsの自動設置スクリプト）</li>
+          <li>設定ファイルのひな形（<code>.env.example</code>）と、設置の説明書（<code>README.md</code>）</li>
         </ul></div>
       <div><b>🚫 入っていないもの</b>（導入する会社で新しく作ります）
         <ul>
@@ -338,14 +335,14 @@ footer{max-width:1180px;margin:0 auto;padding:26px 22px 60px;color:var(--sub);fo
           <li>LINEの鍵・合言葉・パスワード類（STEP 5・7 と「7. 技術担当向けメモ」の手順で、自分の会社のものを作ります）</li>
         </ul></div>
     </div>
-    <p style="margin-bottom:0">設置を社内の技術担当で行うのが難しい場合や、作業用のパソコンを用意できない場合も、1 の連絡のときにあわせて書いてください。</p>
+    <p style="margin-bottom:0">会社名は設定ファイルの <code>COMPANY_NAME</code> に書くと、議事録のページ・メール・AIの議事録に出ます。このダウンロードのリンクは、導入にかかわる方の中だけで共有してください。</p>
   </div>
   <ul class="chk">
-    <li><label><input type="checkbox" data-k="s6a"><span>伊藤からプログラム一式（ZIPファイル）を受け取る<small>受け取り方は、すぐ上の「プログラム一式の受け取り方」のとおり（Teamsで伊藤に連絡 → ZIPファイルが技術担当の方に届く）</small></span></label></li>
-    <li><label><input type="checkbox" data-k="s6b"><span>サーバー：Node.js（20以上）と Caddy（HTTPSを自動でつける）を入れ、受付のプログラムを置いて設定ファイルを書き、常に動くようにする<small>設定の項目は「7. 技術担当向けメモ」</small></span></label></li>
-    <li class="os-mac"><label><input type="checkbox" data-k="s6c"><span>Mac：Node.js（20以上）・ffmpeg・Python と文字起こしの部品（mlx-whisper）を入れ、作業係のプログラムを置いて、Macが起動したら自動で動くように登録する（launchd）</span></label></li>
+    <li><label><input type="checkbox" data-k="s6a"><span>上のボタンからプログラム一式（gijiroku-bot.zip）をダウンロードして開く<small>中の README.md（設置の説明書）を見ながら、次の項目に進みます</small></span></label></li>
+    <li><label><input type="checkbox" data-k="s6b"><span>サーバー：README.md の「1. サーバー」のとおりに、Node.js（20以上）と Caddy（HTTPSを自動でつける）を入れ、受付のプログラムを置いて設定ファイル（.env）を書き、常に動くようにする<small>設定の項目は .env.example の説明と「7. 技術担当向けメモ」</small></span></label></li>
+    <li class="os-mac"><label><input type="checkbox" data-k="s6c"><span>Mac：道具を入れて（<code>brew install node ffmpeg</code>）、プログラム一式のフォルダで設置スクリプトを実行する<small><code>bash deploy/mac/install-worker.sh --server-base https://（ページのアドレス） --worker-token （合言葉） --company "会社名"</code><br>文字起こしの部品（mlx-whisper）を入れる → 設定ファイルを作る → 動作確認 → Macにログインしたら自動で動く登録、まで自動でやります</small></span></label></li>
     <li class="os-win"><label><input type="checkbox" data-k="s6c-win1"><span>Windows：PowerShell で道具を入れる<small><code>winget install OpenJS.NodeJS.LTS Python.Python.3.12 Gyan.FFmpeg</code>（入れたら PowerShell を開き直す）</small></span></label></li>
-    <li class="os-win"><label><input type="checkbox" data-k="s6c-win2"><span>Windows：プログラム一式のフォルダで、設置スクリプトを実行する<small><code>powershell -NoProfile -ExecutionPolicy Bypass -File deploy\windows\install-worker.ps1 -ServerBase https://（ページのアドレス） -WorkerToken （合言葉）</code><br>文字起こしの部品（faster-whisper）を入れる → 設定ファイルを作る → 動作確認 → スリープしない設定 → サインインしたら自動で動く登録、まで自動でやります</small></span></label></li>
+    <li class="os-win"><label><input type="checkbox" data-k="s6c-win2"><span>Windows：プログラム一式のフォルダで、設置スクリプトを実行する<small><code>powershell -NoProfile -ExecutionPolicy Bypass -File deploy\windows\install-worker.ps1 -ServerBase https://（ページのアドレス） -WorkerToken （合言葉） -CompanyName "会社名"</code><br>文字起こしの部品（faster-whisper）を入れる → 設定ファイルを作る → 動作確認 → スリープしない設定 → サインインしたら自動で動く登録、まで自動でやります</small></span></label></li>
     <li class="os-win"><label><input type="checkbox" data-k="s6c-win3"><span>Windows：作業用のパソコンはサインインしたままにしておく<small>画面ロックはOK。サインアウトすると作業係も止まります</small></span></label></li>
     <li><label><input type="checkbox" data-k="s6e"><span>パソコンで <code>node worker.mjs --check</code> を実行し、全部 ✅ になるのを確かめる<small>Node.js・サーバー・ffmpeg・文字起こしの部品・Claude がそろっているかを表示します</small></span></label></li>
     <li><label><input type="checkbox" data-k="s6d"><span>ブラウザで <code>https://（ページのアドレス）/health</code> を開き、動いていることを確かめる</span></label></li>
@@ -417,6 +414,7 @@ footer{max-width:1180px;margin:0 auto;padding:26px 22px 60px;color:var(--sub);fo
   <h3>サーバーの設定ファイル（.env）の主な項目</h3>
   <div class="tbl"><table>
     <tr><th>項目</th><th>入れるもの</th></tr>
+    <tr><td><code>COMPANY_NAME</code></td><td>会社名（議事録のページ・メール・AIの議事録に出る。作業用パソコンの worker/.env にも入れる＝設置スクリプトが自動で入れる）</td></tr>
     <tr><td><code>PUBLIC_BASE</code></td><td>ページのアドレス（例：https://gijiroku.会社名.co.jp）</td></tr>
     <tr><td><code>WORKER_TOKEN</code></td><td>サーバーとパソコンの合言葉（長いランダムな文字列・パソコン側にも同じものを入れる）</td></tr>
     <tr><td><code>ADMIN_TOKEN</code>／<code>ADMIN_CODE</code></td><td>状況ページの合言葉／LINEで「管理者登録」するときの合言葉</td></tr>
@@ -434,7 +432,7 @@ footer{max-width:1180px;margin:0 auto;padding:26px 22px 60px;color:var(--sub);fo
     <tr><th>STEP</th><th>やること</th><th>担当</th></tr>
     <tr><td class="c">1〜2</td><td>LINE公式アカウントを作って設定する</td><td><span class="who w1">会社</span>（設定は技術担当でも可）</td></tr>
     <tr><td class="c">3〜5</td><td>サーバー・ドメイン・パソコン・Claude・Gmailを用意する</td><td><span class="who w1">会社</span></td></tr>
-    <tr><td class="c">6</td><td>伊藤にTeamsで連絡して、プログラム一式（ZIPファイル）を受け取る（<a href="#uketori">受け取り方</a>）</td><td><span class="who w1">会社</span> → <span class="who w3">伊藤</span>が技術担当へ送る</td></tr>
+    <tr><td class="c">6</td><td>プログラム一式（ZIPファイル）をダウンロードする（<a href="#uketori">STEP 6 のボタン</a>）</td><td><span class="who w2">技術担当</span></td></tr>
     <tr><td class="c">6〜7</td><td>プログラムを設置して、LINEとつなぐ</td><td><span class="who w2">技術担当</span></td></tr>
     <tr><td class="c">8</td><td>テスト用のグループで動作確認</td><td><span class="who w1">会社</span>＋<span class="who w2">技術担当</span></td></tr>
     <tr><td class="c">9</td><td>本番のグループに招待・見られる人の設定</td><td><span class="who w1">会社</span></td></tr>
