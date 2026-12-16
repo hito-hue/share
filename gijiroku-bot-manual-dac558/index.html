@@ -3,6 +3,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <title>議事録BOT 導入マニュアル｜運用できる状態までの手順と、裏側のしくみ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -57,6 +61,15 @@ h3{font-size:17px;color:var(--navy);margin:26px 0 8px}
 .note{background:var(--note-bg);border:1px solid #c9e1f7}.note b.h{color:#1f62ad}
 .ok{background:var(--ok-bg);border:1px solid #c5ebd4}.ok b.h{color:#0b7a3d}
 .box ul,.box ol{margin:4px 0 0;padding-left:1.3em}
+.box p{margin:4px 0 8px}
+.uk ol>li{margin:6px 0}
+.uk ol ul{margin:2px 0 4px;font-size:13.5px}
+.uk2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 6px}
+.uk2>div{background:#fff;border:1px solid #d6e6f6;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.75}
+.uk2 b{color:var(--navy)}
+.uk2 ul{padding-left:1.2em}
+.uk2 code{white-space:nowrap;word-break:keep-all}
+@media (max-width:760px){.uk2{grid-template-columns:1fr}}
 /* できること */
 .cando{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 18px}
 .cando div{border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;background:#fff}
@@ -166,10 +179,10 @@ footer{max-width:1180px;margin:0 auto;padding:26px 22px 60px;color:var(--sub);fo
   <p class="lead">アイ・ステーションで動いている「議事録BOT」を、別の会社で立ち上げるための手順書です。会社で用意するもの、設置の手順、動作確認、運用の注意点、そして裏側のしくみをまとめました。チェックを入れると、上の「準備」の進み具合が増えていきます（このブラウザに保存されます）。</p>
   <div class="flow3">
     <div><b>STEP 1〜5</b><span>会社で用意する</span><em>LINE公式・サーバー・パソコン など</em></div>
-    <div><b>STEP 6〜7</b><span>技術担当が設置</span><em>プログラムを置いてLINEとつなぐ</em></div>
+    <div><b>STEP 6〜7</b><span>技術担当が設置</span><em>伊藤からプログラムを受け取り、置いてLINEとつなぐ</em></div>
     <div><b>STEP 8〜9</b><span>確認して運用開始</span><em>テスト用グループで試してから本番へ</em></div>
   </div>
-  <p class="meta">目安の期間：準備（契約・アカウント作成）1〜3日 ／ 設置 半日〜1日 ／ 確認 1日（翌朝の自動の議事録まで見るため）　·　2026年11月26日 版</p>
+  <p class="meta">目安の期間：準備（契約・アカウント作成）1〜3日 ／ 設置 半日〜1日 ／ 確認 1日（翌朝の自動の議事録まで見るため）　·　2026年11月26日 版（12月16日 更新：STEP 6 に「プログラム一式の受け取り方」を追加）</p>
 </div></header>
 
 <div class="wrap">
@@ -250,7 +263,7 @@ footer{max-width:1180px;margin:0 auto;padding:26px 22px 60px;color:var(--sub);fo
     <li><b>LINEのプラン変更・メンバー追加を誰がするか</b>：アカウントの管理者を決めておきます。</li>
   </ul></div>
   <div class="box note"><b class="h">作業用のパソコンは、Mac・Windows どちらでも使えます</b>プログラムがパソコンの種類を見分けて、自動で合う部品を使います。手順は「4. 手順」で Mac／Windows を選ぶと切り替わります。<ul><li><b>Mac（M1以降）</b>：録音の文字起こしが速い（30分の録音で約2分）</li><li><b>Windows</b>：録音の文字起こしの速さはパソコンの性能しだい（NVIDIAのグラフィック〈GPU〉付きなら速い。無い場合、1時間の録音で数十分かかることがあります）</li><li>グループのトークの議事録づくりは、どちらでも同じです</li></ul><span style="font-size:13px;color:var(--sub)">※Windows版は2026年11月に追加しました。最初の設置のときに、伊藤も一緒に動作を確かめます。</span></div>
-  <p style="font-size:13.5px;color:var(--sub)">※作業用のパソコンを用意できない場合は、文字起こしとAIを有料のAPI（使った分だけの従量課金）で動かす形に作り変える必要があります。その場合は別途ご相談ください。費用は2026年11月時点の目安です。</p>
+  <p style="font-size:13.5px;color:var(--sub)">※作業用のパソコンを用意できない場合は、文字起こしとAIを有料のAPI（使った分だけの従量課金）で動かす形に作り変える必要があります。その場合はプログラムを作り変える必要があるため、先に伊藤（Teams）へご連絡ください。費用は2026年11月時点の目安です。</p>
 </section>
 
 <section id="steps">
@@ -296,9 +309,39 @@ footer{max-width:1180px;margin:0 auto;padding:26px 22px 60px;color:var(--sub);fo
     <li><label><input type="checkbox" data-k="s5c"><span>Gmailのアドレスとアプリパスワードを技術担当へ安全に渡す</span></label></li>
   </ul></div></div>
 
-  <div class="step"><div class="shead"><div class="snum"><small>STEP</small>6</div><b>プログラムを設置する</b><div class="r"><span class="who w2">技術担当</span><span class="time">半日〜1日</span></div></div>
-  <div class="sbody"><ul class="chk">
-    <li><label><input type="checkbox" data-k="s6a"><span>プログラム一式を受け取る<small>受け渡しの方法は伊藤とご相談ください</small></span></label></li>
+  <div class="step" id="uketori"><div class="shead"><div class="snum"><small>STEP</small>6</div><b>プログラムを受け取って設置する</b><div class="r"><span class="who w1">会社</span><span class="who w2">技術担当</span><span class="time">半日〜1日</span></div></div>
+  <div class="sbody">
+  <div class="box note uk"><b class="h">📦 プログラム一式の受け取り方（「伊藤に相談」の中身）</b>
+    <p>議事録BOTのプログラムはインターネットに公開していないため、どこかからダウンロードすることはできません。<b>伊藤から直接お渡しします。</b>次の流れで受け取ってから、下のチェック項目に進んでください。</p>
+    <ol>
+      <li><b>Teamsで伊藤（伊藤 大峻）に「議事録BOTのプログラムがほしい」と連絡する</b>。そのとき、次の4つを書いてください。
+        <ul>
+          <li>導入する会社の名前</li>
+          <li>設置をする技術担当の方のお名前とメールアドレス</li>
+          <li>作業用のパソコンは Mac か Windows か（STEP 4 で決めたもの）</li>
+          <li>設置をする予定日（Windowsの場合は、最初の設置のときに伊藤も一緒に動作を確かめるため）</li>
+        </ul></li>
+      <li><b>伊藤が、プログラム一式を1つのZIPファイルにして、技術担当の方へ直接送ります。</b></li>
+      <li><b>技術担当の方がZIPファイルを開き、下のチェック項目の2つ目から進めます。</b></li>
+    </ol>
+    <div class="uk2">
+      <div><b>✅ 受け取るもの</b>（アイ・ステーションで今動いているのと同じプログラム）
+        <ul>
+          <li><code>server</code>：サーバーに置く「受付のプログラム」（LINEの会話を受け取り、議事録のページを表示する）</li>
+          <li><code>worker</code>：作業用のパソコンに置く「作業係のプログラム」（文字起こしとAIで議事録を作る）</li>
+          <li><code>deploy</code>：設置用のファイル（サーバーで常に動かす設定・HTTPSの設定・Windowsの自動設置スクリプト）</li>
+          <li>設定ファイルのひな形（<code>.env.example</code>）と、設置の説明書</li>
+        </ul></div>
+      <div><b>🚫 入っていないもの</b>（導入する会社で新しく作ります）
+        <ul>
+          <li>アイ・ステーションの議事録・トークの記録・メンバーの情報</li>
+          <li>LINEの鍵・合言葉・パスワード類（STEP 5・7 と「7. 技術担当向けメモ」の手順で、自分の会社のものを作ります）</li>
+        </ul></div>
+    </div>
+    <p style="margin-bottom:0">設置を社内の技術担当で行うのが難しい場合や、作業用のパソコンを用意できない場合も、1 の連絡のときにあわせて書いてください。</p>
+  </div>
+  <ul class="chk">
+    <li><label><input type="checkbox" data-k="s6a"><span>伊藤からプログラム一式（ZIPファイル）を受け取る<small>受け取り方は、すぐ上の「プログラム一式の受け取り方」のとおり（Teamsで伊藤に連絡 → ZIPファイルが技術担当の方に届く）</small></span></label></li>
     <li><label><input type="checkbox" data-k="s6b"><span>サーバー：Node.js（20以上）と Caddy（HTTPSを自動でつける）を入れ、受付のプログラムを置いて設定ファイルを書き、常に動くようにする<small>設定の項目は「7. 技術担当向けメモ」</small></span></label></li>
     <li class="os-mac"><label><input type="checkbox" data-k="s6c"><span>Mac：Node.js（20以上）・ffmpeg・Python と文字起こしの部品（mlx-whisper）を入れ、作業係のプログラムを置いて、Macが起動したら自動で動くように登録する（launchd）</span></label></li>
     <li class="os-win"><label><input type="checkbox" data-k="s6c-win1"><span>Windows：PowerShell で道具を入れる<small><code>winget install OpenJS.NodeJS.LTS Python.Python.3.12 Gyan.FFmpeg</code>（入れたら PowerShell を開き直す）</small></span></label></li>
@@ -391,15 +434,16 @@ footer{max-width:1180px;margin:0 auto;padding:26px 22px 60px;color:var(--sub);fo
     <tr><th>STEP</th><th>やること</th><th>担当</th></tr>
     <tr><td class="c">1〜2</td><td>LINE公式アカウントを作って設定する</td><td><span class="who w1">会社</span>（設定は技術担当でも可）</td></tr>
     <tr><td class="c">3〜5</td><td>サーバー・ドメイン・パソコン・Claude・Gmailを用意する</td><td><span class="who w1">会社</span></td></tr>
+    <tr><td class="c">6</td><td>伊藤にTeamsで連絡して、プログラム一式（ZIPファイル）を受け取る（<a href="#uketori">受け取り方</a>）</td><td><span class="who w1">会社</span> → <span class="who w3">伊藤</span>が技術担当へ送る</td></tr>
     <tr><td class="c">6〜7</td><td>プログラムを設置して、LINEとつなぐ</td><td><span class="who w2">技術担当</span></td></tr>
     <tr><td class="c">8</td><td>テスト用のグループで動作確認</td><td><span class="who w1">会社</span>＋<span class="who w2">技術担当</span></td></tr>
     <tr><td class="c">9</td><td>本番のグループに招待・見られる人の設定</td><td><span class="who w1">会社</span></td></tr>
   </table></div>
-  <p style="font-size:14.5px">わからないところは、伊藤までお気軽にご連絡ください。</p>
+  <p style="font-size:14.5px">わからないところは、Teamsで伊藤（伊藤 大峻）までお気軽にご連絡ください。</p>
 </section>
 </main>
 </div>
-<footer>議事録BOT 導入マニュアル　·　2026年11月26日 版　·　作成：伊藤 大峻</footer>
+<footer>議事録BOT 導入マニュアル　·　2026年11月26日 版（12月16日 更新）　·　作成：伊藤 大峻</footer>
 
 <script>
 (() => {
