@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 41.51">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #f7ff1a;
+        stroke-miterlimit: 10;
+        stroke-width: 3px;
+      }
+
+      .cls-2 {
+        fill: #0c161c;
+      }
+    </style>
+  </defs>
+  <g id="_デザイン" data-name="デザイン">
+    <rect class="cls-2" y="9.51" width="32" height="32"/>
+    <path class="cls-1" d="M2.63,19.39c3.47,3.85,6.95,7.69,10.42,11.54C18.32,20.85,23.59,10.77,28.86,.69"/>
+  </g>
+</svg>
