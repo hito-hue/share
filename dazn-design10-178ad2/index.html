@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DAZN For Business 広告用LP｜全体のデザイン10案</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f3f4f6;--dot:#d7dae0;--panel:#fff;--line:#e4e7ec;--line2:#eef0f3;
+  --ink:#101828;--sub:#475467;--muted:#98a2b3;
+  --navy:#17314c;--teal:#1fa5a3;--blue:#2563eb;--ok:#0f9d58;--okbg:#e8f6ee;--wait:#b54708;--waitbg:#fef3e2;--off:#b42318;--offbg:#fdecea;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.num,.kpi b,.badge{font-family:Inter,"Noto Sans JP",sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+
+/* 上のバー（Figmaのファイル名のような帯） */
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);min-width:0}
+.crumb .logo{width:22px;height:22px;border-radius:6px;background:var(--navy);display:grid;place-items:center;flex:none}
+.crumb .logo svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
+.crumb b{color:var(--ink);font-weight:700}
+.chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.chip.ok i{background:var(--ok)}.chip.wait i{background:#f79009}.chip.off i{background:var(--off)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 56px}
+.frame{margin-top:30px}
+.frame:first-child{margin-top:4px}
+.flabel{font-size:12px;color:var(--muted);font-weight:500;margin:0 0 8px 2px;letter-spacing:.02em}
+.flabel b{color:var(--sub);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:24px}
+h1{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.35;font-weight:700;letter-spacing:.01em}
+h2{margin:0;font-size:18px;font-weight:700}
+.lead{margin:6px 0 0;color:var(--sub)}
+.hint{font-size:12px;color:var(--muted)}
+.sp-only{display:none}
+@media(max-width:1000px){.sp-only{display:inline}}
+
+/* 概要 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.kpi span{display:block;font-size:12px;color:var(--sub)}
+.kpi b{display:block;font-size:24px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+.kpi small{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.kpi.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpi.dark span,.kpi.dark small{color:#c7d2df}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.st{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.st .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
+.st .ic svg{width:12px;height:12px;fill:none;stroke-width:2.6}
+.st.ok .ic{background:var(--okbg)}.st.ok .ic svg{stroke:var(--ok)}
+.st.wait .ic{background:var(--waitbg)}.st.wait .ic svg{stroke:var(--wait)}
+.st b{display:block;font-size:13px}
+.st small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+@media(max-width:900px){.kpis,.status{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.kpis,.status{grid-template-columns:1fr}}
+
+/* 流れ（スマホ画面を横に並べる） */
+.flowhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px;margin-top:20px;position:relative}
+.step{position:relative;min-width:0}
+.step:not(:last-child)::after{content:"";position:absolute;top:calc(64px + 38%);right:-24px;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.06);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 6px;border-radius:6px;background:var(--navy);color:#fff;font-size:11px;font-weight:700}
+.step h3{margin:6px 0 0;font-size:14px;font-weight:700;line-height:1.4}
+.step p{margin:2px 0 10px;font-size:12px;color:var(--sub);line-height:1.55;min-height:4.65em}
+.step.noarrow::after{display:none}
+.phone{position:relative;border-radius:26px;background:#0b1220;padding:7px;box-shadow:0 12px 24px -14px rgba(16,24,40,.55)}
+.phone a{display:block;border-radius:20px;overflow:hidden;background:#fff}
+.phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:34%;height:5px;border-radius:5px;background:#0b1220;z-index:1;opacity:.0}
+.phone img{width:100%;aspect-ratio:1/2;object-fit:cover;object-position:top}
+.tagimg{position:absolute;top:14px;right:14px;z-index:2;font-size:11px;font-weight:700;color:#fff;background:rgba(16,24,40,.78);border-radius:6px;padding:1px 7px}
+.branch{margin-top:26px;padding-top:20px;border-top:1px dashed var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px;align-items:start}
+.branch .note{grid-column:span 2}
+.branch .note{font-size:13px;color:var(--sub)}
+.branch .note b{color:var(--ink)}
+@media(max-width:1000px){
+  .flow{display:flex;overflow-x:auto;gap:28px;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .flow .step{flex:0 0 200px;scroll-snap-align:start}
+  .step:not(:last-child)::after{right:-23px}
+  .branch{grid-template-columns:1fr 1fr}
+  .branch .note{grid-column:1/-1}
+}
+
+/* 社内の流れ */
+.inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px 32px;margin-top:20px;align-items:start}
+.inner .full{grid-column:1/-1}
+.col h3{margin:6px 0 2px;font-size:15px;font-weight:700}
+.col>p{margin:0 0 12px;font-size:12.5px;color:var(--sub)}
+.browser{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 8px 20px -14px rgba(16,24,40,.45)}
+.browser .bar{height:26px;background:#f2f4f7;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:5px;padding:0 10px;font-size:11px;color:var(--muted)}
+.browser .bar i{width:8px;height:8px;border-radius:50%;background:#d0d5dd}
+.browser .bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser+.browser{margin-top:12px}
+.cap{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.5}
+.phones2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.phones2 .phone{border-radius:22px;padding:6px}
+.phones2 .phone a{border-radius:17px}
+.todo{list-style:none;margin:0;padding:0;counter-reset:t}
+.todo li{position:relative;padding:0 0 14px 34px;counter-increment:t}
+.todo li::before{content:counter(t);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#eef2f6;color:var(--navy);font:700 12px/22px Inter,sans-serif;text-align:center}
+.todo li:not(:last-child)::after{content:"";position:absolute;left:10.5px;top:26px;bottom:2px;width:1px;background:var(--line)}
+.todo b{display:block;font-size:13px}
+.todo span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6}
+.pipe{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pipe em{font-style:normal;font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:#fff;color:var(--sub)}
+.pipe em.on{border-color:#bfd3ea;background:#eef4fb;color:var(--navy);font-weight:600}
+.callout{margin-top:22px;display:flex;gap:14px;align-items:flex-start;border:1px solid #c7dafc;background:#f2f7ff;border-radius:12px;padding:14px 16px}
+.callout .ic{width:30px;height:30px;border-radius:8px;background:var(--blue);display:grid;place-items:center;flex:none}
+.callout .ic svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2}
+.callout b{display:block;font-size:14px}
+.callout span{display:block;font-size:13px;color:var(--sub)}
+@media(max-width:1000px){.inner{grid-template-columns:1fr}}
+
+/* Meta */
+.meta{display:grid;grid-template-columns:1fr 1.5fr;gap:26px;margin-top:18px;align-items:start}
+dl.spec{margin:0;display:grid;grid-template-columns:auto 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+dl.spec dt,dl.spec dd{margin:0;padding:10px 14px;border-bottom:1px solid var(--line2);font-size:13px}
+dl.spec dt{background:#f9fafb;color:var(--sub);white-space:nowrap}
+dl.spec dd{line-height:1.6}
+dl.spec dt:nth-last-of-type(1),dl.spec dd:last-of-type{border-bottom:0}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 7px;margin-right:4px}
+.pill.off{background:var(--offbg);color:var(--off)}.pill.wait{background:var(--waitbg);color:var(--wait)}.pill.ok{background:var(--okbg);color:var(--ok)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.shots .wide{grid-column:1/-1}
+@media(max-width:1000px){.meta{grid-template-columns:1fr}}
+@media(max-width:560px){.shots{grid-template-columns:1fr}}
+
+/* バナー→LPの組み合わせ */
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 22px}
+.pair{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.pair h3{margin:0 0 10px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.pair h3 .n{width:22px;height:22px;border-radius:6px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 12px Inter,sans-serif}
+.pair .imgs{display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;gap:6px}
+.pair .imgs img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.pair .arr{color:var(--muted);text-align:center;font-weight:700}
+.pair .cap{display:grid;grid-template-columns:1fr 18px 1fr;gap:6px;font-size:11.5px;color:var(--muted);margin-top:4px}
+.pair .cap span:nth-child(2){visibility:hidden}
+.pair p{margin:8px 0 0;font-size:12.5px;color:var(--sub);line-height:1.6}
+@media(max-width:900px){.pairs{grid-template-columns:minmax(0,1fr)}}
+
+/* 確認事項 */
+.asks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+.ask{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+@media(max-width:560px){.ask{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px}.panel{padding:18px 14px}table.calc th,table.calc td,table.calc td.r{white-space:normal}}
+.ask .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 13px Inter,sans-serif}
+.ask h3{margin:2px 0 4px;font-size:15px;font-weight:700}
+.ask p{margin:0;color:var(--sub);font-size:13.5px}
+.ask .q{margin-top:8px;font-size:13.5px;color:var(--ink);background:#f9fafb;border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 8px 8px 0}
+table.calc{border-collapse:collapse;margin-top:10px;font-size:13px;width:100%;max-width:560px}
+table.calc th,table.calc td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+table.calc th{background:#f9fafb;font-weight:500;color:var(--sub);white-space:nowrap}
+table.calc td.r{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif;font-weight:600;white-space:nowrap}
+.copy{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.75;background:#fcfcfd}
+.copy dt{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:8px}
+.copy dt:first-child{margin-top:0}
+.copy dd{margin:0;white-space:pre-wrap}
+.url{font-family:Inter,"Noto Sans JP",sans-serif;font-size:12.5px;word-break:break-all;background:#f2f4f7;border-radius:6px;padding:1px 6px}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:560px){
+  table.calc,table.calc tbody,table.calc tr,table.calc th,table.calc td{display:block;width:100%}
+  table.calc tr{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:8px}
+  table.calc th,table.calc td,table.calc td.r{border:0;white-space:normal;text-align:left;padding:5px 10px}
+}
+
+.crumb .logo{background:#0c161c}
+.grid10{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.dp{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fcfcfd}
+.dp.rec{border-color:#c7dafc;background:#f7faff}
+.dp .hd{display:flex;align-items:center;gap:8px}
+.dp h3{margin:0;font-size:15.5px;font-weight:700}
+.rtag{font-size:11px;font-weight:700;color:var(--blue);border:1px solid #c7dafc;background:#eef4ff;border-radius:6px;padding:0 6px}
+.dp .mood{margin:6px 0 0;font-size:12.5px;color:var(--sub);line-height:1.6}
+.dp .pics{display:grid;grid-template-columns:118px minmax(0,1fr) 120px;gap:12px;margin-top:12px;align-items:start}
+.dp .phone{border-radius:20px;padding:5px}
+.dp .phone a{border-radius:16px}
+.dp .phone img{aspect-ratio:390/844;object-fit:cover}
+.dp .browser img{aspect-ratio:1366/820;object-fit:cover;object-position:top}
+.dp .full{height:236px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;background:#fff;-webkit-overflow-scrolling:touch}
+.dp .full img{width:100%}
+.dp .lbl{font-size:10.5px;color:var(--muted);margin:0 0 4px}
+.dp dl{margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:12.5px;line-height:1.6}
+.dp dt{color:var(--muted);white-space:nowrap}
+.dp dd{margin:0}
+.dp .open{display:inline-flex;gap:6px;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--blue);text-decoration:none}
+table.map{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
+table.map th,table.map td{border-bottom:1px solid var(--line2);padding:10px;text-align:left;vertical-align:top;line-height:1.6}
+table.map th{background:#f9fafb;color:var(--sub);font-weight:600;font-size:12px;white-space:nowrap}
+table.map td.a{font-weight:700;white-space:nowrap}
+.tblw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+@media(max-width:1100px){.grid10{grid-template-columns:1fr}}
+@media(max-width:560px){.dp .pics{grid-template-columns:110px minmax(0,1fr)}.dp .full{grid-column:1/-1;height:200px}}
+</style>
+
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <div class="crumb"><span class="logo"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/><path d="M9 20h6"/></svg></span>アイ・ステーション<span>/</span><b>DAZN For Business 広告用LP｜全体のデザイン 10案</b></div>
+  <div class="chips"><span class="chip ok"><i></i>10案 作成済み</span><span class="chip ok"><i></i>中身は全案共通（確認済み）</span><span class="chip wait"><i></i>使う案 選択待ち</span></div>
+</div></div>
+<div class="wrap">
+
+<section class="frame"><p class="flabel"><b>00</b> 概要</p><div class="panel">
+  <h1>広告用LPの「全体のデザイン」を10パターン</h1>
+  <p class="lead">文章・料金・店舗の声・申し込みの流れ・フォームは10案とも同じです（12/16にDAZN公式と今のLPで確認した内容）。変えたのは、色・文字・レイアウト・写真の使い方だけです。最初の画面（FV）の10案とは組み合わせて使えます。</p>
+  <div class="kpis">
+    <div class="kpi dark"><span>案の数</span><b class="num">10</b><small>スマホ・PCの両方で確認済み</small></div>
+    <div class="kpi"><span>変えたもの</span><b style="font-size:17px">色・文字・並べ方</b><small>中身はすべて同じ</small></div>
+    <div class="kpi"><span>おすすめ</span><b class="num">01・03・09</b><small>今のLP準拠／写真を大きく／料金表を主役に</small></div>
+    <div class="kpi"><span>使い方</span><b style="font-size:17px">1つに決める</b><small>迷ったら2案を2週間ずつ比べる</small></div>
+  </div>
+  <div class="status">
+    <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><div><b>10案を作成</b><small>実物のページとして開けます</small></div></div>
+    <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></span><div><b>スマホ・PCで確認</b><small>崩れ・はみ出しなし</small></div></div>
+    <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><div><b>使う案を選ぶ</b><small>小林さん・公希さんと</small></div></div>
+    <div class="st wait"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><div><b>本番のLPに反映</b><small>公開先が決まりしだい</small></div></div>
+  </div>
+</div></section>
+
+<section class="frame"><p class="flabel"><b>01</b> デザイン 10案（画面をタップすると実物が開きます）</p><div class="panel">
+  <div class="grid10">
+<div class="dp rec">
+  <div class="hd"><span class="badge">01</span><h3>今のLP準拠（黒×黄）</h3><span class="rtag">おすすめ</span></div>
+  <p class="mood">今公開中のLP（dazn.cplp.bzmn.jp）と同じ見た目。DAZNらしい黒×黄。</p>
+  <div class="pics">
+    <div><p class="lbl">スマホ</p><div class="phone"><a href="d-01.html" target="_blank" rel="noopener"><img src="shots/d-01-sp.webp" alt="案01 スマホ" loading="lazy"></a></div></div>
+    <div><p class="lbl">PC</p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>PC</span></div><a href="d-01.html" target="_blank" rel="noopener"><img src="shots/d-01-pc.webp" alt="案01 PC" loading="lazy"></a></div>
+      <dl><dt>良い点</dt><dd>今のLPから広告で来た人にも違和感がない。DAZNのブランドと一番近い。</dd><dt>注意</dt><dd>暗い画面が長く続くので、スマホでは重たく見えることがある。</dd></dl>
+      <a class="open" href="d-01.html" target="_blank" rel="noopener">実物を開く（スマホ・PC）↗</a></div>
+    <div><p class="lbl">ページ全体（中をスクロール）</p><div class="full"><img src="shots/d-01-full.webp" alt="案01 ページ全体" loading="lazy"></div></div>
+  </div>
+</div>
+<div class="dp">
+  <div class="hd"><span class="badge">02</span><h3>白×黒（明るく、きちんと）</h3></div>
+  <p class="mood">白地に黒い文字、黄色は蛍光ペンの線と大事なボタンだけ。</p>
+  <div class="pics">
+    <div><p class="lbl">スマホ</p><div class="phone"><a href="d-02.html" target="_blank" rel="noopener"><img src="shots/d-02-sp.webp" alt="案02 スマホ" loading="lazy"></a></div></div>
+    <div><p class="lbl">PC</p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>PC</span></div><a href="d-02.html" target="_blank" rel="noopener"><img src="shots/d-02-pc.webp" alt="案02 PC" loading="lazy"></a></div>
+      <dl><dt>良い点</dt><dd>明るく読みやすい。法人向けの「ちゃんとした会社」の印象。料金や表が読みやすい。</dd><dt>注意</dt><dd>DAZNらしさ（黒×黄）は弱くなる。</dd></dl>
+      <a class="open" href="d-02.html" target="_blank" rel="noopener">実物を開く（スマホ・PC）↗</a></div>
+    <div><p class="lbl">ページ全体（中をスクロール）</p><div class="full"><img src="shots/d-02-full.webp" alt="案02 ページ全体" loading="lazy"></div></div>
+  </div>
+</div>
+<div class="dp rec">
+  <div class="hd"><span class="badge">03</span><h3>写真を大きく（スタジアムの熱気）</h3><span class="rtag">おすすめ</span></div>
+  <p class="mood">写真を画面いっぱいに使い、各章のあいだにも写真の帯を入れる。</p>
+  <div class="pics">
+    <div><p class="lbl">スマホ</p><div class="phone"><a href="d-03.html" target="_blank" rel="noopener"><img src="shots/d-03-sp.webp" alt="案03 スマホ" loading="lazy"></a></div></div>
+    <div><p class="lbl">PC</p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>PC</span></div><a href="d-03.html" target="_blank" rel="noopener"><img src="shots/d-03-pc.webp" alt="案03 PC" loading="lazy"></a></div>
+      <dl><dt>良い点</dt><dd>「お店が盛り上がる」雰囲気が一番伝わる。飲食店のオーナーに響きやすい。</dd><dt>注意</dt><dd>写真の利用許可が前提（今のLPの写真）。写真が多いぶん少し重い。</dd></dl>
+      <a class="open" href="d-03.html" target="_blank" rel="noopener">実物を開く（スマホ・PC）↗</a></div>
+    <div><p class="lbl">ページ全体（中をスクロール）</p><div class="full"><img src="shots/d-03-full.webp" alt="案03 ページ全体" loading="lazy"></div></div>
+  </div>
+</div>
+<div class="dp">
+  <div class="hd"><span class="badge">04</span><h3>雑誌風（読ませる）</h3></div>
+  <p class="mood">生成り色の紙に明朝体の見出し。章に番号を振り、記事のように読ませる。</p>
+  <div class="pics">
+    <div><p class="lbl">スマホ</p><div class="phone"><a href="d-04.html" target="_blank" rel="noopener"><img src="shots/d-04-sp.webp" alt="案04 スマホ" loading="lazy"></a></div></div>
+    <div><p class="lbl">PC</p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>PC</span></div><a href="d-04.html" target="_blank" rel="noopener"><img src="shots/d-04-pc.webp" alt="案04 PC" loading="lazy"></a></div>
+      <dl><dt>良い点</dt><dd>落ち着いていて信頼感がある。「よく考えて契約したい」オーナーに合う。他社のLPと見た目がかぶらない。</dd><dt>注意</dt><dd>スポーツの勢いは出にくい。ボタンが埋もれないよう黄色を残す。</dd></dl>
+      <a class="open" href="d-04.html" target="_blank" rel="noopener">実物を開く（スマホ・PC）↗</a></div>
+    <div><p class="lbl">ページ全体（中をスクロール）</p><div class="full"><img src="shots/d-04-full.webp" alt="案04 ページ全体" loading="lazy"></div></div>
+  </div>
+</div>
+<div class="dp">
+  <div class="hd"><span class="badge">05</span><h3>中継画面風（放送のテロップ）</h3></div>
+  <p class="mood">テレビ中継のテロップやスコア表示の形を借りた見せ方。</p>
+  <div class="pics">
+    <div><p class="lbl">スマホ</p><div class="phone"><a href="d-05.html" target="_blank" rel="noopener"><img src="shots/d-05-sp.webp" alt="案05 スマホ" loading="lazy"></a></div></div>
+    <div><p class="lbl">PC</p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>PC</span></div><a href="d-05.html" target="_blank" rel="noopener"><img src="shots/d-05-pc.webp" alt="案05 PC" loading="lazy"></a></div>
+      <dl><dt>良い点</dt><dd>スポーツ中継のサービスだと一目で分かる。料金をスコア表示のように見せられる。</dd><dt>注意</dt><dd>遊びが強く見えないよう、テロップは見出しだけに使う。</dd></dl>
+      <a class="open" href="d-05.html" target="_blank" rel="noopener">実物を開く（スマホ・PC）↗</a></div>
+    <div><p class="lbl">ページ全体（中をスクロール）</p><div class="full"><img src="shots/d-05-full.webp" alt="案05 ページ全体" loading="lazy"></div></div>
+  </div>
+</div>
+<div class="dp">
+  <div class="hd"><span class="badge">06</span><h3>ミニマル（文字と余白）</h3></div>
+  <p class="mood">白と黒と余白。写真は最初の1枚だけ。黄色はボタンだけ。</p>
+  <div class="pics">
+    <div><p class="lbl">スマホ</p><div class="phone"><a href="d-06.html" target="_blank" rel="noopener"><img src="shots/d-06-sp.webp" alt="案06 スマホ" loading="lazy"></a></div></div>
+    <div><p class="lbl">PC</p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>PC</span></div><a href="d-06.html" target="_blank" rel="noopener"><img src="shots/d-06-pc.webp" alt="案06 PC" loading="lazy"></a></div>
+      <dl><dt>良い点</dt><dd>落ち着いていて上品。情報が整理されて見える。表示も軽い。</dd><dt>注意</dt><dd>にぎやかさはない。お店の雰囲気は写真1枚に頼る。</dd></dl>
+      <a class="open" href="d-06.html" target="_blank" rel="noopener">実物を開く（スマホ・PC）↗</a></div>
+    <div><p class="lbl">ページ全体（中をスクロール）</p><div class="full"><img src="shots/d-06-full.webp" alt="案06 ページ全体" loading="lazy"></div></div>
+  </div>
+</div>
+<div class="dp">
+  <div class="hd"><span class="badge">07</span><h3>ネイビーの法人向け（信頼）</h3></div>
+  <p class="mood">紺色を基調にした、会社向けサービスの落ち着いた見た目。</p>
+  <div class="pics">
+    <div><p class="lbl">スマホ</p><div class="phone"><a href="d-07.html" target="_blank" rel="noopener"><img src="shots/d-07-sp.webp" alt="案07 スマホ" loading="lazy"></a></div></div>
+    <div><p class="lbl">PC</p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>PC</span></div><a href="d-07.html" target="_blank" rel="noopener"><img src="shots/d-07-pc.webp" alt="案07 PC" loading="lazy"></a></div>
+      <dl><dt>良い点</dt><dd>「正規販売代理店」「法人契約」の安心感が強く出る。チェーン店や会社の担当者に合う。</dd><dt>注意</dt><dd>DAZNの黄色が少なくなる。お店の楽しさは控えめ。</dd></dl>
+      <a class="open" href="d-07.html" target="_blank" rel="noopener">実物を開く（スマホ・PC）↗</a></div>
+    <div><p class="lbl">ページ全体（中をスクロール）</p><div class="full"><img src="shots/d-07-full.webp" alt="案07 ページ全体" loading="lazy"></div></div>
+  </div>
+</div>
+<div class="dp">
+  <div class="hd"><span class="badge">08</span><h3>やさしい（飲食店オーナー向け）</h3></div>
+  <p class="mood">生成り色と角の丸いカード。お店の人が話しかけられているような、やわらかい見た目。</p>
+  <div class="pics">
+    <div><p class="lbl">スマホ</p><div class="phone"><a href="d-08.html" target="_blank" rel="noopener"><img src="shots/d-08-sp.webp" alt="案08 スマホ" loading="lazy"></a></div></div>
+    <div><p class="lbl">PC</p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>PC</span></div><a href="d-08.html" target="_blank" rel="noopener"><img src="shots/d-08-pc.webp" alt="案08 PC" loading="lazy"></a></div>
+      <dl><dt>良い点</dt><dd>堅すぎず、個人経営のお店や居酒屋に親しみやすい。</dd><dt>注意</dt><dd>DAZNのシャープさは弱くなる。丸みを付けすぎると安っぽく見えるので控えめに。</dd></dl>
+      <a class="open" href="d-08.html" target="_blank" rel="noopener">実物を開く（スマホ・PC）↗</a></div>
+    <div><p class="lbl">ページ全体（中をスクロール）</p><div class="full"><img src="shots/d-08-full.webp" alt="案08 ページ全体" loading="lazy"></div></div>
+  </div>
+</div>
+<div class="dp rec">
+  <div class="hd"><span class="badge">09</span><h3>料金表を主役に（比べて決める）</h3><span class="rtag">おすすめ</span></div>
+  <p class="mood">最初の画面のすぐ下に、小規模・中規模の2つの料金プランを並べる。会社向けサービスによくある形。</p>
+  <div class="pics">
+    <div><p class="lbl">スマホ</p><div class="phone"><a href="d-09.html" target="_blank" rel="noopener"><img src="shots/d-09-sp.webp" alt="案09 スマホ" loading="lazy"></a></div></div>
+    <div><p class="lbl">PC</p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>PC</span></div><a href="d-09.html" target="_blank" rel="noopener"><img src="shots/d-09-pc.webp" alt="案09 PC" loading="lazy"></a></div>
+      <dl><dt>良い点</dt><dd>料金で検索した人がすぐに比べられる。「いくらかかるか」の不安を最初に消せる。</dd><dt>注意</dt><dd>料金を大きく出すので、料金の載せ方のOK（MIXI・DAZN側）が前提。</dd></dl>
+      <a class="open" href="d-09.html" target="_blank" rel="noopener">実物を開く（スマホ・PC）↗</a></div>
+    <div><p class="lbl">ページ全体（中をスクロール）</p><div class="full"><img src="shots/d-09-full.webp" alt="案09 ページ全体" loading="lazy"></div></div>
+  </div>
+</div>
+<div class="dp">
+  <div class="hd"><span class="badge">10</span><h3>斜めの切り返し（勢い）</h3></div>
+  <p class="mood">DAZNのロゴの切り欠きを思わせる斜めの線で、章を切り替える。黒・白・黄の3色。</p>
+  <div class="pics">
+    <div><p class="lbl">スマホ</p><div class="phone"><a href="d-10.html" target="_blank" rel="noopener"><img src="shots/d-10-sp.webp" alt="案10 スマホ" loading="lazy"></a></div></div>
+    <div><p class="lbl">PC</p><div class="browser"><div class="bar"><i></i><i></i><i></i><span>PC</span></div><a href="d-10.html" target="_blank" rel="noopener"><img src="shots/d-10-pc.webp" alt="案10 PC" loading="lazy"></a></div>
+      <dl><dt>良い点</dt><dd>スポーツらしいスピード感が出る。他の案より印象に残りやすい。</dd><dt>注意</dt><dd>斜めを使いすぎるとうるさくなる。章の境目だけに使う。</dd></dl>
+      <a class="open" href="d-10.html" target="_blank" rel="noopener">実物を開く（スマホ・PC）↗</a></div>
+    <div><p class="lbl">ページ全体（中をスクロール）</p><div class="full"><img src="shots/d-10-full.webp" alt="案10 ページ全体" loading="lazy"></div></div>
+  </div>
+</div>
+  </div>
+</div></section>
+
+<section class="frame"><p class="flabel"><b>02</b> 迷ったときの選び方</p><div class="panel">
+  <h2>何を一番伝えたいかで選ぶ</h2>
+  <div class="tblw" style="margin-top:14px"><table class="map"><tr><th>一番伝えたいこと</th><th>第一候補</th><th>第二候補</th></tr>
+<tr><td>DAZNらしさ・お店の盛り上がりを出したい</td><td class="a">01 今のLP準拠</td><td>03 写真を大きく／10 斜めの切り返し</td></tr>
+<tr><td>法人・チェーン店の担当者に信頼してほしい</td><td class="a">07 ネイビーの法人向け</td><td>02 白×黒</td></tr>
+<tr><td>料金で比べている人に、すぐ決めてほしい</td><td class="a">09 料金表を主役に</td><td>02 白×黒</td></tr>
+<tr><td>じっくり読んで納得してほしい</td><td class="a">04 雑誌風</td><td>06 ミニマル</td></tr>
+<tr><td>個人経営の居酒屋・飲食店に親しみやすく</td><td class="a">08 やさしい</td><td>03 写真を大きく</td></tr>
+<tr><td>スポーツ中継のサービスだと一目で伝えたい</td><td class="a">05 中継画面風</td><td>10 斜めの切り返し</td></tr>
+  </table></div>
+</div></section>
+
+<section class="frame"><p class="flabel"><b>03</b> 次の進め方</p><div class="panel">
+  <ol class="todo">
+    <li><b>使うデザインを1つ（迷えば2つ）選ぶ</b><span>おすすめは01（今のLP準拠）・03（写真を大きく）・09（料金表を主役に）</span></li>
+    <li><b>最初の画面（FV）の案と組み合わせて本番のLPにする</b><span>デザインは全体の見た目、FVは広告のキーワードごとに出し分け</span></li>
+    <li><b>公開先が決まりしだい公開して、広告を開始</b><span>2週間ごとに問い合わせの数を見て、良いほうに寄せる</span></li>
+  </ol>
+</div></section>
+
+</div>
+</body>
+</html>
