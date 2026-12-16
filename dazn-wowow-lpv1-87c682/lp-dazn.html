@@ -6,6 +6,7 @@
 <title>DAZN For Business（ビジネス）｜お店・飲食店向けの法人契約 1日あたり約473円〜｜正規販売代理店 アイ・ステーション</title>
 <meta name="description" content="お店でスポーツ中継を流すならDAZN For Business。飲食店・スポーツバー向けの店舗用契約を、正規販売代理店が無料でお見積りします。法人・個人事業主OK。">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c161c">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"><link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -51,7 +52,7 @@ header .tel img{width:18px;filter:brightness(0) invert(1)}
 .lab{display:inline-block;background:var(--y);color:#111;font-weight:900;font-size:12.5px;padding:3px 10px;letter-spacing:.04em}
 .fv h1{margin:14px 0 0;font-weight:900;line-height:1.2}
 .fv h1 .a{display:block;font-size:clamp(25px,4.4vw,44px)}
-.fv h1 .b{display:block;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(46px,8.6vw,92px);letter-spacing:.005em;line-height:1.02;margin-top:6px;text-transform:uppercase}
+.fv h1 .b{display:block;font-family:Oswald,sans-serif;font-weight:700;font-size:clamp(42px,7.6vw,84px);letter-spacing:.01em;line-height:1.05;margin-top:4px}
 .fv .lead{margin:14px 0 0;font-size:14.5px;color:var(--dim);max-width:560px}
 .price{display:flex;align-items:flex-end;gap:14px;margin:26px 0 0;flex-wrap:wrap}
 .price .k{font-weight:900;font-size:15px;line-height:1.25;border-left:3px solid var(--y);padding-left:10px}
@@ -61,7 +62,7 @@ header .tel img{width:18px;filter:brightness(0) invert(1)}
 .pts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin:20px 0 0;max-width:620px}
 .pts div{padding:10px 6px;text-align:center;font-size:11.5px;line-height:1.4;font-weight:700}
 .pts div+div{border-left:1px solid var(--line)}
-.pts b{display:block;font-size:16px;color:var(--y);font-weight:900}
+.pts b{display:block;font-size:16px;color:#fff;font-weight:900}
 .ctas{display:grid;gap:10px;margin:22px 0 0;max-width:620px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;background:var(--y);color:#111;font-weight:900;font-size:17px;position:relative;transition:transform .15s}
 .btn:after{content:"";width:8px;height:8px;border-top:2.5px solid #111;border-right:2.5px solid #111;transform:rotate(45deg);position:absolute;right:20px}
@@ -98,12 +99,11 @@ header .tel img{width:18px;filter:brightness(0) invert(1)}
 .adv p:before{content:"— ";color:var(--w)}
 .adv img{width:56px;opacity:.9}
 .eff{display:grid;grid-template-columns:1fr;gap:12px;margin:40px auto 0;max-width:800px}
-.eff div{border:1px solid var(--line);text-align:center;padding:22px 16px 0}
-.eff .n{font-size:14.5px;font-weight:700;line-height:1.6;margin:0}
-.eff .big{margin:6px 0 0;font-weight:900;font-size:18px;white-space:nowrap}
-.eff .big b{font-family:Oswald;color:var(--y);font-size:46px;line-height:1;margin-right:4px;vertical-align:-.08em}
-.eff .s{border-top:1px solid var(--line);margin:18px 6px 0;padding:8px 0 10px;font-size:12.5px;font-weight:700}
-.vnote{font-size:11.5px;color:var(--dim);text-align:right;max-width:800px;margin:10px auto 0}
+.eff div{border:1px solid var(--line);text-align:center;padding:20px 18px 0;display:flex;flex-direction:column;justify-content:space-between}
+.eff .q{margin:auto 0;font-size:15px;font-weight:700;line-height:1.8}
+.eff em{font-style:normal;font-family:Oswald,"Noto Sans JP";color:var(--y);font-size:1.55em;font-weight:700;margin:0 2px;line-height:1;white-space:nowrap;vertical-align:-.04em}
+.eff .s{border-top:1px solid rgba(255,255,255,.5);margin:16px 0 0;padding:9px 0 11px;font-size:12.5px;font-weight:700}
+.vnote{font-size:11px;color:var(--dim);max-width:800px;margin:12px auto 0}
 /* 料金 */
 .pricebox{border:1px solid var(--line);max-width:760px;margin:0 auto}
 .pricebox .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:4px 16px;padding:30px 20px 24px;border-bottom:1px solid var(--line)}
@@ -124,7 +124,7 @@ header .tel img{width:18px;filter:brightness(0) invert(1)}
 .slash{display:grid;grid-template-columns:1fr;gap:18px;margin:0 0 56px}
 .slash p{margin:0;font-weight:700;font-size:16px;line-height:1.6}
 .slash p em{font-style:normal;color:var(--y);font-size:20px;font-weight:900}
-.grid6{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-width:1px 0 0 1px}
+.grid6{display:grid;grid-template-columns:1fr;border:1px solid var(--line);border-width:1px 0 0 1px}
 .grid6 div{border:1px solid var(--line);border-width:0 1px 1px 0;padding:0 12px 18px;text-align:center;background:rgba(12,22,28,.55)}
 .grid6 b{display:inline-block;background:#fff;color:#111;font-size:11.5px;padding:0 8px;margin:0 0 12px}
 .grid6 p{margin:0;font-size:13.5px;font-weight:700;line-height:1.7}
@@ -180,7 +180,7 @@ header .tel img{width:18px;filter:brightness(0) invert(1)}
 .form .ip{height:34px;background:var(--g)}
 .form .ip.ta{height:88px}
 .form label.r{font-weight:500}
-.form .agree{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;padding:18px 0 4px}
+.form .agree{text-align:center;font-size:12.5px;line-height:1.7;padding:18px 0 4px;margin:0}
 .form .agree u{text-decoration:underline}
 .send{display:block;max-width:560px;margin:14px auto 0;background:var(--y);color:#111;text-align:center;font-weight:900;padding:14px}
 .telbox{border:1px solid var(--line);max-width:560px;margin:56px auto 0;padding:20px}
@@ -198,14 +198,19 @@ footer nav{font-size:12px;color:var(--dim)}
 footer nav a{padding:0 10px}
 footer nav a+a{border-left:1px solid rgba(255,255,255,.5)}
 /* スマホ下のボタン */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 2fr;box-shadow:0 -6px 20px rgba(0,0,0,.35)}
-.sticky a{display:flex;align-items:center;justify-content:center;gap:6px;height:58px;font-weight:900;font-size:15px}
-.sticky .t{background:var(--bk2);border-top:1px solid var(--line)}
-.sticky .t img{width:18px;filter:brightness(0) invert(1)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1.9fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(12,22,28,.96);border-top:1px solid rgba(255,255,255,.14);transition:transform .25s ease}
+.sticky.off{transform:translateY(110%)}
+.sticky a{display:flex;align-items:center;justify-content:center;gap:6px;height:46px;font-weight:900;font-size:14.5px}
+.sticky .t{border:1px solid rgba(255,255,255,.6)}
+.sticky .t img{width:16px;filter:brightness(0) invert(1)}
 .sticky .w{background:var(--y);color:#111}
 /* PCの右の帯（公開中のLPと同じ） */
 .side{display:none}
 @media (max-width:899px){
+  .pricebox dl div{grid-template-columns:108px 1fr}
+  .pricebox dt,.pricebox dd{padding:13px 14px}
+  .grid6 div{padding-bottom:16px}
+  .brk span{font-size:15px;padding:4px 22px}
   .fv{min-height:0}
   .fv .in{padding-top:56px;padding-bottom:34px}
   .pts b{font-size:14px}
@@ -223,6 +228,7 @@ footer nav a+a{border-left:1px solid rgba(255,255,255,.5)}
   .slash p{padding:0 24px;position:relative}
   .slash p+p:before{content:"";position:absolute;left:-2px;top:6%;height:88%;border-left:1.5px solid var(--w);transform:skewX(-14deg)}
   .grid6{grid-template-columns:repeat(3,1fr)}
+  .grid6 div{padding-bottom:18px}
   .sports{grid-template-columns:repeat(3,1fr)}
   .sticky{display:none}
   footer{padding-bottom:40px}
@@ -291,12 +297,12 @@ footer nav a+a{border-left:1px solid rgba(255,255,255,.5)}
       <div><div><h3><span>リピーターづくりに</span></h3><p>スポーツ観戦をされる方は、お店のファンになりやすい</p></div><img src="img/d2-pict-advantage3.svg" alt=""></div>
     </div>
     <div class="eff">
-      <div><p class="n">北海道コンサドーレ札幌の試合を配信する日は</p><p class="big"><b>6〜7</b>割増加</p><p class="s">北海道 / スポーツバー</p></div>
-      <div><p class="n">クライマックスシリーズでは通常時の</p><p class="big"><b>1.5</b>倍の集客</p><p class="s">神奈川県 / レストラン</p></div>
-      <div><p class="n">アウェイ戦を放送する時は、ホーム戦と比べ</p><p class="big"><b>10</b>倍の集客</p><p class="s">全国チェーン / スポーツバー</p></div>
-      <div><p class="n">サッカー日本代表戦で、コロナの影響後はじめて満席に。クライマックスシリーズでは通常より</p><p class="big"><b>2〜3</b>割増</p><p class="s">東京都 / スポーツバー（当時の放映内容）</p></div>
+      <div><p class="q">コンサドーレ札幌の試合を配信する日は、<em>6〜7割</em>増加。</p><p class="s">北海道 / スポーツバー</p></div>
+      <div><p class="q">クライマックスシリーズでは<br>通常時の<em>1.5倍</em>の集客。</p><p class="s">神奈川県 / レストラン</p></div>
+      <div><p class="q">アウェイ戦を放送する時は、<br>ホーム戦と比べ<em>10倍</em>の集客があった。</p><p class="s">全国チェーン / スポーツバー</p></div>
+      <div><p class="q">サッカー日本代表戦を放映したら、コロナの影響後初めて満席になった。野球のクライマックスシリーズでは、通常の<em>2〜3割</em>増えた。</p><p class="s">東京都 / スポーツバー</p></div>
     </div>
-    <p class="vnote">※導入店舗様が実感した集客効果です。効果を保証するものではありません。</p>
+    <p class="vnote">※導入店舗様の声です。効果を保証するものではありません。</p>
   </div>
 </section>
 
@@ -348,7 +354,7 @@ footer nav a+a{border-left:1px solid rgba(255,255,255,.5)}
         <li>スポーツ観戦を通じた<span class="y">お客様同士の交流</span></li>
       </ul>
     </div>
-    <p class="vnote">※導入店舗様の感想です（日本代表戦などは当時の放映内容）。効果を保証するものではありません。写真はイメージです。</p>
+    <p class="vnote">※導入店舗様の声です（内容は導入当時のもの）。効果を保証するものではありません。写真はイメージです。</p>
   </div>
 </section>
 
@@ -434,6 +440,11 @@ footer nav a+a{border-left:1px solid rgba(255,255,255,.5)}
 </footer>
 
 <div class="side"><span class="en">DAZN FOR BUSINESS</span><small>お気軽にお問い合わせください</small><a href="#form">WEBでお問い合わせ　›</a></div>
-<div class="sticky"><a class="t" href="tel:0120993108"><img src="img/d2-icon_tel.svg" alt="">電話</a><a class="w" href="#form">無料でお見積り</a></div>
+<div class="sticky off" id="sticky"><a class="t" href="tel:0120993108"><img src="img/d2-icon_tel.svg" alt="">電話</a><a class="w" href="#form">無料でお見積り</a></div>
+<script>
+// 最初の画面のボタンが見えている間は、下の固定ボタンを出さない（同じボタンが2つ並ばないように）
+(()=>{const s=document.getElementById('sticky'),c=document.querySelector('.ctas');if(!s||!c||!('IntersectionObserver'in window)){s&&s.classList.remove('off');return}
+new IntersectionObserver(([e])=>s.classList.toggle('off',e.isIntersecting||e.boundingClientRect.top>0)).observe(c)})();
+</script>
 </body>
 </html>
