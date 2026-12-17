@@ -1,0 +1,16 @@
+[
+ {
+  "file": "aicall-standard.json",
+  "id": "aicall-standard",
+  "name": "AIコール標準（伊藤の声）",
+  "createdAt": "2026-12-12 21:00:00",
+  "source": "aicall"
+ },
+ {
+  "file": "sample-yoyaku.json",
+  "id": "sample-yoyaku",
+  "name": "【見本】予約電話AIのご案内（飲食・美容向け）",
+  "createdAt": "2026-12-16 18:50",
+  "source": "sample"
+ }
+]

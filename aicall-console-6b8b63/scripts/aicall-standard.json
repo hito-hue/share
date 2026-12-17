@@ -1,0 +1,3196 @@
+{
+ "id": "aicall-standard",
+ "name": "AIコール標準（伊藤の声）",
+ "version": "2.2",
+ "source": "aicall",
+ "scenes": [
+  {
+   "id": "F00001",
+   "name": "入口のあいさつ",
+   "key": "open",
+   "nodes": [
+    {
+     "id": "P00001",
+     "name": "入口のあいさつ",
+     "type": "play",
+     "key": "open",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00001",
+       "text": "お忙しいところ、失礼いたします。わたくし、伊藤と申します。本日は、社長様にご提案がありまして、お電話いたしました。今、お時間一分ほど、よろしいでしょうか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00001",
+       "intent_id": "I00001",
+       "target_id": "J00001"
+      },
+      {
+       "id": "O00002",
+       "intent_id": "I00002",
+       "target_id": "J00002"
+      },
+      {
+       "id": "O00003",
+       "intent_id": "I00003",
+       "target_id": "J00003"
+      },
+      {
+       "id": "O00004",
+       "intent_id": "I00004",
+       "target_id": "J00004"
+      },
+      {
+       "id": "O00005",
+       "intent_id": "I00005",
+       "target_id": "J00005"
+      },
+      {
+       "id": "O00006",
+       "intent_id": "I00006",
+       "target_id": "J00005"
+      },
+      {
+       "id": "O00007",
+       "intent_id": "I00007",
+       "target_id": "J00006"
+      },
+      {
+       "id": "O00008",
+       "intent_id": "I00008",
+       "target_id": "J00007"
+      },
+      {
+       "id": "O00009",
+       "intent_id": "I00009",
+       "target_id": "J00005"
+      },
+      {
+       "id": "O00010",
+       "intent_id": "I00010",
+       "target_id": "J00008"
+      },
+      {
+       "id": "O00011",
+       "intent_id": "I00011",
+       "target_id": "J00005"
+      },
+      {
+       "id": "O00012",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00013",
+       "intent_id": "_miss",
+       "target_id": "J00008"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00001",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00002",
+     "name": "資料だけでも",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00014,P00014",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    },
+    {
+     "id": "J00003",
+     "name": "忙しい",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00019,P00019",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 260,
+     "left": 520
+    },
+    {
+     "id": "J00004",
+     "name": "担当不在",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00021,P00021",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 370,
+     "left": 520
+    },
+    {
+     "id": "J00005",
+     "name": "提案",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00003,P00003",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 480,
+     "left": 520
+    },
+    {
+     "id": "J00006",
+     "name": "考え中",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00005,P00005",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 590,
+     "left": 520
+    },
+    {
+     "id": "J00007",
+     "name": "送り先を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00015,P00015",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 700,
+     "left": 520
+    },
+    {
+     "id": "J00008",
+     "name": "名乗り直し",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00002,P00002",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 810,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00002",
+   "name": "名乗り直し",
+   "key": "who",
+   "nodes": [
+    {
+     "id": "P00002",
+     "name": "名乗り直し",
+     "type": "play",
+     "key": "who",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00002",
+       "text": "失礼いたしました。電話営業の自動化をお手伝いしている、伊藤と申します。一分ほどで終わりますので、お話だけでも、よろしいでしょうか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00014",
+       "intent_id": "I00001",
+       "target_id": "J00009"
+      },
+      {
+       "id": "O00015",
+       "intent_id": "I00002",
+       "target_id": "J00010"
+      },
+      {
+       "id": "O00016",
+       "intent_id": "I00003",
+       "target_id": "J00011"
+      },
+      {
+       "id": "O00017",
+       "intent_id": "I00004",
+       "target_id": "J00012"
+      },
+      {
+       "id": "O00018",
+       "intent_id": "I00005",
+       "target_id": "J00013"
+      },
+      {
+       "id": "O00019",
+       "intent_id": "I00006",
+       "target_id": "J00013"
+      },
+      {
+       "id": "O00020",
+       "intent_id": "I00007",
+       "target_id": "J00014"
+      },
+      {
+       "id": "O00021",
+       "intent_id": "I00008",
+       "target_id": "J00015"
+      },
+      {
+       "id": "O00022",
+       "intent_id": "I00009",
+       "target_id": "J00013"
+      },
+      {
+       "id": "O00023",
+       "intent_id": "I00010",
+       "target_id": "J00013"
+      },
+      {
+       "id": "O00024",
+       "intent_id": "I00011",
+       "target_id": "J00013"
+      },
+      {
+       "id": "O00025",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00026",
+       "intent_id": "_miss",
+       "target_id": "J00016"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00009",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00010",
+     "name": "資料だけでも",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00014,P00014",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    },
+    {
+     "id": "J00011",
+     "name": "忙しい",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00019,P00019",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 260,
+     "left": 520
+    },
+    {
+     "id": "J00012",
+     "name": "担当不在",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00021,P00021",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 370,
+     "left": 520
+    },
+    {
+     "id": "J00013",
+     "name": "提案",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00003,P00003",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 480,
+     "left": 520
+    },
+    {
+     "id": "J00014",
+     "name": "考え中",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00005,P00005",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 590,
+     "left": 520
+    },
+    {
+     "id": "J00015",
+     "name": "送り先を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00015,P00015",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 700,
+     "left": 520
+    },
+    {
+     "id": "J00016",
+     "name": "聞き返し（言葉は聞こえたが判断できない）",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00027,P00027",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 810,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00003",
+   "name": "提案",
+   "key": "pitch",
+   "nodes": [
+    {
+     "id": "P00003",
+     "name": "提案",
+     "type": "play",
+     "key": "pitch",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00003",
+       "text": "ありがとうございます。いま、電話営業の人手や、録音の手間で、お困りではありませんか。AIが代わりに電話をかけて、興味のある方だけを、担当者におつなぎします。一度、十五分ほどのオンラインで、実際の画面をお見せできればと思いますが、いかがでしょうか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00027",
+       "intent_id": "I00001",
+       "target_id": "J00017"
+      },
+      {
+       "id": "O00028",
+       "intent_id": "I00002",
+       "target_id": "J00018"
+      },
+      {
+       "id": "O00029",
+       "intent_id": "I00003",
+       "target_id": "J00019"
+      },
+      {
+       "id": "O00030",
+       "intent_id": "I00004",
+       "target_id": "J00019"
+      },
+      {
+       "id": "O00031",
+       "intent_id": "I00005",
+       "target_id": "J00020"
+      },
+      {
+       "id": "O00032",
+       "intent_id": "I00006",
+       "target_id": "J00020"
+      },
+      {
+       "id": "O00033",
+       "intent_id": "I00007",
+       "target_id": "J00021"
+      },
+      {
+       "id": "O00034",
+       "intent_id": "I00008",
+       "target_id": "J00022"
+      },
+      {
+       "id": "O00035",
+       "intent_id": "I00009",
+       "target_id": "J00023"
+      },
+      {
+       "id": "O00036",
+       "intent_id": "I00010",
+       "target_id": "J00024"
+      },
+      {
+       "id": "O00037",
+       "intent_id": "I00011",
+       "target_id": "J00020"
+      },
+      {
+       "id": "O00038",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00039",
+       "intent_id": "_miss",
+       "target_id": "J00025"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00017",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00018",
+     "name": "資料だけでも",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00014,P00014",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    },
+    {
+     "id": "J00019",
+     "name": "忙しい",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00019,P00019",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 260,
+     "left": 520
+    },
+    {
+     "id": "J00020",
+     "name": "日程を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00007,P00007",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 370,
+     "left": 520
+    },
+    {
+     "id": "J00021",
+     "name": "考え中",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00005,P00005",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 480,
+     "left": 520
+    },
+    {
+     "id": "J00022",
+     "name": "送り先を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00015,P00015",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 590,
+     "left": 520
+    },
+    {
+     "id": "J00023",
+     "name": "料金の質問",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00006,P00006",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 700,
+     "left": 520
+    },
+    {
+     "id": "J00024",
+     "name": "サービスの説明",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00004,P00004",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 810,
+     "left": 520
+    },
+    {
+     "id": "J00025",
+     "name": "聞き返し（言葉は聞こえたが判断できない）",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00027,P00027",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 920,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00004",
+   "name": "サービスの説明",
+   "key": "who2",
+   "nodes": [
+    {
+     "id": "P00004",
+     "name": "サービスの説明",
+     "type": "play",
+     "key": "who2",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00004",
+       "text": "電話営業を、AIで自動化するサービスです。実際の画面を、十五分ほどでお見せできます。ご興味はございますか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00040",
+       "intent_id": "I00001",
+       "target_id": "J00026"
+      },
+      {
+       "id": "O00041",
+       "intent_id": "I00002",
+       "target_id": "J00027"
+      },
+      {
+       "id": "O00042",
+       "intent_id": "I00003",
+       "target_id": "J00028"
+      },
+      {
+       "id": "O00043",
+       "intent_id": "I00004",
+       "target_id": "J00028"
+      },
+      {
+       "id": "O00044",
+       "intent_id": "I00005",
+       "target_id": "J00029"
+      },
+      {
+       "id": "O00045",
+       "intent_id": "I00006",
+       "target_id": "J00029"
+      },
+      {
+       "id": "O00046",
+       "intent_id": "I00007",
+       "target_id": "J00030"
+      },
+      {
+       "id": "O00047",
+       "intent_id": "I00008",
+       "target_id": "J00031"
+      },
+      {
+       "id": "O00048",
+       "intent_id": "I00009",
+       "target_id": "J00032"
+      },
+      {
+       "id": "O00049",
+       "intent_id": "I00010",
+       "target_id": "J00029"
+      },
+      {
+       "id": "O00050",
+       "intent_id": "I00011",
+       "target_id": "J00029"
+      },
+      {
+       "id": "O00051",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00052",
+       "intent_id": "_miss",
+       "target_id": "J00033"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00026",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00027",
+     "name": "資料だけでも",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00014,P00014",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    },
+    {
+     "id": "J00028",
+     "name": "忙しい",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00019,P00019",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 260,
+     "left": 520
+    },
+    {
+     "id": "J00029",
+     "name": "日程を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00007,P00007",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 370,
+     "left": 520
+    },
+    {
+     "id": "J00030",
+     "name": "考え中",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00005,P00005",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 480,
+     "left": 520
+    },
+    {
+     "id": "J00031",
+     "name": "送り先を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00015,P00015",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 590,
+     "left": 520
+    },
+    {
+     "id": "J00032",
+     "name": "料金の質問",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00006,P00006",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 700,
+     "left": 520
+    },
+    {
+     "id": "J00033",
+     "name": "聞き返し（言葉は聞こえたが判断できない）",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00027,P00027",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 810,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00005",
+   "name": "考え中",
+   "key": "think",
+   "nodes": [
+    {
+     "id": "P00005",
+     "name": "考え中",
+     "type": "play",
+     "key": "think",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00005",
+       "text": "ありがとうございます。まずは、十五分ほど、画面をご覧いただくだけでも、かまいません。いかがでしょうか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00053",
+       "intent_id": "I00001",
+       "target_id": "J00034"
+      },
+      {
+       "id": "O00054",
+       "intent_id": "I00002",
+       "target_id": "J00035"
+      },
+      {
+       "id": "O00055",
+       "intent_id": "I00003",
+       "target_id": "J00036"
+      },
+      {
+       "id": "O00056",
+       "intent_id": "I00004",
+       "target_id": "J00036"
+      },
+      {
+       "id": "O00057",
+       "intent_id": "I00005",
+       "target_id": "J00037"
+      },
+      {
+       "id": "O00058",
+       "intent_id": "I00006",
+       "target_id": "J00037"
+      },
+      {
+       "id": "O00059",
+       "intent_id": "I00007",
+       "target_id": "J00035"
+      },
+      {
+       "id": "O00060",
+       "intent_id": "I00008",
+       "target_id": "J00038"
+      },
+      {
+       "id": "O00061",
+       "intent_id": "I00009",
+       "target_id": "J00039"
+      },
+      {
+       "id": "O00062",
+       "intent_id": "I00010",
+       "target_id": "J00040"
+      },
+      {
+       "id": "O00063",
+       "intent_id": "I00011",
+       "target_id": "J00037"
+      },
+      {
+       "id": "O00064",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00065",
+       "intent_id": "_miss",
+       "target_id": "J00041"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00034",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00035",
+     "name": "資料だけでも",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00014,P00014",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    },
+    {
+     "id": "J00036",
+     "name": "忙しい",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00019,P00019",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 260,
+     "left": 520
+    },
+    {
+     "id": "J00037",
+     "name": "日程を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00007,P00007",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 370,
+     "left": 520
+    },
+    {
+     "id": "J00038",
+     "name": "送り先を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00015,P00015",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 480,
+     "left": 520
+    },
+    {
+     "id": "J00039",
+     "name": "料金の質問",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00006,P00006",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 590,
+     "left": 520
+    },
+    {
+     "id": "J00040",
+     "name": "サービスの説明",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00004,P00004",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 700,
+     "left": 520
+    },
+    {
+     "id": "J00041",
+     "name": "聞き返し（言葉は聞こえたが判断できない）",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00027,P00027",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 810,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00006",
+   "name": "料金の質問",
+   "key": "price",
+   "nodes": [
+    {
+     "id": "P00006",
+     "name": "料金の質問",
+     "type": "play",
+     "key": "price",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00006",
+       "text": "料金は、使った通話の分だけで、初期費用をおさえて始められます。くわしい金額は、担当者から、ご案内させてください。十五分ほど、お時間いただけますか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00066",
+       "intent_id": "I00001",
+       "target_id": "J00042"
+      },
+      {
+       "id": "O00067",
+       "intent_id": "I00002",
+       "target_id": "J00043"
+      },
+      {
+       "id": "O00068",
+       "intent_id": "I00003",
+       "target_id": "J00044"
+      },
+      {
+       "id": "O00069",
+       "intent_id": "I00004",
+       "target_id": "J00044"
+      },
+      {
+       "id": "O00070",
+       "intent_id": "I00005",
+       "target_id": "J00045"
+      },
+      {
+       "id": "O00071",
+       "intent_id": "I00006",
+       "target_id": "J00045"
+      },
+      {
+       "id": "O00072",
+       "intent_id": "I00007",
+       "target_id": "J00046"
+      },
+      {
+       "id": "O00073",
+       "intent_id": "I00008",
+       "target_id": "J00047"
+      },
+      {
+       "id": "O00074",
+       "intent_id": "I00009",
+       "target_id": "J00048"
+      },
+      {
+       "id": "O00075",
+       "intent_id": "I00010",
+       "target_id": "J00045"
+      },
+      {
+       "id": "O00076",
+       "intent_id": "I00011",
+       "target_id": "J00045"
+      },
+      {
+       "id": "O00077",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00078",
+       "intent_id": "_miss",
+       "target_id": "J00049"
+      }
+     ],
+     "hmc_remind": true,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00042",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00043",
+     "name": "資料だけでも",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00014,P00014",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    },
+    {
+     "id": "J00044",
+     "name": "忙しい",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00019,P00019",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 260,
+     "left": 520
+    },
+    {
+     "id": "J00045",
+     "name": "日程を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00007,P00007",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 370,
+     "left": 520
+    },
+    {
+     "id": "J00046",
+     "name": "考え中",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00005,P00005",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 480,
+     "left": 520
+    },
+    {
+     "id": "J00047",
+     "name": "送り先を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00015,P00015",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 590,
+     "left": 520
+    },
+    {
+     "id": "J00048",
+     "name": "担当者へ転送",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00009,P00009",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 700,
+     "left": 520
+    },
+    {
+     "id": "J00049",
+     "name": "聞き返し（言葉は聞こえたが判断できない）",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00027,P00027",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 810,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00007",
+   "name": "日程を聞く",
+   "key": "appo",
+   "nodes": [
+    {
+     "id": "P00007",
+     "name": "日程を聞く",
+     "type": "play",
+     "key": "appo",
+     "tag": "",
+     "result": "",
+     "capture": "希望の日時",
+     "voices": [
+      {
+       "id": "V00007",
+       "text": "ありがとうございます。では、ご都合のよい日にちと、お時間を教えていただけますか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00079",
+       "intent_id": "I00001",
+       "target_id": "J00050"
+      },
+      {
+       "id": "O00080",
+       "intent_id": "_miss",
+       "target_id": "J00051"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00050",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00051",
+     "name": "アポ獲得",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00008,P00008",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00008",
+   "name": "アポ獲得",
+   "key": "appo_end",
+   "nodes": [
+    {
+     "id": "P00008",
+     "name": "アポ獲得",
+     "type": "play",
+     "key": "appo_end",
+     "tag": "A｜アポ確定",
+     "result": "アポ獲得",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00008",
+       "text": "ありがとうございます。担当者から、あらためて確定のご連絡をいたします。本日は、ありがとうございました。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00081",
+       "intent_id": "I00090",
+       "target_id": "J00052"
+      },
+      {
+       "id": "O00082",
+       "intent_id": "_miss",
+       "target_id": "J00052"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00052",
+     "name": "切断",
+     "type": "jump",
+     "action": "hangup",
+     "action_data": "",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00009",
+   "name": "担当者へ転送",
+   "key": "handoff",
+   "nodes": [
+    {
+     "id": "P00009",
+     "name": "担当者へ転送",
+     "type": "play",
+     "key": "handoff",
+     "tag": "B｜担当者へ転送",
+     "result": "担当者へ転送",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00009",
+       "text": "かしこまりました。ただいま、担当者におつなぎいたします。少々、お待ちください。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00083",
+       "intent_id": "I00090",
+       "target_id": "J00053"
+      },
+      {
+       "id": "O00084",
+       "intent_id": "_miss",
+       "target_id": "J00053"
+      }
+     ],
+     "hmc_remind": true,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00053",
+     "name": "切断",
+     "type": "jump",
+     "action": "hangup",
+     "action_data": "",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00010",
+   "name": "受付へのあいさつ",
+   "key": "r_open",
+   "nodes": [
+    {
+     "id": "P00010",
+     "name": "受付へのあいさつ",
+     "type": "play",
+     "key": "r_open",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00010",
+       "text": "お忙しいところ、失礼いたします。わたくし、伊藤と申します。営業電話を、AIで自動化するサービスの件で、お電話しました。恐れ入りますが、営業のご担当者様は、いらっしゃいますか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00085",
+       "intent_id": "I00001",
+       "target_id": "J00054"
+      },
+      {
+       "id": "O00086",
+       "intent_id": "I00002",
+       "target_id": "J00055"
+      },
+      {
+       "id": "O00087",
+       "intent_id": "I00003",
+       "target_id": "J00056"
+      },
+      {
+       "id": "O00088",
+       "intent_id": "I00004",
+       "target_id": "J00057"
+      },
+      {
+       "id": "O00089",
+       "intent_id": "I00005",
+       "target_id": "J00058"
+      },
+      {
+       "id": "O00090",
+       "intent_id": "I00006",
+       "target_id": "J00059"
+      },
+      {
+       "id": "O00091",
+       "intent_id": "I00008",
+       "target_id": "J00060"
+      },
+      {
+       "id": "O00092",
+       "intent_id": "I00009",
+       "target_id": "J00061"
+      },
+      {
+       "id": "O00093",
+       "intent_id": "I00010",
+       "target_id": "J00061"
+      },
+      {
+       "id": "O00094",
+       "intent_id": "I00011",
+       "target_id": "J00059"
+      },
+      {
+       "id": "O00095",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00096",
+       "intent_id": "_miss",
+       "target_id": "J00061"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00054",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00055",
+     "name": "資料だけでも",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00014,P00014",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    },
+    {
+     "id": "J00056",
+     "name": "忙しい",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00019,P00019",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 260,
+     "left": 520
+    },
+    {
+     "id": "J00057",
+     "name": "担当不在",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00021,P00021",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 370,
+     "left": 520
+    },
+    {
+     "id": "J00058",
+     "name": "受付突破・転送",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00013,P00013",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 480,
+     "left": 520
+    },
+    {
+     "id": "J00059",
+     "name": "担当者を待つ",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00012,P00012",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 590,
+     "left": 520
+    },
+    {
+     "id": "J00060",
+     "name": "送り先を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00015,P00015",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 700,
+     "left": 520
+    },
+    {
+     "id": "J00061",
+     "name": "受付に用件を説明",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00011,P00011",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 810,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00011",
+   "name": "受付に用件を説明",
+   "key": "r_who",
+   "nodes": [
+    {
+     "id": "P00011",
+     "name": "受付に用件を説明",
+     "type": "play",
+     "key": "r_who",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00011",
+       "text": "失礼いたしました。営業の電話を、AIで自動化するサービスの、ご案内です。ご担当者様に、一分ほど、お時間をいただけますか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00097",
+       "intent_id": "I00001",
+       "target_id": "J00062"
+      },
+      {
+       "id": "O00098",
+       "intent_id": "I00002",
+       "target_id": "J00063"
+      },
+      {
+       "id": "O00099",
+       "intent_id": "I00003",
+       "target_id": "J00064"
+      },
+      {
+       "id": "O00100",
+       "intent_id": "I00004",
+       "target_id": "J00065"
+      },
+      {
+       "id": "O00101",
+       "intent_id": "I00005",
+       "target_id": "J00066"
+      },
+      {
+       "id": "O00102",
+       "intent_id": "I00006",
+       "target_id": "J00067"
+      },
+      {
+       "id": "O00103",
+       "intent_id": "I00008",
+       "target_id": "J00068"
+      },
+      {
+       "id": "O00104",
+       "intent_id": "I00009",
+       "target_id": "J00063"
+      },
+      {
+       "id": "O00105",
+       "intent_id": "I00010",
+       "target_id": "J00063"
+      },
+      {
+       "id": "O00106",
+       "intent_id": "I00011",
+       "target_id": "J00067"
+      },
+      {
+       "id": "O00107",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00108",
+       "intent_id": "_miss",
+       "target_id": "J00069"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00062",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00063",
+     "name": "資料だけでも",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00014,P00014",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    },
+    {
+     "id": "J00064",
+     "name": "忙しい",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00019,P00019",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 260,
+     "left": 520
+    },
+    {
+     "id": "J00065",
+     "name": "担当不在",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00021,P00021",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 370,
+     "left": 520
+    },
+    {
+     "id": "J00066",
+     "name": "受付突破・転送",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00013,P00013",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 480,
+     "left": 520
+    },
+    {
+     "id": "J00067",
+     "name": "担当者を待つ",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00012,P00012",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 590,
+     "left": 520
+    },
+    {
+     "id": "J00068",
+     "name": "送り先を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00015,P00015",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 700,
+     "left": 520
+    },
+    {
+     "id": "J00069",
+     "name": "聞き返し（言葉は聞こえたが判断できない）",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00027,P00027",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 810,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00012",
+   "name": "担当者を待つ",
+   "key": "r_hold",
+   "nodes": [
+    {
+     "id": "P00012",
+     "name": "担当者を待つ",
+     "type": "play",
+     "key": "r_hold",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00012",
+       "text": "ありがとうございます。お待ちしております。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00109",
+       "intent_id": "I00001",
+       "target_id": "J00070"
+      },
+      {
+       "id": "O00110",
+       "intent_id": "I00002",
+       "target_id": "J00071"
+      },
+      {
+       "id": "O00111",
+       "intent_id": "I00003",
+       "target_id": "J00072"
+      },
+      {
+       "id": "O00112",
+       "intent_id": "I00004",
+       "target_id": "J00073"
+      },
+      {
+       "id": "O00113",
+       "intent_id": "I00005",
+       "target_id": "J00074"
+      },
+      {
+       "id": "O00114",
+       "intent_id": "I00006",
+       "target_id": "J00074"
+      },
+      {
+       "id": "O00115",
+       "intent_id": "I00008",
+       "target_id": "J00075"
+      },
+      {
+       "id": "O00116",
+       "intent_id": "I00009",
+       "target_id": "J00074"
+      },
+      {
+       "id": "O00117",
+       "intent_id": "I00010",
+       "target_id": "J00074"
+      },
+      {
+       "id": "O00118",
+       "intent_id": "I00011",
+       "target_id": "J00074"
+      },
+      {
+       "id": "O00119",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00120",
+       "intent_id": "_miss",
+       "target_id": "J00074"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00070",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00071",
+     "name": "資料だけでも",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00014,P00014",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    },
+    {
+     "id": "J00072",
+     "name": "忙しい",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00019,P00019",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 260,
+     "left": 520
+    },
+    {
+     "id": "J00073",
+     "name": "担当不在",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00021,P00021",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 370,
+     "left": 520
+    },
+    {
+     "id": "J00074",
+     "name": "受付突破・転送",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00013,P00013",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 480,
+     "left": 520
+    },
+    {
+     "id": "J00075",
+     "name": "送り先を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00015,P00015",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 590,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00013",
+   "name": "受付突破・転送",
+   "key": "r_staff",
+   "nodes": [
+    {
+     "id": "P00013",
+     "name": "受付突破・転送",
+     "type": "play",
+     "key": "r_staff",
+     "tag": "B｜担当者へ転送",
+     "result": "受付突破・転送",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00013",
+       "text": "お電話かわっていただき、ありがとうございます。ただいま、担当の者に、おつなぎいたします。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00121",
+       "intent_id": "I00090",
+       "target_id": "J00076"
+      },
+      {
+       "id": "O00122",
+       "intent_id": "_miss",
+       "target_id": "J00076"
+      }
+     ],
+     "hmc_remind": true,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00076",
+     "name": "切断",
+     "type": "jump",
+     "action": "hangup",
+     "action_data": "",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00014",
+   "name": "資料だけでも",
+   "key": "shiryo",
+   "nodes": [
+    {
+     "id": "P00014",
+     "name": "資料だけでも",
+     "type": "play",
+     "key": "shiryo",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00014",
+       "text": "かしこまりました。では、資料だけでも、お送りしてよろしいでしょうか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00123",
+       "intent_id": "I00001",
+       "target_id": "J00077"
+      },
+      {
+       "id": "O00124",
+       "intent_id": "I00002",
+       "target_id": "J00078"
+      },
+      {
+       "id": "O00125",
+       "intent_id": "I00003",
+       "target_id": "J00078"
+      },
+      {
+       "id": "O00126",
+       "intent_id": "I00004",
+       "target_id": "J00078"
+      },
+      {
+       "id": "O00127",
+       "intent_id": "I00005",
+       "target_id": "J00079"
+      },
+      {
+       "id": "O00128",
+       "intent_id": "I00006",
+       "target_id": "J00079"
+      },
+      {
+       "id": "O00129",
+       "intent_id": "I00007",
+       "target_id": "J00079"
+      },
+      {
+       "id": "O00130",
+       "intent_id": "I00008",
+       "target_id": "J00079"
+      },
+      {
+       "id": "O00131",
+       "intent_id": "I00009",
+       "target_id": "J00079"
+      },
+      {
+       "id": "O00132",
+       "intent_id": "I00010",
+       "target_id": "J00079"
+      },
+      {
+       "id": "O00133",
+       "intent_id": "I00011",
+       "target_id": "J00079"
+      },
+      {
+       "id": "O00134",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00135",
+       "intent_id": "_miss",
+       "target_id": "J00080"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00077",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00078",
+     "name": "お断り",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00023,P00023",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    },
+    {
+     "id": "J00079",
+     "name": "送り先を聞く",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00015,P00015",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 260,
+     "left": 520
+    },
+    {
+     "id": "J00080",
+     "name": "聞き返し（言葉は聞こえたが判断できない）",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00027,P00027",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 370,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00015",
+   "name": "送り先を聞く",
+   "key": "shiryo_ask",
+   "nodes": [
+    {
+     "id": "P00015",
+     "name": "送り先を聞く",
+     "type": "play",
+     "key": "shiryo_ask",
+     "tag": "",
+     "result": "",
+     "capture": "資料の送り先",
+     "voices": [
+      {
+       "id": "V00015",
+       "text": "ありがとうございます。送り先の、メールアドレスを、教えていただけますか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00136",
+       "intent_id": "I00001",
+       "target_id": "J00081"
+      },
+      {
+       "id": "O00137",
+       "intent_id": "_miss",
+       "target_id": "J00082"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00081",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00082",
+     "name": "資料送付OK",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00016,P00016",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00016",
+   "name": "資料送付OK",
+   "key": "shiryo_end",
+   "nodes": [
+    {
+     "id": "P00016",
+     "name": "資料送付OK",
+     "type": "play",
+     "key": "shiryo_end",
+     "tag": "C｜資料送付",
+     "result": "資料送付OK",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00016",
+       "text": "ありがとうございます。本日中に、資料をお送りいたします。失礼いたします。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00138",
+       "intent_id": "I00090",
+       "target_id": "J00083"
+      },
+      {
+       "id": "O00139",
+       "intent_id": "_miss",
+       "target_id": "J00083"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00083",
+     "name": "切断",
+     "type": "jump",
+     "action": "hangup",
+     "action_data": "",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00017",
+   "name": "SMSで資料（携帯あて）",
+   "key": "sms",
+   "nodes": [
+    {
+     "id": "P00017",
+     "name": "SMSで資料（携帯あて）",
+     "type": "play",
+     "key": "sms",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00017",
+       "text": "かしこまりました。では、このお電話番号に、ショートメッセージで、資料のリンクだけ、お送りしてもよろしいでしょうか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00140",
+       "intent_id": "I00001",
+       "target_id": "J00084"
+      },
+      {
+       "id": "O00141",
+       "intent_id": "I00002",
+       "target_id": "J00085"
+      },
+      {
+       "id": "O00142",
+       "intent_id": "I00003",
+       "target_id": "J00085"
+      },
+      {
+       "id": "O00143",
+       "intent_id": "I00004",
+       "target_id": "J00085"
+      },
+      {
+       "id": "O00144",
+       "intent_id": "I00005",
+       "target_id": "J00086"
+      },
+      {
+       "id": "O00145",
+       "intent_id": "I00006",
+       "target_id": "J00086"
+      },
+      {
+       "id": "O00146",
+       "intent_id": "I00007",
+       "target_id": "J00086"
+      },
+      {
+       "id": "O00147",
+       "intent_id": "I00008",
+       "target_id": "J00086"
+      },
+      {
+       "id": "O00148",
+       "intent_id": "I00009",
+       "target_id": "J00086"
+      },
+      {
+       "id": "O00149",
+       "intent_id": "I00010",
+       "target_id": "J00086"
+      },
+      {
+       "id": "O00150",
+       "intent_id": "I00011",
+       "target_id": "J00086"
+      },
+      {
+       "id": "O00151",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00152",
+       "intent_id": "_miss",
+       "target_id": "J00087"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00084",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00085",
+     "name": "お断り",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00023,P00023",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    },
+    {
+     "id": "J00086",
+     "name": "SMS送付OK",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00018,P00018",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 260,
+     "left": 520
+    },
+    {
+     "id": "J00087",
+     "name": "聞き返し（言葉は聞こえたが判断できない）",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00027,P00027",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 370,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00018",
+   "name": "SMS送付OK",
+   "key": "sms_end",
+   "nodes": [
+    {
+     "id": "P00018",
+     "name": "SMS送付OK",
+     "type": "play",
+     "key": "sms_end",
+     "tag": "C｜資料送付",
+     "result": "SMS送付OK",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00018",
+       "text": "ありがとうございます。このあと、ショートメッセージで、資料のリンクをお送りします。ご覧いただいたあとに、担当の者から、あらためてご連絡いたします。失礼いたします。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00153",
+       "intent_id": "I00090",
+       "target_id": "J00088"
+      },
+      {
+       "id": "O00154",
+       "intent_id": "_miss",
+       "target_id": "J00088"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00088",
+     "name": "切断",
+     "type": "jump",
+     "action": "hangup",
+     "action_data": "",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00019",
+   "name": "忙しい",
+   "key": "busy",
+   "nodes": [
+    {
+     "id": "P00019",
+     "name": "忙しい",
+     "type": "play",
+     "key": "busy",
+     "tag": "",
+     "result": "",
+     "capture": "折り返しの時間",
+     "voices": [
+      {
+       "id": "V00019",
+       "text": "失礼いたしました。では、あらためてお電話いたします。何時ごろでしたら、よろしいでしょうか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00155",
+       "intent_id": "I00001",
+       "target_id": "J00089"
+      },
+      {
+       "id": "O00156",
+       "intent_id": "_miss",
+       "target_id": "J00090"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00089",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00090",
+     "name": "折り返し",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00020,P00020",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00020",
+   "name": "折り返し",
+   "key": "busy_end",
+   "nodes": [
+    {
+     "id": "P00020",
+     "name": "折り返し",
+     "type": "play",
+     "key": "busy_end",
+     "tag": "D｜かけ直し",
+     "result": "折り返し",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00020",
+       "text": "ありがとうございます。その時間に、あらためてご連絡いたします。失礼いたします。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00157",
+       "intent_id": "I00090",
+       "target_id": "J00091"
+      },
+      {
+       "id": "O00158",
+       "intent_id": "_miss",
+       "target_id": "J00091"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00091",
+     "name": "切断",
+     "type": "jump",
+     "action": "hangup",
+     "action_data": "",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00021",
+   "name": "担当不在",
+   "key": "absent",
+   "nodes": [
+    {
+     "id": "P00021",
+     "name": "担当不在",
+     "type": "play",
+     "key": "absent",
+     "tag": "",
+     "result": "",
+     "capture": "担当者が戻る時間",
+     "voices": [
+      {
+       "id": "V00021",
+       "text": "かしこまりました。ご担当の方は、何時ごろ、お戻りになりますか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00159",
+       "intent_id": "I00001",
+       "target_id": "J00092"
+      },
+      {
+       "id": "O00160",
+       "intent_id": "_miss",
+       "target_id": "J00093"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00092",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00093",
+     "name": "不在・再架電",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00022,P00022",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00022",
+   "name": "不在・再架電",
+   "key": "absent_end",
+   "nodes": [
+    {
+     "id": "P00022",
+     "name": "不在・再架電",
+     "type": "play",
+     "key": "absent_end",
+     "tag": "D｜かけ直し",
+     "result": "不在・再架電",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00022",
+       "text": "ありがとうございます。その頃に、あらためてお電話いたします。失礼いたします。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00161",
+       "intent_id": "I00090",
+       "target_id": "J00094"
+      },
+      {
+       "id": "O00162",
+       "intent_id": "_miss",
+       "target_id": "J00094"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00094",
+     "name": "切断",
+     "type": "jump",
+     "action": "hangup",
+     "action_data": "",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00023",
+   "name": "お断り",
+   "key": "ng",
+   "nodes": [
+    {
+     "id": "P00023",
+     "name": "お断り",
+     "type": "play",
+     "key": "ng",
+     "tag": "E｜お断り",
+     "result": "NG",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00023",
+       "text": "かしこまりました。お時間いただき、ありがとうございました。失礼いたします。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00163",
+       "intent_id": "I00090",
+       "target_id": "J00095"
+      },
+      {
+       "id": "O00164",
+       "intent_id": "_miss",
+       "target_id": "J00095"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00095",
+     "name": "切断",
+     "type": "jump",
+     "action": "hangup",
+     "action_data": "",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00024",
+   "name": "今後かけない",
+   "key": "dnc",
+   "nodes": [
+    {
+     "id": "P00024",
+     "name": "今後かけない",
+     "type": "play",
+     "key": "dnc",
+     "tag": "F｜発信禁止",
+     "result": "NG・今後かけない",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00024",
+       "text": "大変失礼いたしました。今後、お電話はいたしません。失礼いたします。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00165",
+       "intent_id": "I00090",
+       "target_id": "J00096"
+      },
+      {
+       "id": "O00166",
+       "intent_id": "_miss",
+       "target_id": "J00096"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00096",
+     "name": "切断",
+     "type": "jump",
+     "action": "hangup",
+     "action_data": "",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00025",
+   "name": "聞き返し",
+   "key": "repeat",
+   "nodes": [
+    {
+     "id": "P00025",
+     "name": "聞き返し",
+     "type": "play",
+     "key": "repeat",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00025",
+       "text": "恐れ入ります、お電話が少し遠いようでして。もう一度、お願いできますか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00167",
+       "intent_id": "I00001",
+       "target_id": "J00097"
+      },
+      {
+       "id": "O00168",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00169",
+       "intent_id": "_miss",
+       "target_id": "J00098"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00097",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00098",
+     "name": "聞き返し（言葉は聞こえたが判断できない）",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00027,P00027",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00026",
+   "name": "聞き取れず",
+   "key": "repeat_end",
+   "nodes": [
+    {
+     "id": "P00026",
+     "name": "聞き取れず",
+     "type": "play",
+     "key": "repeat_end",
+     "tag": "H｜会話不成立",
+     "result": "聞き取れず",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00026",
+       "text": "お声が聞き取りにくいため、あらためて、おかけ直しいたします。失礼いたします。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00170",
+       "intent_id": "I00090",
+       "target_id": "J00099"
+      },
+      {
+       "id": "O00171",
+       "intent_id": "_miss",
+       "target_id": "J00099"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00099",
+     "name": "切断",
+     "type": "jump",
+     "action": "hangup",
+     "action_data": "",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    }
+   ]
+  },
+  {
+   "id": "F00027",
+   "name": "聞き返し（言葉は聞こえたが判断できない）",
+   "key": "pardon",
+   "nodes": [
+    {
+     "id": "P00027",
+     "name": "聞き返し（言葉は聞こえたが判断できない）",
+     "type": "play",
+     "key": "pardon",
+     "tag": "",
+     "result": "",
+     "capture": "",
+     "voices": [
+      {
+       "id": "V00027",
+       "text": "申し訳ございません。もう一度、お願いできますでしょうか。",
+       "voice": ""
+      }
+     ],
+     "outs": [
+      {
+       "id": "O00172",
+       "intent_id": "I00001",
+       "target_id": "J00100"
+      },
+      {
+       "id": "O00173",
+       "intent_id": "_knowledge"
+      },
+      {
+       "id": "O00174",
+       "intent_id": "_miss",
+       "target_id": "J00101"
+      }
+     ],
+     "hmc_remind": false,
+     "can_break": true,
+     "top": 40,
+     "left": 40
+    },
+    {
+     "id": "J00100",
+     "name": "今後かけない",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00024,P00024",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 40,
+     "left": 520
+    },
+    {
+     "id": "J00101",
+     "name": "聞き返し（言葉は聞こえたが判断できない）",
+     "type": "jump",
+     "action": "jump",
+     "action_data": "F00027,P00027",
+     "tag": "",
+     "voices": [],
+     "outs": [],
+     "top": 150,
+     "left": 520
+    }
+   ]
+  }
+ ],
+ "intents": [
+  {
+   "id": "I00001",
+   "name": "かけないで",
+   "key": "dnc",
+   "sentences": [
+    "かけてこない|かけないで|二度と|もう(電話|かけ)|リストから|削除して|やめて"
+   ],
+   "key_words": "",
+   "is_ref_priority": true
+  },
+  {
+   "id": "I00002",
+   "name": "お断り",
+   "key": "no",
+   "sentences": [
+    "結構|けっこう|いらない|要らない|間に合って|まにあって|興味(は)?(ない|ありません)|お断り|必要ない|必要ありません|いいです(?![よね])"
+   ],
+   "key_words": "",
+   "is_ref_priority": true
+  },
+  {
+   "id": "I00003",
+   "name": "忙しい",
+   "key": "busy",
+   "sentences": [
+    "忙しい|いそがしい|今ちょっと|いまちょっと|後で|あとで|会議|手が離せ|時間がない|時間ない|運転中|移動中|また今度|取り込み中|立て込"
+   ],
+   "key_words": "",
+   "is_ref_priority": true
+  },
+  {
+   "id": "I00004",
+   "name": "不在",
+   "key": "absent",
+   "sentences": [
+    "不在|おりません|居ません|いません|いない|居ない|おらん|いてない|席を外|外出|出かけ|出張|休み|帰(った|りました|られ)|戻(り|ら|って(い|お)りません)|出て(おります|います|ます|て)"
+   ],
+   "key_words": "",
+   "is_ref_priority": true
+  },
+  {
+   "id": "I00005",
+   "name": "本人・担当者",
+   "key": "staff",
+   "sentences": [
+    "代わりました|かわりました|替わりました|お電話かわ|担当の|担当者?です|私が担当|わたしが担当|(私|わたし|わたくし|僕|ぼく|俺|おれ|自分|本人)(です|だけど|ですけど|が(担当|聞きます|伺います|対応))|^(私|わたし|わたくし|僕|ぼく|俺|おれ|自分)[。．!！?？]*$|責任者です|社長です|代表です"
+   ],
+   "key_words": "",
+   "is_ref_priority": true
+  },
+  {
+   "id": "I00006",
+   "name": "取り次ぎ",
+   "key": "connect",
+   "sentences": [
+    "お待ちください|おまちください|おつなぎ|お繋ぎ|つなぎます|繋ぎます|代わります|かわります|回します|少々"
+   ],
+   "key_words": "",
+   "is_ref_priority": true
+  },
+  {
+   "id": "I00007",
+   "name": "検討中",
+   "key": "think",
+   "sentences": [
+    "うーん|考え|検討|迷っ|悩|どうしよう|相談"
+   ],
+   "key_words": "",
+   "is_ref_priority": true
+  },
+  {
+   "id": "I00008",
+   "name": "資料がほしい",
+   "key": "doc",
+   "sentences": [
+    "資料|パンフ|カタログ|メールで|送って"
+   ],
+   "key_words": "",
+   "is_ref_priority": true
+  },
+  {
+   "id": "I00009",
+   "name": "料金の質問",
+   "key": "price",
+   "sentences": [
+    "いくら|料金|費用|値段|金額|価格|コスト|月額|高い"
+   ],
+   "key_words": "",
+   "is_ref_priority": true
+  },
+  {
+   "id": "I00010",
+   "name": "用件の確認",
+   "key": "who",
+   "sentences": [
+    "どちら|どなた|誰|だれ|何の会社|なんの会社|どこの|何の電話|なんの電話|何のサービス|どういう|どういった|どのような|どんな|ご?用件|要件|何の用|なんの用|なんですか|何ですか|もう一度お名前"
+   ],
+   "key_words": "",
+   "is_ref_priority": true
+  },
+  {
+   "id": "I00011",
+   "name": "前向き",
+   "key": "ok",
+   "sentences": [
+    "^(はい、?|ええ、?|あ、?)?(い|居|おり)ます(よ|けど|が)?[。．!！]*$|いらっしゃいます|そうです|もちろん|なんでしょう|はい|どうぞ|いいですよ|いいよ|お願い|ぜひ|是非|聞きたい|詳しく|くわしく|オッケー|ok|構いません|かまいません|いいですね|興味あ|わかりました|分かりました|了解|うん|ええ|てみます|てみる|見たい|知りたい"
+   ],
+   "key_words": "",
+   "is_ref_priority": true
+  },
+  {
+   "id": "I00090",
+   "name": "全部",
+   "key": "*",
+   "sentences": [
+    ".*"
+   ],
+   "key_words": ""
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "K00001",
+   "name": "番号の入手先",
+   "type": "normal",
+   "sentences": [
+    "どこで|どうやって.*(知|番号)|番号.*(どこ|調べ|知っ)|なんで.*番号|名簿"
+   ],
+   "key_words": "",
+   "responses": [
+    {
+     "id": "V00900",
+     "text": "公開されている、企業の情報をもとに、お電話しております。ご迷惑でしたら、今後は、おかけいたしません。",
+     "voice": ""
+    }
+   ],
+   "action": "",
+   "action_data": ""
+  },
+  {
+   "id": "K00002",
+   "name": "AIですか",
+   "type": "normal",
+   "sentences": [
+    "AI|ＡＩ|エーアイ|えーあい|ロボット|機械|自動音声|録音"
+   ],
+   "key_words": "",
+   "responses": [
+    {
+     "id": "V00901",
+     "text": "はい、こちらは、AIの自動音声で、ご案内しております。ご興味があれば、担当者から、直接ご説明いたします。",
+     "voice": ""
+    }
+   ],
+   "action": "",
+   "action_data": ""
+  }
+ ],
+ "rules": [
+  {
+   "action": "rate",
+   "end": false,
+   "tag": "",
+   "conditions": [
+    {
+     "op": "any",
+     "rule": "sys:tags",
+     "value": "Z｜その他"
+    }
+   ],
+   "action_data": "0"
+  },
+  {
+   "action": "rate",
+   "end": false,
+   "tag": "",
+   "conditions": [
+    {
+     "op": "any",
+     "rule": "sys:tags",
+     "value": "H｜会話不成立"
+    }
+   ],
+   "action_data": "5"
+  },
+  {
+   "action": "rate",
+   "end": false,
+   "tag": "",
+   "conditions": [
+    {
+     "op": "any",
+     "rule": "sys:tags",
+     "value": "G｜留守電・自動音声"
+    }
+   ],
+   "action_data": "10"
+  },
+  {
+   "action": "rate",
+   "end": false,
+   "tag": "",
+   "conditions": [
+    {
+     "op": "any",
+     "rule": "sys:tags",
+     "value": "F｜発信禁止"
+    }
+   ],
+   "action_data": "20"
+  },
+  {
+   "action": "rate",
+   "end": false,
+   "tag": "",
+   "conditions": [
+    {
+     "op": "any",
+     "rule": "sys:tags",
+     "value": "E｜お断り"
+    }
+   ],
+   "action_data": "30"
+  },
+  {
+   "action": "rate",
+   "end": false,
+   "tag": "",
+   "conditions": [
+    {
+     "op": "any",
+     "rule": "sys:tags",
+     "value": "D｜かけ直し"
+    }
+   ],
+   "action_data": "50"
+  },
+  {
+   "action": "rate",
+   "end": false,
+   "tag": "",
+   "conditions": [
+    {
+     "op": "any",
+     "rule": "sys:tags",
+     "value": "C｜資料送付"
+    }
+   ],
+   "action_data": "70"
+  },
+  {
+   "action": "rate",
+   "end": false,
+   "tag": "",
+   "conditions": [
+    {
+     "op": "any",
+     "rule": "sys:tags",
+     "value": "B｜担当者へ転送"
+    }
+   ],
+   "action_data": "90"
+  },
+  {
+   "action": "rate",
+   "end": false,
+   "tag": "",
+   "conditions": [
+    {
+     "op": "any",
+     "rule": "sys:tags",
+     "value": "A｜アポ確定"
+    }
+   ],
+   "action_data": "100"
+  }
+ ],
+ "event_rules": [
+  {
+   "action": "hangup",
+   "first_valid": true,
+   "action_data": "",
+   "conditions": [
+    [
+     {
+      "op": "gte",
+      "rule": "sys:duration",
+      "value": "300"
+     }
+    ]
+   ]
+  }
+ ],
+ "settings": {
+  "ratings": {
+   "0": "Z｜その他",
+   "5": "H｜会話不成立",
+   "10": "G｜留守電・自動音声",
+   "20": "F｜発信禁止",
+   "30": "E｜お断り",
+   "50": "D｜かけ直し",
+   "70": "C｜資料送付",
+   "90": "B｜担当者へ転送",
+   "100": "A｜アポ確定"
+  },
+  "multi_prologue": {
+   "direct": "F00001,P00001",
+   "reception": "F00010,P00010",
+   "mobile": "F00001,P00001"
+  },
+  "general": {
+   "is_record": true,
+   "call_timeout": 30,
+   "max_timeouts": 2,
+   "input_timeout": 8000,
+   "max_talk_time": 300,
+   "timeout_voices": [
+    {
+     "id": "V00999",
+     "text": "恐れ入ります、お電話が少し遠いようでして。もう一度、お願いできますか。",
+     "voice": ""
+    }
+   ]
+  },
+  "tts": {
+   "engine": "elevenlabs",
+   "model": "eleven_v4",
+   "speed": 50,
+   "volume": 50,
+   "pitch": 0
+  },
+  "transfer": {
+   "transfer_timeout": 5
+  }
+ }
+}
