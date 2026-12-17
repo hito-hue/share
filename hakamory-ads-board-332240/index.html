@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>hakamory Google検索広告　設定のまとめ</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f3f4f6;--dot:#d7dae0;--panel:#fff;--line:#e4e7ec;--line2:#eef0f3;
+  --ink:#101828;--sub:#475467;--muted:#98a2b3;
+  --navy:#17314c;--teal:#1fa5a3;--blue:#2563eb;--ok:#0f9d58;--okbg:#e8f6ee;--wait:#b54708;--waitbg:#fef3e2;--off:#b42318;--offbg:#fdecea;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.num,.kpi b,.badge{font-family:Inter,"Noto Sans JP",sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+
+/* 上のバー（Figmaのファイル名のような帯） */
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);min-width:0}
+.crumb .logo{width:22px;height:22px;border-radius:6px;background:var(--navy);display:grid;place-items:center;flex:none}
+.crumb .logo svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.2}
+.crumb b{color:var(--ink);font-weight:700}
+.chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.chip.ok i{background:var(--ok)}.chip.wait i{background:#f79009}.chip.off i{background:var(--off)}
+
+.wrap{max-width:1240px;margin:0 auto;padding:22px 16px 56px}
+.frame{margin-top:30px}
+.frame:first-child{margin-top:4px}
+.flabel{font-size:12px;color:var(--muted);font-weight:500;margin:0 0 8px 2px;letter-spacing:.02em}
+.flabel b{color:var(--sub);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.05);padding:24px}
+h1{margin:0;font-size:clamp(20px,2.6vw,26px);line-height:1.35;font-weight:700;letter-spacing:.01em}
+h2{margin:0;font-size:18px;font-weight:700}
+.lead{margin:6px 0 0;color:var(--sub)}
+.hint{font-size:12px;color:var(--muted)}
+.sp-only{display:none}
+@media(max-width:1000px){.sp-only{display:inline}}
+
+/* 概要 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fcfcfd}
+.kpi span{display:block;font-size:12px;color:var(--sub)}
+.kpi b{display:block;font-size:24px;font-weight:700;letter-spacing:-.01em;margin-top:2px}
+.kpi small{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.kpi.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.kpi.dark span,.kpi.dark small{color:#c7d2df}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.st{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.st .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;margin-top:1px}
+.st .ic svg{width:12px;height:12px;fill:none;stroke-width:2.6}
+.st.ok .ic{background:var(--okbg)}.st.ok .ic svg{stroke:var(--ok)}
+.st.wait .ic{background:var(--waitbg)}.st.wait .ic svg{stroke:var(--wait)}
+.st b{display:block;font-size:13px}
+.st small{display:block;font-size:12px;color:var(--sub);line-height:1.5}
+@media(max-width:900px){.kpis,.status{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.kpis,.status{grid-template-columns:1fr}}
+
+/* 流れ（スマホ画面を横に並べる） */
+.flowhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px;margin-top:20px;position:relative}
+.step{position:relative;min-width:0}
+.step:not(:last-child)::after{content:"";position:absolute;top:calc(64px + 38%);right:-24px;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.06);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475467' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E");background-size:12px;background-position:center;background-repeat:no-repeat}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:20px;padding:0 6px;border-radius:6px;background:var(--navy);color:#fff;font-size:11px;font-weight:700}
+.step h3{margin:6px 0 0;font-size:14px;font-weight:700;line-height:1.4}
+.step p{margin:2px 0 10px;font-size:12px;color:var(--sub);line-height:1.55;min-height:4.65em}
+.step.noarrow::after{display:none}
+.phone{position:relative;border-radius:26px;background:#0b1220;padding:7px;box-shadow:0 12px 24px -14px rgba(16,24,40,.55)}
+.phone a{display:block;border-radius:20px;overflow:hidden;background:#fff}
+.phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:34%;height:5px;border-radius:5px;background:#0b1220;z-index:1;opacity:.0}
+.phone img{width:100%;aspect-ratio:1/2;object-fit:cover;object-position:top}
+.tagimg{position:absolute;top:14px;right:14px;z-index:2;font-size:11px;font-weight:700;color:#fff;background:rgba(16,24,40,.78);border-radius:6px;padding:1px 7px}
+.branch{margin-top:26px;padding-top:20px;border-top:1px dashed var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:30px;align-items:start}
+.branch .note{grid-column:span 2}
+.branch .note{font-size:13px;color:var(--sub)}
+.branch .note b{color:var(--ink)}
+@media(max-width:1000px){
+  .flow{display:flex;overflow-x:auto;gap:28px;padding:2px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .flow .step{flex:0 0 200px;scroll-snap-align:start}
+  .step:not(:last-child)::after{right:-23px}
+  .branch{grid-template-columns:1fr 1fr}
+  .branch .note{grid-column:1/-1}
+}
+
+/* 社内の流れ */
+.inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px 32px;margin-top:20px;align-items:start}
+.inner .full{grid-column:1/-1}
+.col h3{margin:6px 0 2px;font-size:15px;font-weight:700}
+.col>p{margin:0 0 12px;font-size:12.5px;color:var(--sub)}
+.browser{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 8px 20px -14px rgba(16,24,40,.45)}
+.browser .bar{height:26px;background:#f2f4f7;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:5px;padding:0 10px;font-size:11px;color:var(--muted)}
+.browser .bar i{width:8px;height:8px;border-radius:50%;background:#d0d5dd}
+.browser .bar span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser+.browser{margin-top:12px}
+.cap{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.5}
+.phones2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.phones2 .phone{border-radius:22px;padding:6px}
+.phones2 .phone a{border-radius:17px}
+.todo{list-style:none;margin:0;padding:0;counter-reset:t}
+.todo li{position:relative;padding:0 0 14px 34px;counter-increment:t}
+.todo li::before{content:counter(t);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:#eef2f6;color:var(--navy);font:700 12px/22px Inter,sans-serif;text-align:center}
+.todo li:not(:last-child)::after{content:"";position:absolute;left:10.5px;top:26px;bottom:2px;width:1px;background:var(--line)}
+.todo b{display:block;font-size:13px}
+.todo span{display:block;font-size:12.5px;color:var(--sub);line-height:1.6}
+.pipe{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pipe em{font-style:normal;font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:#fff;color:var(--sub)}
+.pipe em.on{border-color:#bfd3ea;background:#eef4fb;color:var(--navy);font-weight:600}
+.callout{margin-top:22px;display:flex;gap:14px;align-items:flex-start;border:1px solid #c7dafc;background:#f2f7ff;border-radius:12px;padding:14px 16px}
+.callout .ic{width:30px;height:30px;border-radius:8px;background:var(--blue);display:grid;place-items:center;flex:none}
+.callout .ic svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2}
+.callout b{display:block;font-size:14px}
+.callout span{display:block;font-size:13px;color:var(--sub)}
+@media(max-width:1000px){.inner{grid-template-columns:1fr}}
+
+/* Meta */
+.meta{display:grid;grid-template-columns:1fr 1.5fr;gap:26px;margin-top:18px;align-items:start}
+dl.spec{margin:0;display:grid;grid-template-columns:auto 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+dl.spec dt,dl.spec dd{margin:0;padding:10px 14px;border-bottom:1px solid var(--line2);font-size:13px}
+dl.spec dt{background:#f9fafb;color:var(--sub);white-space:nowrap}
+dl.spec dd{line-height:1.6}
+dl.spec dt:nth-last-of-type(1),dl.spec dd:last-of-type{border-bottom:0}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;border-radius:6px;padding:0 7px;margin-right:4px}
+.pill.off{background:var(--offbg);color:var(--off)}.pill.wait{background:var(--waitbg);color:var(--wait)}.pill.ok{background:var(--okbg);color:var(--ok)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.shots .wide{grid-column:1/-1}
+@media(max-width:1000px){.meta{grid-template-columns:1fr}}
+@media(max-width:560px){.shots{grid-template-columns:1fr}}
+
+/* バナー→LPの組み合わせ */
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 22px}
+.pair{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.pair h3{margin:0 0 10px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.pair h3 .n{width:22px;height:22px;border-radius:6px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 12px Inter,sans-serif}
+.pair .imgs{display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;gap:6px}
+.pair .imgs img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.pair .arr{color:var(--muted);text-align:center;font-weight:700}
+.pair .cap{display:grid;grid-template-columns:1fr 18px 1fr;gap:6px;font-size:11.5px;color:var(--muted);margin-top:4px}
+.pair .cap span:nth-child(2){visibility:hidden}
+.pair p{margin:8px 0 0;font-size:12.5px;color:var(--sub);line-height:1.6}
+@media(max-width:900px){.pairs{grid-template-columns:minmax(0,1fr)}}
+
+/* 確認事項 */
+.asks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}
+.ask{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+@media(max-width:560px){.ask{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px}.panel{padding:18px 14px}table.calc th,table.calc td,table.calc td.r{white-space:normal}}
+.ask .n{width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 13px Inter,sans-serif}
+.ask h3{margin:2px 0 4px;font-size:15px;font-weight:700}
+.ask p{margin:0;color:var(--sub);font-size:13.5px}
+.ask .q{margin-top:8px;font-size:13.5px;color:var(--ink);background:#f9fafb;border-left:3px solid var(--navy);padding:8px 12px;border-radius:0 8px 8px 0}
+table.calc{border-collapse:collapse;margin-top:10px;font-size:13px;width:100%;max-width:560px}
+table.calc th,table.calc td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+table.calc th{background:#f9fafb;font-weight:500;color:var(--sub);white-space:nowrap}
+table.calc td.r{text-align:right;font-family:Inter,"Noto Sans JP",sans-serif;font-weight:600;white-space:nowrap}
+.copy{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.75;background:#fcfcfd}
+.copy dt{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:8px}
+.copy dt:first-child{margin-top:0}
+.copy dd{margin:0;white-space:pre-wrap}
+.url{font-family:Inter,"Noto Sans JP",sans-serif;font-size:12.5px;word-break:break-all;background:#f2f4f7;border-radius:6px;padding:1px 6px}
+footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:560px){
+  table.calc,table.calc tbody,table.calc tr,table.calc th,table.calc td{display:block;width:100%}
+  table.calc tr{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:8px}
+  table.calc th,table.calc td,table.calc td.r{border:0;white-space:normal;text-align:left;padding:5px 10px}
+}
+</style>
+
+<style>
+.flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+.meta{grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr)}
+@media(max-width:1000px){.meta{grid-template-columns:minmax(0,1fr)}}
+dl.spec{grid-template-columns:auto minmax(0,1fr)}dl.spec dd{min-width:0;overflow-wrap:anywhere}
+@media(max-width:600px){dl.spec{grid-template-columns:minmax(0,1fr)}dl.spec dt{border-bottom:0;padding:10px 14px 2px;background:#fff;font-size:12px;color:var(--muted)}dl.spec dd{padding-top:0}}
+.phone img{aspect-ratio:390/664}
+.crumb .logo{background:#fff;border:1px solid var(--line);overflow:hidden}
+.crumb .logo img{width:18px;height:18px}
+.kw{display:flex;flex-wrap:wrap;gap:4px}
+.kw em{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 7px;background:#fff;white-space:nowrap}
+.kw em.x{background:#f9fafb;color:var(--sub)}
+table.grp{border-collapse:collapse;width:100%;margin-top:14px;font-size:13px}
+table.grp th,table.grp td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+table.grp th{background:#f9fafb;color:var(--sub);font-weight:500;white-space:nowrap}
+table.grp td.g{font-weight:700;white-space:nowrap}
+table.grp td .m{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:2px}
+table.grp td.h{color:#1a0dab;font-size:12.5px;line-height:1.6}
+.tl{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.tl li{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5}
+.tl li b{display:block;font:700 12px Inter,sans-serif;color:var(--navy)}
+.tl li span{color:var(--sub)}
+@media(max-width:1000px){.tl{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+  table.grp,table.grp tbody,table.grp tr,table.grp th,table.grp td{display:block;width:100%}
+  table.grp thead{display:none}
+  table.grp tr{border:1px solid var(--line);border-radius:10px;margin-top:10px;overflow:hidden}
+  table.grp td{border:0;border-bottom:1px solid var(--line2)}
+  table.grp td:last-child{border-bottom:0}
+  table.grp td[data-h]::before{content:attr(data-h);display:block;font-size:11px;color:var(--muted);font-weight:500}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <div class="crumb"><span class="logo"><img src="icons/icon-64.png" alt=""></span>
+    <span>株式会社アイ・ステーション</span><span>/</span><b>hakamory Google検索広告</b></div>
+  <div class="chips">
+    <span class="chip ok"><i></i>Google広告：配信中（12/17〜）</span>
+    <span class="chip ok"><i></i>お知らせ：Teams＋メール</span>
+    <span class="chip"><i></i>2026/12/17 時点</span>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+<section class="frame">
+  <p class="flabel"><b>00</b>　概要</p>
+  <div class="panel">
+    <h1>hakamory Google検索広告　配信開始と設定のまとめ</h1>
+    <p class="lead">広告LP（<span class="url">https://cloud.hakamory.com/</span>）を公開し、<b>12/17に公希さんのシートどおりの検索広告で配信を始めました。</b>申込があると、Teamsとメールに自動でお知らせが届きます。</p>
+    <div class="kpis"><div class="kpi"><span>広告グループ</span><b class="num">7</b><small>公希さんのシートどおり</small></div><div class="kpi"><span>キーワード</span><b class="num">30語</b><small>除外キーワード 28語</small></div><div class="kpi"><span>広告（検索広告）</span><b class="num">7本</b><small>7本とも審査通過</small></div><div class="kpi dark"><span>いまの状態</span><b>配信中</b><small>12/17 15:48〜（審査が通った広告から表示）</small></div></div>
+    <div class="status">
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>広告LP</b><small>cloud.hakamory.com で公開（https・フォーム送信OK）</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>成果の計測</b><small>申込フォームの送信／電話番号のタップを計測</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>Google広告</b><small>7本とも審査が通り、配信中</small></div></div>
+      <div class="st ok"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><div><b>申込のお知らせ</b><small>Teams＋メール（12/17 テスト送信で到着を確認）</small></div></div>
+    </div>
+    <ol class="tl">
+      <li><b>14:52</b><span>SquarespaceのDNSに cloud を追加</span></li>
+      <li><b>14:53</b><span>cloud.hakamory.com 公開・https化</span></li>
+      <li><b>15:19</b><span>成果の計測タグをLPに設置</span></li>
+      <li><b>15:39</b><span>お知らせの通しテスト（届いたのを確認）</span></li>
+      <li><b>15:48</b><span>シートどおりの広告で配信開始</span></li>
+      <li><b>2〜3日後</b><span>検索語句を見て除外キーワードを追加</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="frame">
+  <p class="flabel"><b>01</b>　お客さまの流れ（スマホで見た実際の画面）</p>
+  <div class="panel">
+    <div class="flowhead"><h2>検索してから、申込が完了するまで</h2><span class="hint">画像はタップで大きく開きます<span class="sp-only">（スマホでは横にスクロール）</span></span></div>
+    <div class="flow">
+      <div class="step"><span class="badge">01</span><h3>検索広告を見る</h3><p>「霊園管理システム」などで検索したときに、検索結果の上に表示</p><div class="phone"><span class="tagimg">イメージ</span><a href="img/m_ad.jpg" target="_blank" rel="noopener"><img src="img/m_ad.jpg" width="1170" height="1992" alt="Googleの検索結果に出る広告のイメージ"></a></div></div>
+      <div class="step"><span class="badge">02</span><h3>LPを見る</h3><p>広告から cloud.hakamory.com のトップへ（グループごとに utm_content を付けて区別）</p><div class="phone"><a href="img/p02_lp.jpg" target="_blank" rel="noopener"><img src="img/p02_lp.jpg" width="1170" height="1992" alt="広告LPのトップ（スマホ）"></a></div></div>
+      <div class="step"><span class="badge">03</span><h3>フォームに入力</h3><p>ご希望・霊園名・区画数・今の管理方法・ご担当者名・電話・メール</p><div class="phone"><a href="img/p03_form.jpg" target="_blank" rel="noopener"><img src="img/p03_form.jpg" width="1170" height="1992" alt="申込フォーム（スマホ）"></a></div></div>
+      <div class="step noarrow"><span class="badge">04</span><h3>送信完了</h3><p>受付番号を表示。この時点で「申込」を計測し、社内にお知らせ</p><div class="phone"><span class="tagimg">見本</span><a href="img/p04_done.jpg" target="_blank" rel="noopener"><img src="img/p04_done.jpg" width="1170" height="1992" alt="送信完了の画面（受付番号は見本）"></a></div></div>
+    </div>
+    <div class="branch">
+      <div class="note"><b>電話で問い合わせる場合</b><br>LP内の電話番号（03-6776-7974）をタップすると「電話番号のタップ」として計測します。</div>
+      <div class="note"><b>計測のしくみ</b><br>Google広告のタグ（成果：申込フォームの送信・電話番号のタップ）。広告をクリックした方の申込だけが広告の成果として数えられます。</div>
+      <div class="note"><b>同じ方の重複送信</b><br>同じ電話番号・メールアドレスで10分以内に送り直した場合は、同じ受付番号を返し、お知らせも重ねて送りません。</div>
+    </div>
+  </div>
+</section>
+
+<section class="frame">
+  <p class="flabel"><b>02</b>　社内の流れ（お知らせが届いてから対応まで）</p>
+  <div class="panel">
+    <h2>申込が入ると、2分以内にTeamsとメールへ</h2>
+    <div class="inner">
+      <div class="col">
+        <span class="badge">05</span><h3>Teamsにお知らせ</h3>
+        <p>グループ「【hakamory】広告LP 新規リード」（小林さん・岡村さん・公希さん・伊藤）に自動で投稿されます。</p>
+        <div class="phones2">
+          <div><div class="phone"><span class="tagimg">イメージ</span><a href="img/m_teams.jpg" target="_blank" rel="noopener"><img src="img/m_teams.jpg" width="1170" height="1992" alt="Teamsに届くお知らせのイメージ"></a></div><p class="cap"><b>Teams</b>：申込の内容・流入元・受付番号</p></div>
+          <div><div class="phone"><span class="tagimg">イメージ</span><a href="img/m_mail.jpg" target="_blank" rel="noopener"><img src="img/m_mail.jpg" width="1170" height="1992" alt="届くメールのイメージ"></a></div><p class="cap"><b>メール</b>：宛先：岡村課長／CC：公希さん・経営企画室</p></div>
+        </div>
+      </div>
+      <div class="col">
+        <span class="badge">06</span><h3>対応する</h3>
+        <p>LPには「お問い合わせから3営業日以内に、担当者よりご連絡します」と書いています。</p>
+        <ol class="todo">
+          <li><b>お知らせの電話番号・メールへ連絡</b><span>ご希望が「クラウド版を試したい」か「画面を見ながら説明を聞きたい」かで、案内を分けます。</span></li>
+          <li><b>流入元で、どの広告から来たかが分かります</b><span>例：google / hakamory_search / system ＝「システム名」の広告グループから。</span>
+            <div class="pipe"><em>system＝システム名</em><em>soft＝ソフト</em><em>daicho＝台帳・Excel</em><em>seikyu＝請求・区画</em><em>jiin＝寺院墓地</em><em>broad＝広め（テスト）</em><em>brand＝指名</em></div></li>
+          <li><b>メールは伊藤の会社アドレスから自動送信</b><span>返信先は伊藤になります。お客さまへの連絡は、お知らせの内容をもとに新しくお送りください。</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="callout"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg></span>
+      <div><b>テスト送信：12/17（木）15:39 に1件（Teams・メールとも届いたのを確認済み）</b><span>本番と同じ道筋（LPの送信 → 受付 → Teams・メール）で確認しました。霊園名「【テスト】通知の確認（対応不要）」のものです。</span></div></div>
+  </div>
+</section>
+
+<section class="frame">
+  <p class="flabel"><b>03</b>　Google広告（設定内容）</p>
+  <div class="panel">
+    <h2>公希さんのシートどおりに入稿しています</h2>
+    <p class="hint" style="margin:4px 0 12px">見出し・説明文・キーワードの元：<a href="https://hito-hue.github.io/ethical/gd/?s=1MMFEvQLUvtuWoJkOV9VlRaieFF9yP8pNcRNlMZ767JU" target="_blank" rel="noopener">広告見出し・文章案_hakamory（スプレッドシート）</a>　各グループに見出し15本・説明文4本（グループのキーワード入り）</p>
+    <div class="meta">
+      <dl class="spec">
+        <dt>状態</dt><dd><span class="pill ok">配信中</span>12/17 15:48〜／広告7本とも審査通過</dd>
+        <dt>キャンペーン</dt><dd>hakamory_検索_2612（検索広告）</dd>
+        <dt>予算</dt><dd>12/1 に合意した月の予算どおり（金額はTeamsでお伝えしたとおり）</dd>
+        <dt>入札</dt><dd>クリック数の最大化（1クリックの上限あり）</dd>
+        <dt>配信先</dt><dd>日本／日本語／Googleの検索結果のみ（検索パートナー・ディスプレイには出さない）</dd>
+        <dt>成果の計測</dt><dd>申込フォームの送信／電話番号のタップ（どちらも1回の広告クリックにつき1件まで）</dd>
+        <dt>飛び先</dt><dd><span class="url">https://cloud.hakamory.com/</span><br><span class="hint">utm_source=google・utm_medium=cpc・utm_campaign=hakamory_search・utm_content=グループ名</span></dd>
+        <dt>除外キーワード</dt><dd><div class="kw"><em class="x">墓じまい</em><em class="x">永代供養</em><em class="x">墓石</em><em class="x">お墓参り</em><em class="x">見学</em><em class="x">近く</em><em class="x">相場</em><em class="x">払えない</em><em class="x">払わない</em><em class="x">滞納</em><em class="x">名義変更</em><em class="x">相続</em><em class="x">求人</em><em class="x">募集</em><em class="x">バイト</em><em class="x">アルバイト</em><em class="x">閲覧</em><em class="x">とは</em><em class="x">みなし墓地</em><em class="x">代行</em><em class="x">掃除</em><em class="x">清掃</em><em class="x">草むしり</em><em class="x">檀家</em><em class="x">事務所</em><em class="x">維持費</em><em class="x">管理士</em><em class="x">評判</em></div><span class="hint">一般の方の検索（お墓参り・墓じまい・求人など）を外しています。シートの「納骨堂管理システム」を消さないよう「納骨堂」は除外していません。</span></dd>
+        <dt>使っていない広告</dt><dd>hakamory_指名・hakamory_一般（12/17 15:29〜15:48 に配信・費用0円）は一時停止にしています。</dd>
+      </dl>
+      <div>
+        <table class="grp">
+          <colgroup><col style="width:22%"><col style="width:44%"><col style="width:34%"></colgroup>
+          <thead><tr><th>広告グループ</th><th>キーワード</th><th>見出しの例（15本のうち2本）</th></tr></thead>
+          <tbody><tr><td class="g" data-h="広告グループ">システム名<span class="m">utm_content=system</span></td><td data-h="キーワード（フレーズ一致）"><div class="kw"><em>霊園管理システム</em><em>墓地管理システム</em><em>霊園システム</em><em>墓所管理システム</em><em>霊園管理クラウド</em><em>墓地台帳 システム</em></div><span class="hint">フレーズ一致</span></td><td class="h" data-h="見出しの例（15本のうち2本）">霊園管理システムならhakamory<br>区画・使用者をまとめて管理</td></tr><tr><td class="g" data-h="広告グループ">ソフト<span class="m">utm_content=soft</span></td><td data-h="キーワード（フレーズ一致）"><div class="kw"><em>霊園管理ソフト</em><em>墓地管理ソフト</em></div><span class="hint">フレーズ一致</span></td><td class="h" data-h="見出しの例（15本のうち2本）">霊園管理ソフトをお探しの方へ<br>墓地台帳と請求をまとめて</td></tr><tr><td class="g" data-h="広告グループ">台帳・Excel<span class="m">utm_content=daicho</span></td><td data-h="キーワード（フレーズ一致）"><div class="kw"><em>墓地管理台帳</em><em>墓地台帳 管理</em><em>墓地台帳 エクセル</em><em>墓地管理エクセル</em><em>霊園 管理 効率化</em><em>霊園 DX</em></div><span class="hint">フレーズ一致</span></td><td class="h" data-h="見出しの例（15本のうち2本）">墓地管理台帳をクラウドで管理<br>台帳の取り込みもサポート</td></tr><tr><td class="g" data-h="広告グループ">請求・区画<span class="m">utm_content=seikyu</span></td><td data-h="キーワード（フレーズ一致）"><div class="kw"><em>管理料請求システム</em><em>霊園 管理料 請求</em><em>墓地 管理料 口座振替</em><em>墓地区画管理</em></div><span class="hint">フレーズ一致</span></td><td class="h" data-h="見出しの例（15本のうち2本）">管理料請求システムならhakamory<br>請求月がばらばらでも安心</td></tr><tr><td class="g" data-h="広告グループ">寺院墓地<span class="m">utm_content=jiin</span></td><td data-h="キーワード（フレーズ一致）"><div class="kw"><em>寺院 墓地管理</em><em>納骨堂管理システム</em><em>寺院管理システム</em><em>寺院管理ソフト</em><em>寺院システム</em><em>寺管理ソフト</em></div><span class="hint">フレーズ一致</span></td><td class="h" data-h="見出しの例（15本のうち2本）">寺院の墓地管理をクラウドで<br>永代使用承諾書も発行できる</td></tr><tr><td class="g" data-h="広告グループ">広め（テスト）<span class="m">utm_content=broad</span></td><td data-h="キーワード（完全一致）"><div class="kw"><em>墓地管理</em><em>霊園管理</em><em>お墓管理</em></div><span class="hint">完全一致</span></td><td class="h" data-h="見出しの例（15本のうち2本）">【運営者向け】墓地管理システム<br>管理料の請求をクラウドで</td></tr><tr><td class="g" data-h="広告グループ">指名<span class="m">utm_content=brand</span></td><td data-h="キーワード（完全一致）"><div class="kw"><em>hakamory</em><em>ハカモリー</em><em>はかもりー</em></div><span class="hint">完全一致</span></td><td class="h" data-h="見出しの例（15本のうち2本）">hakamoryで霊園管理をクラウドに<br>画面を見ながら説明を聞く</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frame">
+  <p class="flabel"><b>04</b>　ご確認いただきたいこと</p>
+  <div class="panel">
+    <h2>3点お願いします</h2>
+    <div class="asks">
+      <div class="ask"><span class="n">1</span><div><h3>LPの「3か月の無料期間の条件」の一文</h3><p>フォームの下に「※3か月の無料期間の条件は、お申し込み後にご案内します。」とあります。条件（最低利用期間・自動で有料に切り替わる等）がある場合は、LPに書いておく方が広告の審査とお客さまの誤解の両方で安全です。</p>
+        <p class="q">条件があれば内容を教えてください（LPに書き足します）。特になければ、この一文を消します。</p></div></div>
+      <div class="ask"><span class="n">2</span><div><h3>申込への対応担当</h3><p>LPでは「3営業日以内に担当者よりご連絡」とお約束しています。</p>
+        <p class="q">お知らせが届いたあと、どなたが連絡を担当されますか？（岡村さん／公希さん など）</p></div></div>
+      <div class="ask"><span class="n">3</span><div><h3>前のTeamsグループ「【hakamory】新規リード」</h3><p>11月に作った前のグループ（折茂さんも参加）には、今後お知らせを送りません。</p>
+        <p class="q">このまま残しておくか、整理（退出・削除）してよいか教えてください。</p></div></div>
+    </div>
+    <p class="hint" style="margin-top:10px">これから（伊藤）：2〜3日後に実際の検索語句を確認し、関係のない検索を除外キーワードに追加します。</p>
+  </div>
+</section>
+
+<footer>作成：伊藤　｜　このページは確認用です（検索には出ません）</footer>
+</main>
+</body>
+</html>
