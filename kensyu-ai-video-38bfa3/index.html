@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>研修動画のAI化 見本（伊藤大峻）</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/icon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<style>
+:root{--ink:#1f2a37;--sub:#5b6472;--line:#e5e1d8;--bg:#fbf7ef;--acc:#2f7d6d;--accl:#e6f2ee;--mark:#fff1a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:18px}
+.eyebrow{margin:0;color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.06em}
+h1{margin:2px 0 4px;font-size:clamp(22px,3.2vw,30px);line-height:1.4}
+.meta{margin:0;color:var(--sub);font-size:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.panel h2{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:10px}
+.panel h2:before{content:"";width:5px;height:20px;background:var(--acc);border-radius:2px}
+video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--accl);border-radius:12px;padding:14px 14px 12px;counter-increment:s}
+.steps li:before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:13px;margin-right:6px}
+.steps b{font-size:15px}
+.steps p{margin:6px 0 0;font-size:13.5px;color:#34404d}
+ul.pt{margin:0;padding-left:1.2em}ul.pt li{margin:4px 0}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit}
+ol.q{margin:0;padding-left:1.4em}ol.q li{margin:6px 0}
+.note{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+#gate{padding:40px 0;text-align:center;color:var(--sub)}
+@media(max-width:720px){.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p id="gate">読み込み中…（リンクの末尾まで全部コピーされているかご確認ください）</p></div>
+<script id="enc" type="application/json">{"iv":"bVquUWLNJQS9wQuv","ct":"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"}</script>
+<script>
+(async()=>{
+  const gate=document.getElementById('gate');
+  try{
+    const k=(location.hash.match(/k=([\w-]+)/)||[])[1]; if(!k) throw 0;
+    const b=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0));};
+    const key=await crypto.subtle.importKey('raw',b(k),'AES-GCM',false,['decrypt']);
+    const e=JSON.parse(document.getElementById('enc').textContent);
+    const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(e.iv)},key,b(e.ct)));
+    document.getElementById('app').innerHTML=html;
+    for(const v of document.querySelectorAll('video[data-src]')){
+      const r=await fetch(v.dataset.src); const buf=new Uint8Array(await r.arrayBuffer());
+      const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+      v.src=URL.createObjectURL(new Blob([plain],{type:'video/mp4'}))+'#t=0.5';
+      const s=document.getElementById(v.dataset.status); if(s) s.remove();
+    }
+  }catch(err){gate.textContent='このページは専用リンクでのみ表示できます。';}
+})();
+</script>
+</body>
+</html>
