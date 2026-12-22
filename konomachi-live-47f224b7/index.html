@@ -219,6 +219,7 @@ const EMBED_KEY = '8-CbrAdadV4oPXBciGfiXFVsI33c5u7Kc215iCVgo94';
 // 週次報告モード（2026-12-14 田中さん「毎週火曜の広島ガス様との定例用に、今週のCV・CPA・案件詳細を見られるURLを」）
 // 開き方：このページのURLの末尾に ?view=week（予算・自動停止ラインなど社内向けの欄は出さない）
 const WEEK_VIEW = /(^|[?&#])view=week\b|#week\b/.test(location.search + location.hash);
+const LIST_VIEW = /(^|[?&#])view=listing\b|#listing\b/.test(location.search + location.hash);
 function keyFromHash() {
   const k = /^[A-Za-z0-9_-]{20,}$/.test(EMBED_KEY) ? EMBED_KEY : null;
   if (!k) return null;
@@ -227,7 +228,7 @@ function keyFromHash() {
 }
 function rememberKey() {
   if (/k=/.test(location.search + location.hash)) {
-    try { history.replaceState(null, '', location.pathname + (WEEK_VIEW ? '?view=week' : '')); } catch {}
+    try { history.replaceState(null, '', location.pathname + (WEEK_VIEW ? '?view=week' : LIST_VIEW ? '?view=listing' : '')); } catch {}
   }
 }
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -547,7 +548,45 @@ function renderWeek(D) {
   $app.hidden = false; $gate.hidden = true;
 }
 let keepW = {};
+// 検索広告（Google／Yahoo!）のページ。URLの末尾に ?view=listing
+function renderListing(D) {
+  const L = D.listing;
+  const md = (d) => `${+d.slice(5, 7)}/${+d.slice(8)}`;
+  $app.innerHTML = `
+  <header>
+    <div>
+      <div class="eyebrow">LISTING DASHBOARD</div>
+      <h1>このまち電気 リスティング広告（Google・Yahoo!）</h1>
+      <div class="camp">検索広告・${md(L.start)}配信開始・運用はオプティマイザー社</div>
+    </div>
+    <div class="meta"><span>最終更新 <b class="num">${esc(D.generated_at)}</b></span><span>・10分ごとに自動更新</span><a class="wlink" href="./">← Meta広告のダッシュボード</a></div>
+  </header>
+  <div class="grid kpis">
+    ${kpi('配信開始からの申込', int(L.total), '件', L.dups ? `重複${L.dups}件は除く` : `${md(L.start)}から`, true)}
+    ${kpi('今日の申込', int(L.today), '件', '途中の数字')}
+    ${kpi('昨日の申込', int(L.yesterday), '件', '')}
+    ${L.media.map(([m, n]) => kpi(m + 'から', int(n), '件', '')).join('')}
+  </div>
+  <div class="notice" style="margin-top:14px">広告費・クリック数・CPA・検索キーワードは、オプティマイザー社の広告アカウントにあるため、まだこのページには入っていません（進捗管理ツールを用意いただいている段階です）。</div>
+
+  <div class="sec"><h2>日別の申込</h2><span>新しい順・受付に届いた件数</span></div>
+  <div class="card tbl"><table><thead><tr><th>日付</th><th>申込</th><th>Google</th><th>Yahoo!</th></tr></thead>
+    <tbody>${L.days.slice().reverse().map((d) => `<tr><td class="nm" style="min-width:90px">${wmd(d.date)}</td><td class="num"><b>${int(d.total)}件</b></td><td class="num">${int(d.google)}</td><td class="num">${int(d.yahoo)}</td></tr>`).join('')}</tbody></table></div>
+
+  <div class="sec"><h2>内訳</h2><span>配信開始からの合計</span></div>
+  <div class="grid three">
+    <div class="card"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">どのLPから</div>${hlist(L.lp)}</div>
+    <div class="card"><div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:6px">申込の時間帯</div>${hlist(L.hours)}</div>
+  </div>
+
+  <div class="sec"><h2>お申込みの一覧</h2><span>新しい順・お名前や電話番号は表示しません</span></div>
+  <div class="card tbl"><table><thead><tr><th>受付日時</th><th>媒体</th><th>LP</th><th>今の電力会社</th></tr></thead>
+    <tbody>${L.cases.length ? L.cases.map((c) => `<tr><td class="nm num" style="min-width:100px">${esc(c.at)}${c.dup ? ' <span class="atag">重複</span>' : ''}</td><td>${esc(c.media)}</td><td>${esc(c.lp)}</td><td>${esc(c.now || '—')}</td></tr>`).join('') : '<tr><td colspan="4"><div class="empty">まだお申込みはありません</div></td></tr>'}</tbody></table></div>
+  <footer>件数は受付サーバーに届いた分（テストは除く）です。広告管理画面の数え方とは少しずれることがあります。<br>このページは関係者向けです。リンクを社外に転送しないでください。</footer>`;
+  $app.hidden = false; $gate.hidden = true;
+}
 function render(D) {
+  if (LIST_VIEW && D.listing) return renderListing(D);
   if (WEEK_VIEW && D.weekly) { keepW = {}; $app.querySelectorAll('[data-k]').forEach((el) => { keepW[el.dataset.k] = { open: el.open }; }); return renderWeek(D); }
   const T = D.kpi.today, Y = D.kpi.yesterday, M = D.kpi.month;
   const started = D.today >= D.start;
@@ -571,7 +610,7 @@ function render(D) {
       <h1>${esc(D.title)}</h1>
       <div class="camp">${esc(D.campaign)}</div>
     </div>
-    <div class="meta"><span class="pill ${st[0]}"><i></i>${st[1]}</span><span>最終更新 <b class="num">${esc(D.generated_at)}</b></span><span>・10分ごとに自動更新</span>${D.weekly ? '<a class="wlink" href="?view=week">📅 週次報告（火曜定例用）</a>' : ''}</div>
+    <div class="meta"><span class="pill ${st[0]}"><i></i>${st[1]}</span><span>最終更新 <b class="num">${esc(D.generated_at)}</b></span><span>・10分ごとに自動更新</span>${D.weekly ? '<a class="wlink" href="?view=week">📅 週次報告（火曜定例用）</a>' : ''}${D.listing ? '<a class="wlink" href="?view=listing">🔍 リスティング広告</a>' : ''}</div>
   </header>
   ${started ? '' : `<div class="notice">配信開始前です。${+D.start.slice(5, 7)}月${+D.start.slice(8)}日0時から数字が入り始めます（Metaの数字は15分ほど遅れて反映されます）。</div>`}
   <div class="grid kpis">
